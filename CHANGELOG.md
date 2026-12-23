@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Drag the diagram with the mouse from anywhere, including persons and child symbols;
+  clicking a partly visible person no longer moves the diagram (#73).
 - Keep the selected person highlighted while the details popup is open, and mark
   all occurrences of that person in the diagram, including child symbols (#72).
 
