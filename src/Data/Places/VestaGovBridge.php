@@ -25,9 +25,10 @@ final class VestaGovBridge extends GovHierarchyUtils
     private const POLITICAL_ORGANIZATIONS = [1, 46, 48, 52, 73, 77, 94, 127, 144, 148,
         156, 161, 164, 177, 178, 179, 184, 216, 247, 262];
     // Confederations (71) such as Austria-Hungary or the German Confederation belong to the path.
-    // GOV gives the League of Nations and the United Nations the same type; they are of another nature.
+    // GOV gives organizations such as the United Nations the same type; administrators can hide them.
     private const CONFEDERATION = 71;
-    private const EXCLUDED_CONFEDERATIONS = ['object_320423', 'object_1285561'];
+    /** @var list<string> */
+    private array $hiddenConfederations = [];
     private float $deadline;
     private int $objects = 0;
     /** @var array<string,GovObject|null> Public, date-independent objects; this request only. */
@@ -91,7 +92,7 @@ final class VestaGovBridge extends GovHierarchyUtils
                     $property->getSticky() || $type['typeLevel'] > 3, $part);
                 if ($type['typeLevel'] % 4 >= 2 || in_array($type['type'], self::POLITICAL_ORGANIZATIONS, true)) {
                     $matches[$id] = $request;
-                } elseif ($type['type'] === self::CONFEDERATION && !in_array($id, self::EXCLUDED_CONFEDERATIONS, true)) {
+                } elseif ($type['type'] === self::CONFEDERATION && !in_array($id, $this->hiddenConfederations, true)) {
                     $confederations[$id] = $request;
                 }
             }
@@ -111,6 +112,12 @@ final class VestaGovBridge extends GovHierarchyUtils
             }
         }
         return new Collection($result);
+    }
+
+    /** @param list<string> $ids */
+    public function hideConfederations(array $ids): void
+    {
+        $this->hiddenConfederations = $ids;
     }
 
     public function setDeadline(float $deadline): void

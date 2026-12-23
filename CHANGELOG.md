@@ -3,7 +3,8 @@
 ## Unreleased
 
 - Show confederations such as Austria-Hungary and the German Confederation in GOV
-  hierarchies, except the League of Nations and the United Nations; thanks to ro-la
+  hierarchies. Administrators can hide confederations by GOV identifier, by default
+  the League of Nations, the United Nations and the European Union; thanks to ro-la
   for the report (#71).
 - Drag the diagram with the mouse from anywhere, including persons and child symbols;
   clicking a partly visible person no longer moves the diagram (#73).
