@@ -505,4 +505,5 @@ renderer in webtrees 2.2.6. The maintainer confirmed it on the test server on
 `tests/browser/interactions.cjs` drags from a person and a child symbol, separates
 a click from a drag at 4 pixels, releases the button outside the chart, uses the
 popup afterwards and pans with one finger starting on a person. It needs the two
-marked local installations and the real renderer.
+marked local installations and the real renderer. The maintainer confirmed mouse
+and touch use on the test server, including an iPad, on 24 December 2026.
