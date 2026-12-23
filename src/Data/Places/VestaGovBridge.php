@@ -24,6 +24,9 @@ final class VestaGovBridge extends GovHierarchyUtils
     // Forestry, religious bodies and supranational organizations are not added.
     private const POLITICAL_ORGANIZATIONS = [1, 46, 48, 52, 73, 77, 94, 127, 144, 148,
         156, 161, 164, 177, 178, 179, 184, 216, 247, 262];
+    // GOV classifies the real union Austria-Hungary (1867-1918) as a confederation (type 71),
+    // like the United Nations. It was a state, so add this object without admitting the type.
+    private const STATE_CONFEDERATIONS = ['object_306245'];
     private float $deadline;
     private int $objects = 0;
     /** @var array<string,GovObject|null> Public, date-independent objects; this request only. */
@@ -75,6 +78,7 @@ final class VestaGovBridge extends GovHierarchyUtils
         $result = [];
         foreach (self::collectAndFillIntervals($properties, $interval) as $part) {
             $matches = [];
+            $confederations = [];
             foreach ($gov->getParents() as $property) {
                 $id = $property->getProp();
                 if (!isset($parents[$id]) || !$property->getInterval()->includes($part)
@@ -82,11 +86,16 @@ final class VestaGovBridge extends GovHierarchyUtils
                     continue;
                 }
                 $type = self::getRelevantTypeData($parents[$id], $part);
+                $request = new GovHierarchyRequest($id, $type['type'],
+                    $property->getSticky() || $type['typeLevel'] > 3, $part);
                 if ($type['typeLevel'] % 4 >= 2 || in_array($type['type'], self::POLITICAL_ORGANIZATIONS, true)) {
-                    $matches[$id] = new GovHierarchyRequest($id, $type['type'],
-                        $property->getSticky() || $type['typeLevel'] > 3, $part);
+                    $matches[$id] = $request;
+                } elseif ($type['type'] !== null && in_array($id, self::STATE_CONFEDERATIONS, true)) {
+                    $confederations[$id] = $request;
                 }
             }
+            // A more specific parent leads there itself; a direct link would only repeat the path.
+            $matches = $matches === [] ? $confederations : $matches;
             array_push($result, ...($matches === [] ? [new GovHierarchyRequest(null, null, false, $part)]
                 : array_values($matches)));
             if (count($result) > 64) {

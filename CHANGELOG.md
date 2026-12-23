@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Show Austria-Hungary as the top level of GOV hierarchies from 1867 to 1918, thanks
+  to ro-la for the report (#71).
 - Drag the diagram with the mouse from anywhere, including persons and child symbols;
   clicking a partly visible person no longer moves the diagram (#73).
   Thanks to Przemek Wiech (PeWu) for the ideas behind #72 and #73.

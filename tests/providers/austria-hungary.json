@@ -1,0 +1,12 @@
+{
+  "description": "Reduced case for #71. Transleithanien, Austria-Hungary, their types and the period 1867-1918 follow GOV; objects starting with at_ are synthetic. Parents are [id, first Julian day, exclusive last Julian day].",
+  "source": "https://gov.genealogy.net/item/show/object_354642",
+  "objects": [
+    {"id":"at_village","name":"Village","type":55,"parents":[["at_hungary",2390000,2422000],["at_austria",2422000,3000000]]},
+    {"id":"at_hungary","name":"Kingdom of Hungary","type":31,"parents":[["object_354642",2390000,2422000],["object_306245",2402968,2421960]]},
+    {"id":"object_354642","name":"Transleithanien","type":215,"parents":[["object_306245",2402968,2421960]]},
+    {"id":"object_306245","name":"Österreich-Ungarn","type":71,"parents":[]},
+    {"id":"at_austria","name":"Austria","type":130,"parents":[["at_un",2431000,3000000]]},
+    {"id":"at_un","name":"United Nations","type":71,"parents":[]}
+  ]
+}
