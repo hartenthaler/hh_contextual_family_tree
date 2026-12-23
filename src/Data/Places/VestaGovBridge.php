@@ -21,12 +21,13 @@ final class VestaGovBridge extends GovHierarchyUtils
 {
     // GOV4Webtrees groups these political/administrative units with organizations.
     // Do not exclude a Regierungsbezirk (46) or municipal association from its path.
-    // Forestry, religious bodies and supranational organizations are not added.
+    // Forestry and religious bodies are not added.
     private const POLITICAL_ORGANIZATIONS = [1, 46, 48, 52, 73, 77, 94, 127, 144, 148,
         156, 161, 164, 177, 178, 179, 184, 216, 247, 262];
-    // GOV classifies the real union Austria-Hungary (1867-1918) as a confederation (type 71),
-    // like the United Nations. It was a state, so add this object without admitting the type.
-    private const STATE_CONFEDERATIONS = ['object_306245'];
+    // Confederations (71) such as Austria-Hungary or the German Confederation belong to the path.
+    // GOV gives the League of Nations and the United Nations the same type; they are of another nature.
+    private const CONFEDERATION = 71;
+    private const EXCLUDED_CONFEDERATIONS = ['object_320423', 'object_1285561'];
     private float $deadline;
     private int $objects = 0;
     /** @var array<string,GovObject|null> Public, date-independent objects; this request only. */
@@ -90,12 +91,19 @@ final class VestaGovBridge extends GovHierarchyUtils
                     $property->getSticky() || $type['typeLevel'] > 3, $part);
                 if ($type['typeLevel'] % 4 >= 2 || in_array($type['type'], self::POLITICAL_ORGANIZATIONS, true)) {
                     $matches[$id] = $request;
-                } elseif ($type['type'] !== null && in_array($id, self::STATE_CONFEDERATIONS, true)) {
+                } elseif ($type['type'] === self::CONFEDERATION && !in_array($id, self::EXCLUDED_CONFEDERATIONS, true)) {
                     $confederations[$id] = $request;
                 }
             }
-            // A more specific parent leads there itself; a direct link would only repeat the path.
-            $matches = $matches === [] ? $confederations : $matches;
+            // Omit a direct link that only repeats the path through a more specific parent.
+            foreach (array_keys($matches) as $id) {
+                foreach ($parents[$id]->getParents() as $property) {
+                    if ($property->getInterval()->includes($part)) {
+                        unset($confederations[$property->getProp()]);
+                    }
+                }
+            }
+            $matches += $confederations;
             array_push($result, ...($matches === [] ? [new GovHierarchyRequest(null, null, false, $part)]
                 : array_values($matches)));
             if (count($result) > 64) {

@@ -61,20 +61,24 @@ $wangen=$bridge->lookup('WANGENJN48TR',[2461393,2461393]);
 if(array_column($wangen,'label')!==['Wangen, Wangen, Göppingen, Stuttgart, Stuttgart, Baden-Württemberg, Deutschland']) {
     throw new RuntimeException('Regierungsbezirk must not truncate current hierarchy: '.json_encode($wangen));
 }
-// Austria-Hungary is a GOV confederation like the United Nations, but was a state (#71).
-$austria = json_decode(file_get_contents('tests/providers/austria-hungary.json'), true, 512, JSON_THROW_ON_ERROR);
-foreach ($austria['objects'] as $object) {
+// Confederations belong to the path, except the League of Nations and the United Nations (#71).
+$confederations = json_decode(file_get_contents('tests/providers/confederations.json'), true, 512, JSON_THROW_ON_ERROR);
+foreach ($confederations['objects'] as $object) {
     F::$objects[$object['id']] = new O($object['id'], $object['name'], $object['type'],
         array_map(static fn(array $parent): P => new P(...$parent), $object['parents']));
 }
 foreach ([
-    [2415021, ['Village, Kingdom of Hungary, Transleithanien, Österreich-Ungarn']], // 1900
-    [2402000, ['Village, Kingdom of Hungary, Transleithanien']], // 1864, before the union
-    [2461393, ['Village, Austria']], // 2026: no United Nations
-] as [$day, $expected]) {
-    $labels = array_column($bridge->lookup('at_village', [$day, $day]), 'label');
+    ['test_hu_village', 2415021, ['Village, Kingdom of Hungary, Transleithanien, Österreich-Ungarn']], // 1900
+    ['test_hu_village', 2402000, ['Village, Kingdom of Hungary, Transleithanien']], // 1864, before the union
+    ['test_hu_village', 2425000, ['Village, Republic']], // 1927: no League of Nations
+    ['test_hu_village', 2461393, ['Village, Republic']], // 2026: no United Nations
+    ['test_de_village', 2396000, ['Village, Kingdom, Deutscher Bund']], // 1847
+    ['test_de_village', 2410000, ['Village, Kingdom']], // 1886, after the confederation
+    ['test_duchy', 2396000, ['Duchy, Other Kingdom', 'Duchy, Deutscher Bund']], // 1847: both parents
+] as [$start, $day, $expected]) {
+    $labels = array_column($bridge->lookup($start, [$day, $day]), 'label');
     if ($labels !== $expected) {
-        throw new RuntimeException('Austria-Hungary hierarchy: ' . json_encode($labels, JSON_UNESCAPED_UNICODE));
+        throw new RuntimeException('Confederation hierarchy: ' . json_encode($labels, JSON_UNESCAPED_UNICODE));
     }
 }
 echo "Actual pinned GovHierarchyUtils: date split, parallel parents, religious exclusion and internal-link suppression passed; no network.\n";

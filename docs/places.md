@@ -62,10 +62,11 @@ contains settlements and political/administrative units. Parallel GOV
 parents remain alternatives. Political administrative organizations (including
 Regierungsbezirk, GOV type 46) are retained even though GOV4Webtrees groups them
 as organizational rather than territorial units. Religious bodies, forestry
-organizations and supranational umbrella organizations are not added to that path.
-GOV classifies Austria-Hungary (`object_306245`, 1867–1918) as a confederation, the
-same type as the United Nations or the League of Nations. As a former state it is
-shown when no more specific parent applies, for example above Transleithanien (#71).
+organizations, the League of Nations and the United Nations are not added to that path.
+Other GOV confederations (type 71) are shown for their period, for example
+Austria-Hungary, the German Confederation, the Confederation of the Rhine and the
+European Union (#71). A place with a state and a confederation as separate parents
+keeps both alternatives; a direct link that only repeats the path is omitted.
 GOV4Webtrees supplies its interface-language/fallback settings and
 public GOV-object cache. Local public GOV adjustments are marked. The bridge
 disables substitutions of tree place names and internal record links and returns
