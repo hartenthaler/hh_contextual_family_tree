@@ -89,6 +89,14 @@ their meaning. Any combination is possible; if all are off, PLAC is restored.
 GOV requires an enabled, compatible GOV4Webtrees module and an explicit GOV ID.
 GOV data loads only when opening a person popup, not while preparing the chart.
 
+**Show a time axis for each generation** is a site-wide administrator setting (#31),
+initially off. It applies to the chart page, the person tab, exports and printing.
+Each generation gets its own axis segment at the left margin, with years increasing
+downwards. All segments use the same number of years per height. Couples of one
+generation move vertically so that every box starts and ends at its years; couples
+without usable dates are centred and have no calendar position. The tree becomes
+taller and may therefore be drawn smaller.
+
 **Hidden confederations (GOV identifiers)** is a site-wide administrator setting (#71).
 It lists confederations that GOV hierarchies leave out, by default the League of
 Nations, the United Nations and the European Union. Identifiers or copied GOV

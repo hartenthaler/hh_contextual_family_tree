@@ -131,6 +131,14 @@ msgstr "Diese Vorgaben gelten für Gäste. Angemeldete Nutzer können eigene Dia
 msgid "Show the chart button on family pages"
 msgstr "Diagramm-Button auf Familienseiten anzeigen"
 
+#: resources/views/settings-admin.phtml:38
+msgid "Show a time axis for each generation"
+msgstr "Zeitachse für jede Generation anzeigen"
+
+#: resources/views/settings-admin.phtml:40
+msgid "Couples of a generation are moved vertically to a common calendar scale. The original chart arrangement is used when this option is off."
+msgstr "Die Paare einer Generation werden senkrecht auf eine gemeinsame Kalenderskala verschoben. Ist die Option ausgeschaltet, gilt die ursprüngliche Anordnung des Diagramms."
+
 #: resources/views/settings-admin.phtml:34
 msgid "Hidden confederations (GOV identifiers)"
 msgstr "Ausgeblendete Staatenbünde (GOV-Kennungen)"

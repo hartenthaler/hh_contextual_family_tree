@@ -187,6 +187,15 @@ Seite bleibt sie erhalten; vollständiges Neuladen löscht sie. Sie wird weder i
 Nutzerprofil noch im Browserspeicher gespeichert oder an den Server geschickt.
 Bitte prüfen, ob der gewählte Platz andere Diagrammelemente überdeckt.
 
+## Zeitachse lesen
+
+Hat der Administrator die Zeitachse eingeschaltet, erhält jede Generation am linken
+Rand ein eigenes Achsensegment. Die Jahre nehmen nach unten zu: Die Oberkante eines
+Kastens steht beim Geburtsjahr, die Unterkante beim Todesjahr. Vergleichen Sie die
+Kästen innerhalb einer Generation, denn die Segmente benachbarter Generationen
+überschneiden sich zeitlich. Paare ohne verwertbare Daten stehen in der Mitte ihrer
+Generation und haben keine Position auf der Achse.
+
 ## Ortsdarstellung wählen
 
 In der Modulverwaltung oder im persönlichen Zahnrad-Dialog lassen sich GEDCOM

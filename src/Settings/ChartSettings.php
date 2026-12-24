@@ -170,6 +170,12 @@ final readonly class ChartSettings
         return (int) $this->effective()['generations'];
     }
 
+    /** Administrator setting only: draw one time axis segment per generation. */
+    public function timeAxis(): bool
+    {
+        return $this->module->getPreference('time_axis', '0') === '1';
+    }
+
     /** Administrator setting only; an empty list shows every confederation.
      *  @return list<string>
      */

@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Add an optional time axis (#31): administrators can switch on one axis segment per
+  generation, with couples aligned to a common calendar scale. It is off by default.
+
 ## 2.2.6.5 — 2026-12-24
 
 - Show confederations such as Austria-Hungary and the German Confederation in GOV

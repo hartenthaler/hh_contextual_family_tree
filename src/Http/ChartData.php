@@ -70,7 +70,8 @@ final readonly class ChartData implements RequestHandlerInterface
                 'request' => ['xref' => $xref, 'family' => $map->selection->selected,
                     'generations' => (int) $generations],
                 'renderer' => ['visible_generations' => (int) $generations + 1,
-                    'options' => $options, 'palette' => $settings->colors()],
+                    'options' => $options + ['time_axis' => $settings->timeAxis()],
+                    'palette' => $settings->colors()],
                 'people_map' => $map->jsonSerialize()] + $details;
             $json = json_encode($data, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE);
             if (strlen($json) > self::MAX_BYTES) {
