@@ -189,8 +189,9 @@ Bitte prüfen, ob der gewählte Platz andere Diagrammelemente überdeckt.
 
 ## Zeitachse lesen
 
-Hat der Administrator die Zeitachse eingeschaltet, erhält jede Generation am linken
-Rand ein eigenes Achsensegment. Die Jahre nehmen nach unten zu: Die Oberkante eines
+Lässt der Administrator Zeitachsen zu, finden Sie in Ihren Diagrammeinstellungen
+(Zahnrad) die Option **Zeitachsen anzeigen**. Jede Generation erhält dann am linken und
+rechten Rand ein eigenes Achsensegment. Die Jahre nehmen nach unten zu: Die Oberkante eines
 Kastens steht beim Geburtsjahr, die Unterkante beim Todesjahr. Vergleichen Sie die
 Kästen innerhalb einer Generation, denn die Segmente benachbarter Generationen
 überschneiden sich zeitlich. Paare ohne verwertbare Daten stehen in der Mitte ihrer

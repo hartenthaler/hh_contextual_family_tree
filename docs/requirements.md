@@ -63,7 +63,7 @@ Ehen, Kindern, Kindersterblichkeit, Ahnenschwund und Datenlücken dargestellt.
 | F-24 | Fokuskind vergrößern und beschriften | 2 |
 | F-25 | Konfigurierbare Ortsanzeige in Personen-Popups: PLAC, lokale historische/heutige _LOC-Hierarchie und optionale GOV-Hierarchie; Quelle/Zeitbezug, datierte Varianten, verzögerter GOV-Abruf, PLAC-Formatwahl und Core-Datenschutz; siehe [Ortsvertrag](places.md) (#21/#60) | 2 |
 | F-26 | Feinrouting einschließlich Rückwärtsankunft und nahezu senkrechter Linien | 2 |
-| F-27 | Optionale Zeitachse mit einem Segment je Generation, durch den Administrator schaltbar | 3 |
+| F-27 | Optionale Zeitachse mit einem Segment je Generation, vom Administrator freigegeben, vom Benutzer wählbar | 3 |
 | F-28 | Freitext-Annotation im Diagramm-Dialog mit Position, Breite und Schriftfaktor; Export/Druck, nur im Arbeitsspeicher der Ansicht, keine Profil-/URL-/Browserablage (#32) | 3 |
 | F-30 | SVG-Export unabhängig vom Zoom, mit Titel und Footer (Baum, Datum, Zitation) | 1 |
 | F-31 | PNG mit Auflösungswahl und Vektor-PDF | 2 |

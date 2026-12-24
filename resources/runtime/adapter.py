@@ -169,7 +169,7 @@ def align_generations(renderer, rows, layout, generations, reference_year):
 
 
 def draw_time_axis(p, segments, unit, left, right, width):
-    """Draw one labelled segment per generation and faint guide lines behind the tree."""
+    """Draw each generation's labelled segment on both sides, joined by faint guide lines."""
     pixel = p.h * unit
     size = 9 * p.options['font_factor']
     line = size * p.scale * 1.5
@@ -192,8 +192,12 @@ def draw_time_axis(p, segments, unit, left, right, width):
                 cr.set_line_width(p.stroke_width(.6))
                 cr.stroke()
                 p.text(left - .35 * width, y, str(year), size, align='right')
-            p.line([(left - (.25 if labelled else .12) * width, y), (left, y)], lw=.7)
-        p.line([(left, level(origin)), (left, level(first))], lw=1.1)
+                p.text(right + .35 * width, y, str(year), size, align='left')
+            tick = (.25 if labelled else .12) * width
+            p.line([(left - tick, y), (left, y)], lw=.7)
+            p.line([(right, y), (right + tick, y)], lw=.7)
+        for x in (left, right):
+            p.line([(x, level(origin)), (x, level(first))], lw=1.1)
 
 
 @contextmanager
@@ -220,12 +224,12 @@ def calendar_axis(renderer, enabled):
             low, high = renderer.cubic_x_bounds(edge.points[0], *edge.controls, edge.points[-1])
             state['left'], state['right'] = min(state['left'], low), max(state['right'], high)
         return min(original['tree_horizontal_factor'](rows, layout, drawn, edges),
-                   .48 / max(.5 - state['left'] + room, .001))
+                   .48 / max(.5 - state['left'] + room, state['right'] - .5 + room, .001))
 
     def couple(p, *args, **kwargs):
         if p is not None and state['pending']:
             state['pending'] = False
-            draw_time_axis(p, state['segments'], state['unit'], state['left'] - .015, state['right'] + .005, room)
+            draw_time_axis(p, state['segments'], state['unit'], state['left'] - .015, state['right'] + .015, room)
         return original['couple'](p, *args, **kwargs)
 
     for name, value in (('layout_for', layout_for), ('tree_horizontal_factor', horizontal), ('couple', couple)):
@@ -252,7 +256,7 @@ def draw(payload, labels):
     surface = cairo.ImageSurface(cairo.FORMAT_ARGB32, 1200, 742)
     regions = []
     with module_palette(payload['renderer'].get('palette')):
-        with calendar_axis(renderer, payload['renderer'].get('options', {}).get('time_axis') is True):
+        with calendar_axis(renderer, payload['renderer'].get('options', {}).get('show_time_axis') is True):
             renderer.paint(cairo.Context(surface), 1200, 742, scene, (Pango, PangoCairo),
                            options, hit_regions=regions)
         # Use the original legend painter and glyphs; adapt only its translatable labels.

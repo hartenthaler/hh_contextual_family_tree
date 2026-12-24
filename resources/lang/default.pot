@@ -137,11 +137,11 @@ msgid "Show the chart button on family pages"
 msgstr ""
 
 #: resources/views/settings-admin.phtml:38
-msgid "Show a time axis for each generation"
+msgid "Allow time axes in the chart"
 msgstr ""
 
 #: resources/views/settings-admin.phtml:40
-msgid "Couples of a generation are moved vertically to a common calendar scale. The original chart arrangement is used when this option is off."
+msgid "Users can then display time axes in their chart preferences. If this is off, the option is not offered."
 msgstr ""
 
 #: resources/views/settings-admin.phtml:34
@@ -589,6 +589,10 @@ msgstr ""
 
 #: src/Settings/ChartSettings.php:58
 msgid "Display the chart footer"
+msgstr ""
+
+#: src/Settings/ChartSettings.php:71
+msgid "Display time axes"
 msgstr ""
 
 #: src/Settings/ChartSettings.php:59

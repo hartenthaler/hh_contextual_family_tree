@@ -39,7 +39,7 @@ final class SettingsPage
             'control_panel_url' => route(class_exists($controlPanel) ? $controlPanel
                 : 'Fisharebest\\Webtrees\\Http\\RequestHandlers\\ControlPanel'),
             'options' => $settings->defaults(), 'colors' => $settings->colors(),
-            'time_axis' => $settings->timeAxis(),
+            'time_axis' => $settings->timeAxisAllowed(),
             'hidden_confederations' => implode(', ', $settings->hiddenConfederations()),
             'runtime_base' => (new ChartRuntimeConfig($this->module))->baseUrl(),
         ])->withHeader('Cache-Control', 'private, no-store');

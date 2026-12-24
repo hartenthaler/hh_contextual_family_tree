@@ -341,16 +341,16 @@ class TimeAxisTest(unittest.TestCase):
 
     def test_axis_is_scoped_to_one_drawing_and_off_by_default(self):
         plain = self.render()
-        with_axis = self.render(time_axis=True)
+        with_axis = self.render(show_time_axis=True)
         self.assertNotEqual(with_axis['svg'], plain['svg'])
-        self.assertEqual(self.render(time_axis=False)['svg'], plain['svg'])
+        self.assertEqual(self.render(show_time_axis=False)['svg'], plain['svg'])
         self.assertEqual([region['person_id'] for region in with_axis['regions']],
                          [region['person_id'] for region in plain['regions']])
 
     def test_undated_tree_draws_without_axis_segments(self):
         for person in self.document['people'].values():
             person['birth'] = person['death'] = None
-        self.assertIn('<svg', self.render(time_axis=True)['svg'])
+        self.assertIn('<svg', self.render(show_time_axis=True)['svg'])
 
 
 if __name__ == '__main__':

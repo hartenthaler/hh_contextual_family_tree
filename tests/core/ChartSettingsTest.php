@@ -201,22 +201,39 @@ final class ChartSettingsTest extends TestCase
         FlashMessages::getMessages();
     }
 
-    public function testTimeAxisIsAnAdministratorSetting(): void
+    public function testUsersChooseTheTimeAxisOnlyWhenTheAdministratorAllowsIt(): void
     {
         $module = $GLOBALS['cft_module'];
         $settings = new ChartSettings($module);
         $request = Registry::container()->get(ServerRequestInterface::class);
-        self::assertFalse($settings->timeAxis());
+        $page = static fn (): string => (string) (new ChartPage($module))->handle($request->withMethod('GET')
+            ->withQueryParams(['family' => 'F_MULTI1', 'generations' => '2']))->getBody();
+        $offered = 'name="options[show_time_axis]"';
+        self::assertFalse($settings->timeAxisAllowed());
+        self::assertStringNotContainsString($offered, $page());
+        $settings->saveUser(['show_time_axis' => '1']);
+        self::assertFalse($settings->effective()['show_time_axis']);
+
         $module->postAdminAction($request->withParsedBody(['time_axis' => '1']));
-        self::assertTrue($settings->timeAxis());
+        self::assertTrue($settings->timeAxisAllowed());
         self::assertMatchesRegularExpression('/name="time_axis" value="1"[^>]*checked/',
             (string) $module->getAdminAction($request)->getBody());
-        // Users neither see nor override the site-wide switch.
-        $settings->saveUser(['time_axis' => '0']);
-        self::assertTrue($settings->timeAxis());
-        self::assertArrayNotHasKey('time_axis', $settings->effective());
+        self::assertStringContainsString($offered, $page());
+        self::assertFalse($settings->effective()['show_time_axis']);
+        $settings->saveUser(['show_time_axis' => '1']);
+        self::assertTrue($settings->effective()['show_time_axis']);
+
+        // Withdrawing the permission hides the choice but does not forget it.
         $module->postAdminAction($request->withParsedBody(['settings_action' => 'reset', 'time_axis' => '1']));
-        self::assertFalse($settings->timeAxis());
+        self::assertFalse($settings->timeAxisAllowed());
+        self::assertFalse($settings->effective()['show_time_axis']);
+        self::assertStringNotContainsString($offered, $page());
+        $settings->saveUser(['max_age' => 100]);
+        $module->postAdminAction($request->withParsedBody(['time_axis' => '1']));
+        self::assertTrue($settings->effective()['show_time_axis']);
+        $settings->saveUser(['show_time_axis' => '0']);
+        self::assertFalse($settings->effective()['show_time_axis']);
+        $module->postAdminAction($request->withParsedBody(['settings_action' => 'reset']));
         FlashMessages::getMessages();
     }
 
@@ -244,7 +261,7 @@ final class ChartSettingsTest extends TestCase
         $data = json_decode((string) (new ChartData($module))->handle($query)->getBody(), true);
         self::assertSame(120, $data['renderer']['options']['max_age']);
         self::assertFalse($data['renderer']['options']['show_dates']);
-        self::assertFalse($data['renderer']['options']['time_axis']);
+        self::assertFalse($data['renderer']['options']['show_time_axis']);
         self::assertArrayHasKey('other_color', $data['renderer']['palette']);
         $page->handle($request->withMethod('POST')->withParsedBody([
             'xref' => 'I_MULTI', 'family' => 'F_MULTI1', 'generations' => '3', 'settings_action' => 'reset',

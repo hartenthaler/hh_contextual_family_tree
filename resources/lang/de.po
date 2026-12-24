@@ -132,12 +132,12 @@ msgid "Show the chart button on family pages"
 msgstr "Diagramm-Button auf Familienseiten anzeigen"
 
 #: resources/views/settings-admin.phtml:38
-msgid "Show a time axis for each generation"
-msgstr "Zeitachse für jede Generation anzeigen"
+msgid "Allow time axes in the chart"
+msgstr "Zeitachsen im Diagramm zulassen"
 
 #: resources/views/settings-admin.phtml:40
-msgid "Couples of a generation are moved vertically to a common calendar scale. The original chart arrangement is used when this option is off."
-msgstr "Die Paare einer Generation werden senkrecht auf eine gemeinsame Kalenderskala verschoben. Ist die Option ausgeschaltet, gilt die ursprüngliche Anordnung des Diagramms."
+msgid "Users can then display time axes in their chart preferences. If this is off, the option is not offered."
+msgstr "Benutzer können Zeitachsen dann in ihren Diagrammeinstellungen anzeigen lassen. Ist dies ausgeschaltet, wird die Option nicht angeboten."
 
 #: resources/views/settings-admin.phtml:34
 msgid "Hidden confederations (GOV identifiers)"
@@ -585,6 +585,10 @@ msgstr "Diagrammtitel anzeigen"
 #: src/Settings/ChartSettings.php:58
 msgid "Display the chart footer"
 msgstr "Diagrammfußzeile anzeigen"
+
+#: src/Settings/ChartSettings.php:71
+msgid "Display time axes"
+msgstr "Zeitachsen anzeigen"
 
 #: src/Settings/ChartSettings.php:59
 msgid "Chart font size factor"

@@ -33,9 +33,9 @@ use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Settings\ChartSettings;
     <div class="form-check mb-4">
         <input type="checkbox" class="form-check-input" id="cft-time-axis" name="time_axis" value="1"
                aria-describedby="cft-time-axis-help" <?= $time_axis ? 'checked' : '' ?>>
-        <label class="form-check-label" for="cft-time-axis"><?= I18N::translate('Show a time axis for each generation') ?></label>
+        <label class="form-check-label" for="cft-time-axis"><?= I18N::translate('Allow time axes in the chart') ?></label>
         <div class="form-text" id="cft-time-axis-help">
-            <?= I18N::translate('Couples of a generation are moved vertically to a common calendar scale. The original chart arrangement is used when this option is off.') ?>
+            <?= I18N::translate('Users can then display time axes in their chart preferences. If this is off, the option is not offered.') ?>
         </div>
     </div>
     <?= view($module->name() . '::settings-fields', ['options' => $options, 'prefix' => 'cft-admin']) ?>
