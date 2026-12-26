@@ -1,5 +1,11 @@
 # Projektplan und GitHub-Issues
 
+## Nächste Schritte – 26. Dezember 2026
+
+1. Beziehungstypen je Elternteil aus GEDCOM lesen, mit Datenschutz und Tests (#30, E-10).
+2. Vorabversion von CFT 1.1.0 testen, danach einbinden (#78).
+3. Beziehungstypen übergeben und Vorrang der Elternfamilie einstellbar machen (#30).
+
 ## Aktueller Stand CFT 1.0.0 – 17. Dezember 2026
 
 #55 ist umgesetzt: stabile Originaldateien, Quellreihenfolgen für Kinder/Familien,
@@ -7,7 +13,7 @@ aktive Partnerpriorität und Familienmarken sind gezielt nachgewiesen.
 #64 bleibt für die Grundsatzfrage offen; Standard 25 und Kartenbreitenfaktor
 sind übernommen. Der Automatik-Plan entfällt, die Schnelleinstellung wird später
 neu bewertet. Die soziale/rechtliche Erweiterung (#29/#30, Original-Issue #2)
-bleibt separat in Abstimmung. [Details und Prüfgrenzen](upstream-100.md).
+regelt E-10. [Details und Prüfgrenzen](upstream-100.md).
 
 Die folgenden datierten Abschnitte bewahren den damaligen Planungsstand.
 
