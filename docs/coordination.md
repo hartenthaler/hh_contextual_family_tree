@@ -12,6 +12,14 @@ Geschlecht Other/Unknown (#44), Rufnamen (#46) und die Familienauswahl über bei
 Partner (#47) sind im Modul übernommen. Der Fork bleibt für mögliche Beiträge
 zum Original erhalten; daraus folgt keine bereits versandte Upstream-Änderung.
 
+## CFT 1.1.0 – Stand 26. Dezember 2026
+
+José bereitet Version 1.1.0 vor und stimmt sie im [Gramps-Discourse](https://gramps.discourse.group/t/contextual-family-trees-cft-discussing-version-1-1-0/10406) ab.
+E-10 hält das Ergebnis für nicht biologische Beziehungen fest (#29/#30). Die übrigen
+Neuerungen, etwa Einzelperson als Wurzel, Datumsbereiche und Farben, sammelt #78.
+José übernimmt die Hervorhebung ausgewählter Personen aus #72. Nächster Schritt ist
+der Test einer Vorabversion mit webtrees.
+
 ## Dougs freigegebene Browser-Bindings
 
 Doug hat `scripts/pyodide-stubs/` in Gramps Connect unter GPL-3.0-or-later
@@ -69,9 +77,7 @@ biologischer Abstammung.
 
 Bevorzugt wird eine native, abwärtskompatible Erweiterung im Original-CFT,
 die das webtrees-Modul anschließend unverändert über den Upstream-Pin übernimmt.
-Die Vorschläge zur Kinderreihe und zur umschaltbaren Abstammungsansicht sind
-Gesprächsgrundlage; Darstellung, Semantik und Schnittstelle sind noch nicht
-mit José vereinbart. Den Kontakt zu José übernimmt Hermann selbst.
+Das Ergebnis der Abstimmung steht in E-10. Den Kontakt zu José übernimmt Hermann selbst.
 
 Für die Abstimmung liegen zwei vollständige GEDCOM-Dateien im Repository bereit:
 
@@ -82,9 +88,6 @@ Für die Abstimmung liegen zwei vollständige GEDCOM-Dateien im Repository berei
   für #72; insgesamt 59 Personen und 24 Familien.
 
 Herkunft, Fallzuordnung und Einschränkungen stehen in `tests/fixtures/README.md`.
-Die Dateien sind vorbereitet; Versand der Nachricht und Antwort von José sind
-noch nicht bestätigt. Nach Rückmeldung werden der vereinbarte Umfang und die
-Entscheidung E-10 in #29 und der lokalen Anforderungsdokumentation festgehalten.
 
 ## Reihenfolge, Namenslängen und Zuständigkeit – 16. Dezember 2026
 
@@ -109,7 +112,7 @@ Der Automatik-Entwurf entfällt; eine Schnelleinstellung wird später neu bewert
 Die Grundsatzfrage zur Kürzung bleibt auf Josés Wunsch offen.
 
 Die soziale/rechtliche Erweiterung aus [Original-Issue #2](https://github.com/jlmborges/ContextualFamilyTrees/issues/2)
-ist hiervon unabhängig: `parent_links` und E-10 sind weiterhin nicht vereinbart.
+ist hiervon unabhängig und mit E-10 geregelt.
 Aktuelle Abnahme: [CFT 1.0.0](upstream-100.md). Frühere datierte Wartestände sind historisch.
 
 ## Aktueller Abstimmungsstand vor der nächsten Serverabnahme
