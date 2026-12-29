@@ -112,7 +112,7 @@ Ein generelles `canShow()` allein ersetzt diese Prüfung nicht.
 | E-7 | **Entschieden am 7. Dezember 2026 durch den Maintainer: ausschließlich Variante P.** Gepinnter Original-Code (`compute()`/`paint()`) läuft per lokalem Pyodide im Browser-Worker; kein PHP-/JavaScript-Port von Aufbereitung, Geometrie oder Routing. #9 entfällt; #12–#14/#23 werden durch #37/#38 ersetzt; #10 liefert PeopleMap plus Popover-/Ortsdaten; #15–#17 setzen auf dem Original-SVG auf |
 | E-8 | **Entschieden am 7. Dezember 2026:** Die Pyodide-Laufzeit gehört zum Modulpaket; ein deutlich größeres ZIP ist akzeptiert. Große Assets zusätzlich als `.br`/`.gz` mitliefern; Auswahl nach `Accept-Encoding`, korrekte `Content-Encoding`-/`Vary`-/Cache-Header und unkomprimierter Rückfall. Kalten Transfer neu messen und Paket-/Transfergröße im README nennen (#37) |
 | E-9 | **Entschieden am 9. Dezember 2026:** Das Diagramm bleibt in allen Themes ein weißes Papierblatt. Zwei Paletten: CFT-Papierpalette (Standard) oder Modulfarben über `use_gramps_colors` und `gramps.gen.config` im Worker. Bildschirm, Export und Druck verwenden dieselben Farben (#24/#28). Ergänzung vom 11. Dezember: Mit CFT 0.9.3 vier Geschlechtswerte männlich, weiblich, other und unbekannt; `SEX X` wird gemäß #44 zu `O` |
-| E-10 | **Entschieden am 26. Dezember 2026** auf Grundlage von [Josés Planung für CFT 1.1.0](https://gramps.discourse.group/t/contextual-family-trees-cft-discussing-version-1-1-0/10406): Das Diagramm unterscheidet biologische und nicht biologische Eltern-Kind-Beziehungen; die genaue Art nennt das Popup. Der Vorrang der Elternfamilie ist wählbar (biologisch, nicht biologisch, Reihenfolge der Quelle). Der Beziehungstyp wird je Elternteil übergeben. Rada und Siegelung gelten wie „Sponsored“ und werden nie Elternfamilie. Umsetzung mit CFT 1.1.0 (#29/#30, #78); bis dahin gilt E-2 |
+| E-10 | **Entschieden am 26. Dezember 2026** auf Grundlage von [Josés Planung für CFT 1.1.0](https://gramps.discourse.group/t/contextual-family-trees-cft-discussing-version-1-1-0/10406): Das Diagramm unterscheidet biologische und nicht biologische Eltern-Kind-Beziehungen; die genaue Art nennt das Popup. Der Vorrang der Elternfamilie ist wählbar (biologisch, nicht biologisch, Reihenfolge der Quelle). Der Beziehungstyp wird je Elternteil übergeben. Nicht wählbar ist eine Familie, wenn jeder vorhandene Elternteil „Sponsored“ oder „None“ ist. Ob Rada- bzw. Siegelungsverknüpfungen eine Elternfamilie begründen, legt der Administrator je Art fest (Vorgabe: nein, dann wie „Sponsored“; #82). Umsetzung mit CFT 1.1.0 (#29/#30, #78, #80) |
 
 Die Architekturentscheidung ist verbindlich. Die GPL-3.0-or-later-Freigabe der
 Ersatzmodule ist veröffentlicht und am 12. Dezember 2026 geprüft. #37 wird als
@@ -123,7 +123,7 @@ dadurch nicht erneut zur Entscheidung gestellt. Siehe [Einbindungsstand](runtime
 
 ## Offene Punkte und Phasen
 
-Adoption und Pflege sind mit E-10 entschieden; offen ist das Datenformat von CFT 1.1.0.
+Adoption und Pflege sind mit E-10 entschieden; das Datenformat steht mit CFT 1.1.0 fest (#80).
 Seine grundsätzliche Unterstützung des Ports liegt vor. Ein Repository und der
 Upstream-Fork sind inzwischen angelegt; sie sind keine offenen Voraussetzungen mehr.
 Die genaue Position des Familienseiten-Buttons und sein Hook müssen getestet werden.
@@ -133,7 +133,7 @@ Die genaue Position des Familienseiten-Buttons und sein Hook müssen getestet we
 | O-5 | Weitere Ehen sind als Randstriche schwer erkennbar (Discourse #46: nummerierter Kreis vorgeschlagen) | mit dem Autor abstimmen (CFT-35), Legende |
 | O-6 | Beschriftung läuft bei kleinen Boxen über (Discourse #42/#45) | Testfall sechs Generationen mit langen Namen (CFT-03, CFT-38) |
 | O-8 | Durch José in CFT 0.9.3 geklärt: other mit eigener Farbe und Legende | Reader-Zuordnung `SEX X` → `O` mit #44 umgesetzt; Legendenbegriffe vom jeweiligen Core (2.3 Enum, 2.2 SexXValue). Vierte Modulfarbe in #24 |
-| O-7 | CFT 1.1.0 erhält eine Einzelperson als Wurzel, mit Vorfahren und ohne Kinder | Einstieg in webtrees und Verhältnis zur Fokuskind-Lösung (F-03 Fall 3, F-24) in #78 klären |
+| O-7 | CFT 1.1.0 erhält eine Einzelperson als Wurzel, mit Vorfahren und ohne Kinder | Admin-Option, Vorgabe aus; Einstieg in webtrees und Verhältnis zur Fokuskind-Lösung (F-03 Fall 3, F-24) in #81 |
 
 0. Grundlagen: Modul, CI, Testdaten, Referenz-Harness.
 1. Lauffähiges Diagramm: Reader, Datenschutz, PeopleMap-Endpunkt, Pyodide/Original-SVG, Hit-Regionen und SVG-Export.

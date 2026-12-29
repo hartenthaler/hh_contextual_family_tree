@@ -438,8 +438,8 @@
     "planId": "CFT-31",
     "phase": 3,
     "title": "Adoptiv- und Pflegefamilien umsetzen",
-    "acceptance": "Nach Entscheidung E-6 Datenmodell und Darstellung erweitern. PEDI und soziale Eltern-Kind-Zuordnung erhalten; biologische und soziale Abstammung nicht vermischen.",
-    "requirements": "O-1",
+    "acceptance": "Nicht biologische Eltern-Kind-Beziehungen gemäß E-10 übernehmen: Kennzeichnung durch CFT 1.1.0, genaue Art im Popup, wählbarer Vorrang der Elternfamilie; Teilaufgaben #80, #82, #85.",
+    "requirements": "O-1, E-10",
     "labels": [
       "backend",
       "frontend"
@@ -757,5 +757,119 @@
     "acceptance": "Vertrag und gezielte Abnahme in docs/places.md: PLAC, lokale _LOC- und optionale GOV-Quellen mit sichtbarem Zeitbezug; datierte Varianten und administrative Alternativen; GOV nur beim Popup-Abruf; Core-Datenschutz, Cache und Limits erhalten.",
     "status": "Abgeschlossen auf Wunsch des Maintainers mit Release 2.2.6.4: PLAC, lokale _LOC- und optionale GOV-Hierarchien getrennt nach Ereignisdatum/heute. Lokalisierte Gültigkeitsdaten, Quellen in Klammern; GOV bis Bundesland/Staat einschließlich Regierungsbezirk. Gleichrangige Namen mit / je Hierarchiestufe, Nutzersprache bevorzugt, sonst uneingeschränkte Namen. PLAC-Ausgabe vom Maintainer am Server bestätigt; gezielte Core-2.2/2.3.0-dev- und Offline-GOV-Prüfungen bestanden.",
     "state": "closed"
+  },
+  {
+    "planId": "CFT-61",
+    "phase": 3,
+    "title": "Upstream-Update auf CFT 1.1.0",
+    "acceptance": "Original-Dateien von CFT 1.1.0 unverändert einbinden und pinnen (E-7); Prüfsummen, Laufzeitpaket, Adapter, Referenzdaten, SVG-Vertrag, Export und Druck auf webtrees 2.2 und 2.3 prüfen.",
+    "labels": [
+      "phase-3",
+      "upstream"
+    ],
+    "issueNumber": 78,
+    "url": "https://github.com/hartenthaler/hh_contextual_family_tree/issues/78"
+  },
+  {
+    "planId": "CFT-62",
+    "phase": 3,
+    "title": "Datenübergabe im Format von CFT 1.1.0",
+    "acceptance": "parent_pairs, parent_relationships, parent_relation_types, parent_biological, has_descendants und child_order_by_parents je Elternpaar; Beziehungsart je Elternteil aus PEDI, ADOP und _FREL/_MREL nur aus sichtbaren Fakten; Elternwahl mit drei Modi im Reader; Datumsspannen mit end_year.",
+    "labels": [
+      "phase-3",
+      "backend",
+      "privacy",
+      "upstream"
+    ],
+    "issueNumber": 80,
+    "url": "https://github.com/hartenthaler/hh_contextual_family_tree/issues/80"
+  },
+  {
+    "planId": "CFT-63",
+    "phase": 3,
+    "title": "Admin-Option: Einzelpersonen als Wurzel",
+    "acceptance": "Admin-Option, Vorgabe aus; bei Freigabe Einzel- und Einelternwurzel im Diagramm wählbar; Randmarken, Zeitachse und Fokuskind geprüft.",
+    "labels": [
+      "phase-3",
+      "backend",
+      "frontend"
+    ],
+    "issueNumber": 81,
+    "url": "https://github.com/hartenthaler/hh_contextual_family_tree/issues/81"
+  },
+  {
+    "planId": "CFT-64",
+    "phase": 3,
+    "title": "Admin-Option: Rada- und Siegelungsfamilien als Elternfamilie",
+    "acceptance": "Je Art eine Admin-Option, Vorgabe aus (dann wie Sponsored); bei an wählbar wie Adopted/Foster; Popup nennt die Art in jedem Fall.",
+    "labels": [
+      "phase-3",
+      "backend"
+    ],
+    "issueNumber": 82,
+    "url": "https://github.com/hartenthaler/hh_contextual_family_tree/issues/82"
+  },
+  {
+    "planId": "CFT-65",
+    "phase": 3,
+    "title": "Detailpanel und Hervorhebung aus CFT 1.1.0 mit #72 abgleichen",
+    "acceptance": "Keine doppelte Markierung; Original-Hervorhebung über selected_person_id nutzen, wenn gleichwertig; Popup nennt Art jeder Elternbeziehung und alle Familien der Person.",
+    "labels": [
+      "phase-3",
+      "frontend",
+      "accessibility"
+    ],
+    "issueNumber": 83,
+    "url": "https://github.com/hartenthaler/hh_contextual_family_tree/issues/83"
+  },
+  {
+    "planId": "CFT-66",
+    "phase": 3,
+    "title": "Zeitachse mit der Zeitskala von CFT 1.1.0 abgleichen",
+    "acceptance": "Achsensegmente stimmen mit den adaptiven Abständen von 1.1.0; Einzelwurzel, Export und Druck geprüft.",
+    "labels": [
+      "phase-3",
+      "frontend",
+      "upstream"
+    ],
+    "issueNumber": 84,
+    "url": "https://github.com/hartenthaler/hh_contextual_family_tree/issues/84"
+  },
+  {
+    "planId": "CFT-67",
+    "phase": 3,
+    "title": "Abnahme nicht biologischer Beziehungen",
+    "acceptance": "Erwartete Darstellung je Fall aus komplex.ged und komplex-erweitert.ged beschrieben und mit Bild belegt; webtrees 2.2 und 2.3.",
+    "labels": [
+      "phase-3",
+      "test"
+    ],
+    "issueNumber": 85,
+    "url": "https://github.com/hartenthaler/hh_contextual_family_tree/issues/85"
+  },
+  {
+    "planId": "CFT-68",
+    "phase": 3,
+    "title": "Admin-Oberfläche übersichtlicher gestalten",
+    "acceptance": "Abschnitte für Freigaben, Vorgaben, Zeitskala/Pfeile, Farben, Orte und Laufzeit; Core-Bootstrap, alle Themes, Tastatur und Screenreader; gespeicherte Werte bleiben erhalten.",
+    "labels": [
+      "cross-cutting",
+      "frontend",
+      "accessibility"
+    ],
+    "issueNumber": 86,
+    "url": "https://github.com/hartenthaler/hh_contextual_family_tree/issues/86"
+  },
+  {
+    "planId": "CFT-69",
+    "phase": 3,
+    "title": "Erfolgsmeldung an José nach Phase 3",
+    "acceptance": "Nach Abschluss von #78 und #30 Erfolgsmeldung mit Hinweis zur Rada-/Siegelungsregel (#82) an José; Ergebnis in #34.",
+    "labels": [
+      "cross-cutting",
+      "upstream"
+    ],
+    "issueNumber": 87,
+    "url": "https://github.com/hartenthaler/hh_contextual_family_tree/issues/87"
   }
 ]
