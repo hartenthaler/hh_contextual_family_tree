@@ -46,6 +46,7 @@ final class RendererMessages
         return [
             'root' => I18N::translate('Make root'),
             'ownFamilyRoot' => I18N::translate('Use family with partner as root'),
+            'singleRoot' => I18N::translate('Show alone with ancestors'),
             'person' => I18N::translate('View individual'),
             'edit' => MoreI18N::xlate('Edit'),
             'close' => MoreI18N::xlate('close'),

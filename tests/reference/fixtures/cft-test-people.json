@@ -1121,7 +1121,8 @@
     ],
     "selected": "F_ROOT",
     "focus": "I_ROOT",
-    "message": null
+    "message": null,
+    "individual": null
   },
   "warnings": [
     "Repeated visible unions of the same couple have been combined."

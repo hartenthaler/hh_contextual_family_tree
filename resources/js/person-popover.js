@@ -126,6 +126,15 @@ export function personContent(person, payload, labels, navigate) {
     });
     actions.append(button);
   }
+  // Individual root (#81): only offered when the administrator chose individual roots.
+  const singleUrl = localUrl(person.single_root_url);
+  if (singleUrl) {
+    const single = node('button', labels.singleRoot, 'btn btn-sm btn-outline-primary');
+    single.type = 'button';
+    single.dataset.cftSingleRoot = '';
+    single.addEventListener('click', () => navigate(singleUrl));
+    actions.append(single);
+  }
   // The core person page supplies its ordinary editing actions according to canEdit().
   // Do not add a duplicate button or expose a raw-editor link from older payloads.
   if (localUrl(person.url)) {

@@ -41,6 +41,7 @@ final class SettingsPage
             'options' => $settings->defaults(), 'colors' => $settings->colors(),
             'time_axis' => $settings->timeAxisAllowed(),
             'parent_rules' => $settings->parentRules(),
+            'individual_roots' => $settings->individualRoots(),
             'hidden_confederations' => implode(', ', $settings->hiddenConfederations()),
             'runtime_base' => (new ChartRuntimeConfig($this->module))->baseUrl(),
         ])->withHeader('Cache-Control', 'private, no-store');
@@ -64,6 +65,8 @@ final class SettingsPage
         $this->module->setPreference('show_family_page_button',
             $reset || ($values['show_family_page_button'] ?? '0') === '1' ? '1' : '0');
         $this->module->setPreference('time_axis', !$reset && ($values['time_axis'] ?? '0') === '1' ? '1' : '0');
+        $this->module->setPreference('individual_roots',
+            !$reset && ($values['individual_roots'] ?? '0') === '1' ? '1' : '0');
         foreach (['rada_parent_family', 'sealing_parent_family'] as $key) {
             $this->module->setPreference($key, !$reset && ($values[$key] ?? '0') === '1' ? '1' : '0');
         }

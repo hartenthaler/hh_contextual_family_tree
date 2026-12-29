@@ -79,9 +79,14 @@ def prepare(document, *, infant_age=5, minor_age=18, max_age=95):
                 for family in raw['families']]
         people[key] = person
     root = document['root']
+    selection = document.get('selection', {})
+    # An individual root (#81) has no family; the original marks it with a tuple key.
+    individual = selection.get('individual')
+    family = ('individual', individual) if individual else selection.get('selected')
     rows, others = compute(people, root['h'], root['m'], document['generations'],
                            reference_year=document['reference_year'], infant_age=infant_age, minor_age=minor_age,
-                           max_age=max_age, root_family_handle=document.get('selection', {}).get('selected'))
+                           max_age=max_age, root_family_handle=family,
+                           root_child_ids=document.get('root_children'))
     for row in rows:
         statuses = list(row.get('status') or '')
         for index, person_id in enumerate(row.get('child_ids', [])):
