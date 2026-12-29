@@ -103,7 +103,12 @@ final class ChartDetails
         if ($types === [] || $plain) {
             return [];
         }
-        $sex = $person->sex() === 'M' ? 'Male pedigree' : ($person->sex() === 'F' ? 'Female pedigree' : 'Pedigree');
+        // The visible SEX fact; Individual::sex() is a string in 2.2 and an enum in 2.3.
+        $sex = 'Pedigree';
+        foreach ($this->visibility->facts($person, ['SEX']) as $fact) {
+            $sex = match ($fact->value()) { 'M' => 'Male pedigree', 'F' => 'Female pedigree', default => 'Pedigree' };
+            break;
+        }
         $result = [];
         foreach ($types as [$xref, $pair, $kinds]) {
             $family = Registry::familyFactory()->make($xref, $this->visibility->tree);
