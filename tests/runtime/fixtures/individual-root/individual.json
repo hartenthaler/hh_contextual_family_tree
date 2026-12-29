@@ -1,0 +1,425 @@
+{
+ "schema": "cft-people-map/1",
+ "root": {
+  "h": "",
+  "m": "I_SP_CHILD2"
+ },
+ "generations": 4,
+ "reference_year": 2026,
+ "people": {
+  "I_SP_CHILD1": {
+   "id": "I_SP_CHILD1",
+   "name": "First Child",
+   "name_parts": [
+    "First",
+    "Child",
+    [
+     [
+      "",
+      "Child",
+      ""
+     ]
+    ],
+    ""
+   ],
+   "sex": "M",
+   "birth": {
+    "year": 1955,
+    "month": 0,
+    "day": 0,
+    "end_year": null,
+    "qualifier": "exact",
+    "sort_value": 2435109
+   },
+   "death": null,
+   "life_events": [],
+   "alive": "Y",
+   "father": "",
+   "mother": "I_SP_MOTHER",
+   "parent_pairs": [
+    [
+     "",
+     "I_SP_MOTHER"
+    ]
+   ],
+   "parent_relationships": [
+    [
+     "F_SP",
+     [
+      "",
+      "I_SP_MOTHER"
+     ],
+     true
+    ]
+   ],
+   "parent_relation_types": [
+    [
+     "F_SP",
+     [
+      "",
+      "I_SP_MOTHER"
+     ],
+     [
+      null,
+      "birth"
+     ]
+    ]
+   ],
+   "parent_biological": true,
+   "parent_family_handle": "F_SP",
+   "families": [],
+   "has_descendants": false,
+   "marriages": [],
+   "birth_fallback": null,
+   "death_fallback": null,
+   "recorded_birth": "1955",
+   "recorded_death": null
+  },
+  "I_SP_CHILD2": {
+   "id": "I_SP_CHILD2",
+   "name": "Second Child",
+   "name_parts": [
+    "Second",
+    "Child",
+    [
+     [
+      "",
+      "Child",
+      ""
+     ]
+    ],
+    ""
+   ],
+   "sex": "F",
+   "birth": {
+    "year": 1958,
+    "month": 0,
+    "day": 0,
+    "end_year": null,
+    "qualifier": "exact",
+    "sort_value": 2436205
+   },
+   "death": null,
+   "life_events": [],
+   "alive": "Y",
+   "father": "",
+   "mother": "I_SP_MOTHER",
+   "parent_pairs": [
+    [
+     "",
+     "I_SP_MOTHER"
+    ]
+   ],
+   "parent_relationships": [
+    [
+     "F_SP",
+     [
+      "",
+      "I_SP_MOTHER"
+     ],
+     true
+    ]
+   ],
+   "parent_relation_types": [
+    [
+     "F_SP",
+     [
+      "",
+      "I_SP_MOTHER"
+     ],
+     [
+      null,
+      "birth"
+     ]
+    ]
+   ],
+   "parent_biological": true,
+   "parent_family_handle": "F_SP",
+   "families": [],
+   "has_descendants": false,
+   "marriages": [],
+   "birth_fallback": null,
+   "death_fallback": null,
+   "recorded_birth": "1958",
+   "recorded_death": null
+  },
+  "I_SP_GRANDMA": {
+   "id": "I_SP_GRANDMA",
+   "name": "Single Grandmother",
+   "name_parts": [
+    "Single",
+    "Grandmother",
+    [
+     [
+      "",
+      "Grandmother",
+      ""
+     ]
+    ],
+    ""
+   ],
+   "sex": "F",
+   "birth": {
+    "year": 1902,
+    "month": 0,
+    "day": 0,
+    "end_year": null,
+    "qualifier": "exact",
+    "sort_value": 2415751
+   },
+   "death": null,
+   "life_events": [
+    {
+     "year": 1928,
+     "month": 0,
+     "day": 0,
+     "end_year": null,
+     "qualifier": "exact",
+     "sort_value": 2425247
+    }
+   ],
+   "alive": "Y",
+   "father": "",
+   "mother": "",
+   "parent_pairs": [],
+   "parent_relationships": [],
+   "parent_relation_types": [],
+   "parent_biological": true,
+   "parent_family_handle": null,
+   "families": [
+    {
+     "handle": "F_SP_PARENTS",
+     "id": "F_SP_PARENTS",
+     "father": "I_SP_GRANDPA",
+     "mother": "I_SP_GRANDMA",
+     "date": {
+      "year": 1928,
+      "month": 0,
+      "day": 0,
+      "end_year": null,
+      "qualifier": "exact",
+      "sort_value": 2425247
+     },
+     "split": null,
+     "status": "M",
+     "child_order_by_parents": [
+      {
+       "father": "I_SP_GRANDPA",
+       "mother": "I_SP_GRANDMA",
+       "children": [
+        "I_SP_MOTHER"
+       ]
+      }
+     ]
+    }
+   ],
+   "has_descendants": true,
+   "marriages": [
+    {
+     "spouse": "I_SP_GRANDPA",
+     "status": "M",
+     "date": {
+      "year": 1928,
+      "month": 0,
+      "day": 0,
+      "end_year": null,
+      "qualifier": "exact",
+      "sort_value": 2425247
+     },
+     "split": null
+    }
+   ],
+   "birth_fallback": null,
+   "death_fallback": null,
+   "recorded_birth": "1902",
+   "recorded_death": null
+  },
+  "I_SP_GRANDPA": {
+   "id": "I_SP_GRANDPA",
+   "name": "Single Grandfather",
+   "name_parts": [
+    "Single",
+    "Grandfather",
+    [
+     [
+      "",
+      "Grandfather",
+      ""
+     ]
+    ],
+    ""
+   ],
+   "sex": "M",
+   "birth": {
+    "year": 1900,
+    "month": 0,
+    "day": 0,
+    "end_year": null,
+    "qualifier": "exact",
+    "sort_value": 2415021
+   },
+   "death": null,
+   "life_events": [
+    {
+     "year": 1928,
+     "month": 0,
+     "day": 0,
+     "end_year": null,
+     "qualifier": "exact",
+     "sort_value": 2425247
+    }
+   ],
+   "alive": "Y",
+   "father": "",
+   "mother": "",
+   "parent_pairs": [],
+   "parent_relationships": [],
+   "parent_relation_types": [],
+   "parent_biological": true,
+   "parent_family_handle": null,
+   "families": [
+    {
+     "handle": "F_SP_PARENTS",
+     "id": "F_SP_PARENTS",
+     "father": "I_SP_GRANDPA",
+     "mother": "I_SP_GRANDMA",
+     "date": {
+      "year": 1928,
+      "month": 0,
+      "day": 0,
+      "end_year": null,
+      "qualifier": "exact",
+      "sort_value": 2425247
+     },
+     "split": null,
+     "status": "M",
+     "child_order_by_parents": [
+      {
+       "father": "I_SP_GRANDPA",
+       "mother": "I_SP_GRANDMA",
+       "children": [
+        "I_SP_MOTHER"
+       ]
+      }
+     ]
+    }
+   ],
+   "has_descendants": true,
+   "marriages": [
+    {
+     "spouse": "I_SP_GRANDMA",
+     "status": "M",
+     "date": {
+      "year": 1928,
+      "month": 0,
+      "day": 0,
+      "end_year": null,
+      "qualifier": "exact",
+      "sort_value": 2425247
+     },
+     "split": null
+    }
+   ],
+   "birth_fallback": null,
+   "death_fallback": null,
+   "recorded_birth": "1900",
+   "recorded_death": null
+  },
+  "I_SP_MOTHER": {
+   "id": "I_SP_MOTHER",
+   "name": "Single Mother",
+   "name_parts": [
+    "Single",
+    "Mother",
+    [
+     [
+      "",
+      "Mother",
+      ""
+     ]
+    ],
+    ""
+   ],
+   "sex": "F",
+   "birth": {
+    "year": 1930,
+    "month": 0,
+    "day": 0,
+    "end_year": null,
+    "qualifier": "exact",
+    "sort_value": 2425978
+   },
+   "death": null,
+   "life_events": [],
+   "alive": "Y",
+   "father": "I_SP_GRANDPA",
+   "mother": "I_SP_GRANDMA",
+   "parent_pairs": [
+    [
+     "I_SP_GRANDPA",
+     "I_SP_GRANDMA"
+    ]
+   ],
+   "parent_relationships": [
+    [
+     "F_SP_PARENTS",
+     [
+      "I_SP_GRANDPA",
+      "I_SP_GRANDMA"
+     ],
+     true
+    ]
+   ],
+   "parent_relation_types": [
+    [
+     "F_SP_PARENTS",
+     [
+      "I_SP_GRANDPA",
+      "I_SP_GRANDMA"
+     ],
+     [
+      "birth",
+      "birth"
+     ]
+    ]
+   ],
+   "parent_biological": true,
+   "parent_family_handle": "F_SP_PARENTS",
+   "families": [
+    {
+     "handle": "F_SP",
+     "id": "F_SP",
+     "father": "",
+     "mother": "I_SP_MOTHER",
+     "date": null,
+     "split": null,
+     "status": "O",
+     "child_order_by_parents": [
+      {
+       "father": "",
+       "mother": "I_SP_MOTHER",
+       "children": [
+        "I_SP_CHILD1",
+        "I_SP_CHILD2"
+       ]
+      }
+     ]
+    }
+   ],
+   "has_descendants": true,
+   "marriages": [],
+   "birth_fallback": null,
+   "death_fallback": null,
+   "recorded_birth": "1930",
+   "recorded_death": null
+  }
+ },
+ "selection": {
+  "choices": [],
+  "selected": null,
+  "focus": null,
+  "message": null,
+  "individual": "I_SP_CHILD2"
+ },
+ "warnings": []
+}

@@ -25,7 +25,10 @@ couple without reloading Python.
 For example, select a person with two unions, choose the second union, then
 choose another union of that person's partner. The selected family is the root.
 If the person has no complete accessible union, the family of origin can be used
-and that person is marked as the focus child.
+and that person is marked as the focus child. Alternatively, depending on the
+administrator's choice, the person is shown alone with their ancestors; a family
+with only one known parent can then also be the root, and the popup offers
+**Show alone with ancestors** for anyone.
 
 **Parent family for the ancestry** (chart preferences) decides whose ancestors are
 shown when a person has several parent families, for example birth parents and

@@ -40,6 +40,7 @@ final readonly class ChartData implements RequestHandlerInterface
         $query = $request->getQueryParams();
         $xref = $request->getAttribute('xref');
         $family = $query['family'] ?? null;
+        $single = $family === null && ($query['single'] ?? '') === '1';
         $context = $query['context'] ?? 'chart';
         $settings = new ChartSettings($this->module);
         $generations = $query['generations'] ?? $settings->effective()['generations'];
@@ -59,13 +60,14 @@ final readonly class ChartData implements RequestHandlerInterface
             $visibility = new VisibilityPolicy($tree, $this->module);
             $visibility->assertScope($context === 'tab');
             $rules = $settings->parentRules();
-            $map = (new TreeReader($visibility, $rules))->read($xref, $family, (int) $generations);
+            $map = (new TreeReader($visibility, $rules, $settings->individualRoots()))
+                ->read($xref, $family, (int) $generations, null, $single);
             $options = $settings->effective();
             if ($context === 'tab') {
                 $options['show_title'] = false;
                 $options['show_footer'] = false;
             }
-            $details = (new ChartDetails($visibility, $options, $rules))->read($map,
+            $details = (new ChartDetails($visibility, $options, $rules, $settings->individualRoots()))->read($map,
                 $context === 'tab' ? $this->module->name() : null);
             $data = ['schema' => 'cft-chart-data/1',
                 'request' => ['xref' => $xref, 'family' => $map->selection->selected,

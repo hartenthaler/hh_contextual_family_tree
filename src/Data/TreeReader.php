@@ -25,7 +25,11 @@ final readonly class TreeReader
     public const MAX_PEOPLE = 10000;
     private const MAX_ROOT_FAMILIES = 10000;
 
-    public function __construct(private VisibilityPolicy $visibility, private ParentRules $rules = new ParentRules())
+    /** @param bool $individualRoots administrator choice (#81): a person without a partner is shown alone
+     *  with their ancestry, and single-parent families can be roots; otherwise the family of origin with a focus child.
+     */
+    public function __construct(private VisibilityPolicy $visibility, private ParentRules $rules = new ParentRules(),
+        private bool $individualRoots = false)
     {
     }
 
@@ -38,23 +42,28 @@ final readonly class TreeReader
         return $person;
     }
 
-    /** @return array{xref:string,h:string,m:string,label:string}|null */
+    /** Complete couples; with individual roots also families with a single visible partner.
+     *  @return array{xref:string,h:string,m:string,label:string}|null
+     */
     private function choice(Family $family, FamilyReader $reader): array|null
     {
         [$h, $m] = $reader->partners($family);
-        if ($h === null || $m === null || $h->xref() === $m->xref()) {
+        if (($h === null && $m === null) || ($h !== null && $h->xref() === $m?->xref())
+            || (($h === null || $m === null) && !$this->individualRoots)) {
             return null;
         }
         $date = $reader->union($family, '')->date;
-        $label = $this->visibility->name($h) . ' + ' . $this->visibility->name($m);
-        return ['xref' => $family->xref(), 'h' => $h->xref(), 'm' => $m->xref(),
+        $label = implode(' + ', array_map(fn (Individual $partner): string => $this->visibility->name($partner),
+            array_filter([$h, $m])));
+        return ['xref' => $family->xref(), 'h' => $h?->xref() ?? '', 'm' => $m?->xref() ?? '',
             'label' => $label . ($date === null ? '' : ' — ' . $date->year)];
     }
 
-    public function rootFamilies(string $xref, string|null $family = null): RootSelection
+    /** @param bool $single explicit request to show the person alone (only with individual roots) */
+    public function rootFamilies(string $xref, string|null $family = null, bool $single = false): RootSelection
     {
         $this->visibility->assertScope();
-        return $this->select($this->individual($xref), $family, new FamilyReader($this->visibility, $this->rules));
+        return $this->select($this->individual($xref), $family, new FamilyReader($this->visibility, $this->rules), $single);
     }
 
     /** @param list<Family> $families
@@ -149,13 +158,20 @@ final readonly class TreeReader
         $this->visibility->deny();
     }
 
-    private function select(Individual $person, string|null $requested, FamilyReader $reader): RootSelection
+    private function select(Individual $person, string|null $requested, FamilyReader $reader,
+        bool $single = false): RootSelection
     {
+        if ($this->individualRoots && $single && $requested === null) {
+            return new RootSelection([], null, null, null, $person->xref());
+        }
         $own = $this->completeFamilies($reader->spouseFamilies($person), $reader);
         $origins = $this->completeFamilies($reader->parentFamilies($person), $reader);
         if ($requested !== null) {
             $selected = $this->reachableRoot(array_merge($own, $origins), $requested, $reader);
         } else {
+            if ($own === [] && $this->individualRoots) {
+                return new RootSelection([], null, null, null, $person->xref());
+            }
             $parent = $reader->parents($person)['family'];
             $selected = $own[0] ?? ($parent !== null && $this->choice($parent, $reader) !== null ? $parent : null);
         }
@@ -171,16 +187,26 @@ final readonly class TreeReader
     }
 
     public function read(string $xref, string|null $family = null, int $generations = 2,
-        int|null $referenceYear = null): PeopleMap
+        int|null $referenceYear = null, bool $single = false): PeopleMap
     {
         if (!GenerationLimits::isValid($generations)) {
             throw new InvalidArgumentException('Generations must be between 1 and ' . GenerationLimits::MAX . '.');
         }
         $this->visibility->assertScope();
         $families = new FamilyReader($this->visibility, $this->rules);
-        $selection = $this->select($this->individual($xref), $family, $families);
+        $person = $this->individual($xref);
+        $selection = $this->select($person, $family, $families, $single);
         $choices = array_column($selection->choices, null, 'xref');
         $root = $choices[$selection->selected ?? ''] ?? ['h' => '', 'm' => ''];
+        if ($selection->individual !== null) {
+            // The original places a woman in the wife's slot, anyone else in the husband's slot.
+            $female = false;
+            foreach ($this->visibility->facts($person, ['SEX']) as $fact) {
+                $female = $fact->value() === 'F';
+                break;
+            }
+            $root = $female ? ['h' => '', 'm' => $person->xref()] : ['h' => $person->xref(), 'm' => ''];
+        }
         [$required, $placeholders, $ancestry] = $this->collect($root['h'], $root['m'], $generations + 2, $families);
         uksort($required, static fn (string|int $a, string|int $b): int => strnatcmp((string) $a, (string) $b));
         $reader = new PersonReader($this->visibility, $families);
@@ -191,8 +217,20 @@ final readonly class TreeReader
         // Anonymous children have no birth order; append after the visible records.
         ksort($placeholders);
         $people += $placeholders;
+        $rootChildren = null;
+        if ($selection->selected !== null && ($root['h'] === '' || $root['m'] === '')) {
+            // A single-parent family shows exactly its own children, not those of other unions.
+            $rootFamily = Registry::familyFactory()->make($selection->selected, $this->visibility->tree);
+            $rootChildren = $rootFamily === null ? [] : array_map(static fn (Individual $child): string => $child->xref(),
+                $families->children($rootFamily));
+            foreach ($placeholders as $id => $placeholder) {
+                if ([$placeholder['father'], $placeholder['mother']] === [$root['h'], $root['m']]) {
+                    $rootChildren[] = (string) $id;
+                }
+            }
+        }
         return new PeopleMap($selection, $root['h'], $root['m'], $generations,
-            $referenceYear ?? (int) date('Y'), $people, $families->warningsForAncestry($ancestry));
+            $referenceYear ?? (int) date('Y'), $people, $families->warningsForAncestry($ancestry), $rootChildren);
     }
 
     /** Layout attachment only, not a biological assertion about a protected child.

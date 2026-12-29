@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Contextual Family Tree\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 03:22+0100\n"
+"POT-Creation-Date: 2026-12-29 03:33+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -65,54 +65,54 @@ msgstr ""
 msgid "The root family is shown in addition."
 msgstr ""
 
-#: resources/views/chart-page.phtml:71 resources/views/person-tab.phtml:20
+#: resources/views/chart-page.phtml:74 resources/views/person-tab.phtml:20
 #, php-format
 msgid "Root: family of origin of %s"
 msgstr ""
 
-#: resources/views/chart-page.phtml:95 src/Presentation/RendererMessages.php:49
+#: resources/views/chart-page.phtml:98 src/Presentation/RendererMessages.php:50
 msgid "View individual"
 msgstr ""
 
-#: resources/views/chart-page.phtml:102 resources/views/person-tab.phtml:32
+#: resources/views/chart-page.phtml:105 resources/views/person-tab.phtml:32
 msgid "Chart controls"
 msgstr ""
 
-#: resources/views/chart-page.phtml:106 resources/views/person-tab.phtml:39
+#: resources/views/chart-page.phtml:109 resources/views/person-tab.phtml:39
 msgid "Fit to window"
 msgstr ""
 
-#: resources/views/chart-page.phtml:109 resources/views/chart-page.phtml:140
+#: resources/views/chart-page.phtml:112 resources/views/chart-page.phtml:143
 msgid "Legend"
 msgstr ""
 
-#: resources/views/chart-page.phtml:116
+#: resources/views/chart-page.phtml:119
 msgid "Include legend"
 msgstr ""
 
-#: resources/views/chart-page.phtml:122
+#: resources/views/chart-page.phtml:125
 msgid "Print"
 msgstr ""
 
-#: resources/views/chart-page.phtml:128 resources/views/chart-page.phtml:129
+#: resources/views/chart-page.phtml:131 resources/views/chart-page.phtml:132
 #: resources/views/settings-user.phtml:20
 msgid "Chart preferences"
 msgstr ""
 
-#: resources/views/chart-page.phtml:135 resources/views/person-tab.phtml:28
+#: resources/views/chart-page.phtml:138 resources/views/person-tab.phtml:28
 msgid "Try again"
 msgstr ""
 
-#: resources/views/chart-page.phtml:137
+#: resources/views/chart-page.phtml:140
 msgid "Click a person for details; double-click to change the root. Use +/− to zoom, arrow keys to move, 0 to fit, and F for full screen."
 msgstr ""
 
-#: resources/views/chart-page.phtml:139 src/ContextualFamilyTreeModule.php:142
-#: src/Presentation/RendererMessages.php:99
+#: resources/views/chart-page.phtml:142 src/ContextualFamilyTreeModule.php:142
+#: src/Presentation/RendererMessages.php:100
 msgid "Contextual family tree"
 msgstr ""
 
-#: resources/views/chart-page.phtml:149 resources/views/person-tab.phtml:50
+#: resources/views/chart-page.phtml:152 resources/views/person-tab.phtml:50
 msgid "JavaScript is required to display the diagram."
 msgstr ""
 
@@ -128,79 +128,95 @@ msgstr ""
 msgid "Click a person for details; double-click to open their contextual family tree."
 msgstr ""
 
-#: resources/views/settings-admin.phtml:24
+#: resources/views/settings-admin.phtml:25
 msgid "These defaults apply to guests. Signed-in users can save their own chart preferences."
 msgstr ""
 
-#: resources/views/settings-admin.phtml:31
+#: resources/views/settings-admin.phtml:32
 msgid "Show the chart button on family pages"
 msgstr ""
 
-#: resources/views/settings-admin.phtml:37
+#: resources/views/settings-admin.phtml:38
 msgid "Allow time axes in the chart"
 msgstr ""
 
-#: resources/views/settings-admin.phtml:39
+#: resources/views/settings-admin.phtml:40
 msgid "Users can then display time axes in their chart preferences. If this is off, the option is not offered."
 msgstr ""
 
-#: resources/views/settings-admin.phtml:43
-msgid "Rada and sealing"
-msgstr ""
-
 #: resources/views/settings-admin.phtml:44
-msgid "Rada links can found a parent family for the ancestry"
+msgid "Root for a person without a partner"
 msgstr ""
 
 #: resources/views/settings-admin.phtml:45
-msgid "Sealing links can found a parent family for the ancestry"
+msgid "Family of origin, with the person as focus child"
+msgstr ""
+
+#: resources/views/settings-admin.phtml:46
+msgid "The person alone with their ancestors"
 msgstr ""
 
 #: resources/views/settings-admin.phtml:54
-msgid "If this is off, the child is still shown in that family, but its parents are not followed as ancestors."
+msgid "With the second option, a family with only one known parent can also be the root, with its children, and the person popup offers to show anyone alone with their ancestors."
+msgstr ""
+
+#: resources/views/settings-admin.phtml:58
+msgid "Rada and sealing"
+msgstr ""
+
+#: resources/views/settings-admin.phtml:59
+msgid "Rada links can found a parent family for the ancestry"
 msgstr ""
 
 #: resources/views/settings-admin.phtml:60
+msgid "Sealing links can found a parent family for the ancestry"
+msgstr ""
+
+#: resources/views/settings-admin.phtml:69
+msgid "If this is off, the child is still shown in that family, but its parents are not followed as ancestors."
+msgstr ""
+
+#: resources/views/settings-admin.phtml:75
 msgid "Hidden confederations (GOV identifiers)"
 msgstr ""
 
-#: resources/views/settings-admin.phtml:66
+#: resources/views/settings-admin.phtml:81
 msgid "These confederations are not shown in GOV hierarchies. Separate several identifiers with commas. Default: League of Nations, United Nations and European Union. Leave the field empty to show all confederations."
 msgstr ""
 
-#: resources/views/settings-admin.phtml:78
+#: resources/views/settings-admin.phtml:93
 msgid "The chart background stays white in both palettes, including exports."
 msgstr ""
 
-#: resources/views/settings-admin.phtml:82
+#: resources/views/settings-admin.phtml:97
 msgid "Restore original chart defaults"
 msgstr ""
 
-#: resources/views/settings-admin.phtml:88
+#: resources/views/settings-admin.phtml:103
 msgid "Runtime self-test"
 msgstr ""
 
-#: resources/views/settings-admin.phtml:89
+#: resources/views/settings-admin.phtml:104
 msgid "This check downloads the local runtime and starts Python without using family data."
 msgstr ""
 
-#: resources/views/settings-admin.phtml:91
+#: resources/views/settings-admin.phtml:106
 msgid "Check runtime"
 msgstr ""
 
-#: resources/views/settings-admin.phtml:101
+#: resources/views/settings-admin.phtml:116
 msgid "Size (bytes)"
 msgstr ""
 
-#: resources/views/settings-admin.phtml:110
+#: resources/views/settings-admin.phtml:125
 msgid "Checking runtime…"
 msgstr ""
 
-#: resources/views/settings-admin.phtml:111
+#: resources/views/settings-admin.phtml:126
 msgid "The runtime started successfully. No family data was used."
 msgstr ""
 
-#: resources/views/settings-admin.phtml:112
+#: resources/views/settings-admin.phtml:127
 msgid "The runtime check failed."
 msgstr ""
 
@@ -264,15 +280,15 @@ msgstr ""
 msgid "Genealogical chart data stays in memory; the module does not save it in browser storage."
 msgstr ""
 
-#: src/Data/ChartDetails.php:152
+#: src/Data/ChartDetails.php:157
 msgid "Stepchild"
 msgstr ""
 
-#: src/Data/ChartDetails.php:153
+#: src/Data/ChartDetails.php:158
 msgid "Sponsored"
 msgstr ""
 
-#: src/Data/ChartDetails.php:154
+#: src/Data/ChartDetails.php:159
 msgid "No parental relationship"
 msgstr ""
 
@@ -302,7 +318,7 @@ msgstr ""
 msgid "Historical hierarchy could not be determined."
 msgstr ""
 
-#: src/Data/Places/GovPlaces.php:53 src/Presentation/RendererMessages.php:58
+#: src/Data/Places/GovPlaces.php:53 src/Presentation/RendererMessages.php:59
 msgid "GOV hierarchy is not available."
 msgstr ""
 
@@ -330,11 +346,11 @@ msgstr ""
 msgid "GOV today"
 msgstr ""
 
-#: src/Data/TreeReader.php:165 src/Presentation/RendererMessages.php:59
+#: src/Data/TreeReader.php:181 src/Presentation/RendererMessages.php:60
 msgid "No accessible couple is available for this contextual family tree."
 msgstr ""
 
-#: src/Data/TreeReader.php:248 src/Data/TreeReader.php:263
+#: src/Data/TreeReader.php:286 src/Data/TreeReader.php:301
 msgid "This family tree contains too many records for one request."
 msgstr ""
 
@@ -342,15 +358,15 @@ msgstr ""
 msgid "Method not allowed."
 msgstr ""
 
-#: src/Http/ChartData.php:52 src/Http/ChartPage.php:55
+#: src/Http/ChartData.php:53 src/Http/ChartPage.php:55
 msgid "Invalid contextual family tree parameters."
 msgstr ""
 
-#: src/Http/ChartData.php:82 src/Privacy/VisibilityPolicy.php:55
+#: src/Http/ChartData.php:84 src/Privacy/VisibilityPolicy.php:55
 msgid "The requested family tree data is not available."
 msgstr ""
 
-#: src/Http/ChartData.php:85
+#: src/Http/ChartData.php:87
 msgid "The requested chart data exceeds the processing limit."
 msgstr ""
 
@@ -427,119 +443,123 @@ msgstr ""
 msgid "Use family with partner as root"
 msgstr ""
 
-#: src/Presentation/RendererMessages.php:56
-msgid "Shown as ancestors"
+#: src/Presentation/RendererMessages.php:49
+msgid "Show alone with ancestors"
 msgstr ""
 
 #: src/Presentation/RendererMessages.php:57
+msgid "Shown as ancestors"
+msgstr ""
+
+#: src/Presentation/RendererMessages.php:58
 msgid "Loading GOV hierarchies…"
 msgstr ""
 
-#: src/Presentation/RendererMessages.php:60
+#: src/Presentation/RendererMessages.php:61
 msgid "Full screen is not available in this browser."
 msgstr ""
 
-#: src/Presentation/RendererMessages.php:68
+#: src/Presentation/RendererMessages.php:69
 msgid "Contextual Family Trees — Legend"
 msgstr ""
 
-#: src/Presentation/RendererMessages.php:69
+#: src/Presentation/RendererMessages.php:70
 msgid "Known biological parent(s)"
 msgstr ""
 
-#: src/Presentation/RendererMessages.php:71
+#: src/Presentation/RendererMessages.php:72
 msgid "Marriage recorded"
 msgstr ""
 
-#: src/Presentation/RendererMessages.php:72
+#: src/Presentation/RendererMessages.php:73
 msgid "Marriage date known"
 msgstr ""
 
-#: src/Presentation/RendererMessages.php:73
+#: src/Presentation/RendererMessages.php:74
 msgid "Divorce recorded"
 msgstr ""
 
-#: src/Presentation/RendererMessages.php:74
+#: src/Presentation/RendererMessages.php:75
 msgid "Divorce date known"
 msgstr ""
 
-#: src/Presentation/RendererMessages.php:75
+#: src/Presentation/RendererMessages.php:76
 msgid "Missing dates"
 msgstr ""
 
-#: src/Presentation/RendererMessages.php:76
+#: src/Presentation/RendererMessages.php:77
 msgid "Previous family"
 msgstr ""
 
-#: src/Presentation/RendererMessages.php:77
+#: src/Presentation/RendererMessages.php:78
 msgid "Subsequent family"
 msgstr ""
 
-#: src/Presentation/RendererMessages.php:78
+#: src/Presentation/RendererMessages.php:79
 msgid "Further ancestry recorded"
 msgstr ""
 
-#: src/Presentation/RendererMessages.php:80
+#: src/Presentation/RendererMessages.php:81
 msgid "Without further news"
 msgstr ""
 
-#: src/Presentation/RendererMessages.php:81
+#: src/Presentation/RendererMessages.php:82
 msgid "Died in infancy (under 5 years)"
 msgstr ""
 
-#: src/Presentation/RendererMessages.php:82
+#: src/Presentation/RendererMessages.php:83
 msgid "Died as a minor (5–17 years)"
 msgstr ""
 
-#: src/Presentation/RendererMessages.php:83
+#: src/Presentation/RendererMessages.php:84
 msgid "Alive or died with no recorded descendants"
 msgstr ""
 
-#: src/Presentation/RendererMessages.php:84
+#: src/Presentation/RendererMessages.php:85
 msgid "With partner but no recorded descendants"
 msgstr ""
 
-#: src/Presentation/RendererMessages.php:85
+#: src/Presentation/RendererMessages.php:86
 msgid "With recorded descendants"
 msgstr ""
 
-#: src/Presentation/RendererMessages.php:86
+#: src/Presentation/RendererMessages.php:87
 msgid "Direct ancestor (connecting arrow)"
 msgstr ""
 
-#: src/Presentation/RendererMessages.php:87
+#: src/Presentation/RendererMessages.php:88
 msgid "Non-biological parental relationship"
 msgstr ""
 
-#: src/Presentation/RendererMessages.php:89
+#: src/Presentation/RendererMessages.php:90
 msgid "Date prefixes: ~ estimated, < before, > after, ? unknown."
 msgstr ""
 
-#: src/Presentation/RendererMessages.php:91
+#: src/Presentation/RendererMessages.php:92
 msgid "Dashed empty box: insufficient dates; one edge tick per other family."
 msgstr ""
 
-#: src/Presentation/RendererMessages.php:100
+#: src/Presentation/RendererMessages.php:101
 msgid "Box height represents lifespan. Dotted edges mark missing dates; ~ marks an estimate."
 msgstr ""
 
-#: src/Presentation/RendererMessages.php:101
+#: src/Presentation/RendererMessages.php:102
 msgid "These are drawing conventions, not additional recorded facts. Crossed rings also represent annulment."
 msgstr ""
 
-#: src/Presentation/RendererMessages.php:102
+#: src/Presentation/RendererMessages.php:103
 msgid "Date ranges such as BET 1800 AND 1810 appear as 1800–1810 for births and deaths. A marriage or separation is placed at the midpoint, here 1805. The popup shows the full recorded date."
 msgstr ""
 
-#: src/Presentation/RendererMessages.php:103
+#: src/Presentation/RendererMessages.php:104
 msgid "Prints the whole diagram on one page. Choose landscape orientation; browser headers and footers can be disabled."
 msgstr ""
 
-#: src/Presentation/RendererMessages.php:104
+#: src/Presentation/RendererMessages.php:105
 msgid "The diagram could not be exported. Try a lower PNG resolution or use SVG."
 msgstr ""
 
-#: src/Presentation/RendererMessages.php:105
+#: src/Presentation/RendererMessages.php:106
 msgid "Preparing the export…"
 msgstr ""
 
@@ -699,18 +719,18 @@ msgstr ""
 msgid "Long return arrow offset Y"
 msgstr ""
 
-#: src/Settings/ChartSettings.php:255
+#: src/Settings/ChartSettings.php:261
 msgid "Module palette: male"
 msgstr ""
 
-#: src/Settings/ChartSettings.php:256
+#: src/Settings/ChartSettings.php:262
 msgid "Module palette: female"
 msgstr ""
 
-#: src/Settings/ChartSettings.php:257
+#: src/Settings/ChartSettings.php:263
 msgid "Module palette: other"
 msgstr ""
 
-#: src/Settings/ChartSettings.php:258
+#: src/Settings/ChartSettings.php:264
 msgid "Module palette: unknown"
 msgstr ""

@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Administrators choose the root for a person without a partner (#81): the family
+  of origin with the person as focus child (as before), or the person alone with
+  their ancestors. With the second choice, a family with only one known parent can
+  be the root with its children, and the popup offers **Show alone with ancestors**
+  for anyone.
 - Administrators decide whether rada and sealing links can found a parent family
   for the ancestry; both are off initially (#82).
 - The person popup lists each parent family with the kind of each parent

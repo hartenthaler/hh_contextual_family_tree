@@ -27,7 +27,10 @@ Die Python-Laufzeit bleibt dabei geladen.
 Beispiel: Wählen Sie bei einer Person mit zwei Verbindungen die zweite Familie
 und danach eine weitere Verbindung ihres Partners. Diese Familie wird zur Wurzel.
 Hat eine Person keine vollständige zugängliche eigene Familie, kann ihre
-Herkunftsfamilie verwendet werden. Die Person erscheint als Fokuskind.
+Herkunftsfamilie verwendet werden. Die Person erscheint als Fokuskind. Je nach
+Einstellung des Administrators erscheint die Person stattdessen allein mit ihren
+Vorfahren; dann kann auch eine Familie mit nur einem bekannten Elternteil die
+Wurzel sein, und das Popup bietet für jede Person **Allein mit Vorfahren zeigen** an.
 
 **Elternfamilie für die Vorfahren** (Diagramm-Einstellungen) legt fest, deren
 Vorfahren gezeigt werden, wenn eine Person mehrere Elternfamilien hat, etwa

@@ -207,6 +207,12 @@ final readonly class ChartSettings
             $this->module->getPreference('sealing_parent_family', '0') === '1');
     }
 
+    /** Administrator setting (#81): a person without a partner as individual root instead of a focus child. */
+    public function individualRoots(): bool
+    {
+        return $this->module->getPreference('individual_roots', '0') === '1';
+    }
+
     /** Administrator setting only: whether time axes can be displayed at all. */
     public function timeAxisAllowed(): bool
     {

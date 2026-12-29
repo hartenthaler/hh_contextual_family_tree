@@ -8,6 +8,7 @@ use Fisharebest\Webtrees\Http\Exceptions\HttpException;
 use Fisharebest\Webtrees\Individual;
 use Hartenthaler\Webtrees\Module\ContextualFamilyTree\ContextualFamilyTreeModule;
 use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Data\TreeReader;
+use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Http\ChartPage;
 use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Settings\ChartSettings;
 use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Privacy\VisibilityPolicy;
 
@@ -39,13 +40,14 @@ final readonly class PersonTab
         if (!$visibility->person($individual)) {
             $visibility->deny();
         }
-        $selection = (new TreeReader($visibility, (new ChartSettings($this->module))->parentRules()))
+        $settings = new ChartSettings($this->module);
+        $selection = (new TreeReader($visibility, $settings->parentRules(), $settings->individualRoots()))
             ->rootFamilies($individual->xref());
         return view($this->module->name() . '::person-tab', [
             'title' => $this->module->title(), 'selection' => $selection,
             'individual_name' => $visibility->name($individual),
             'chart_url' => $this->module->chartUrl($individual,
-                ['family' => $selection->selected, 'generations' => 2]),
+                ChartPage::root($selection) + ['generations' => 2]),
             'runtime_config' => (new ChartRuntimeConfig($this->module))->make(
                 $individual->tree(), $individual->xref(), $selection, 2, true),
             'script_url' => $this->module->assetUrl('js/cft.min.js'),

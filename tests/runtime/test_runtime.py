@@ -57,6 +57,18 @@ class RuntimeTest(unittest.TestCase):
         rows, _ = adapter.prepare(document)
         self.assertEqual((rows[0]['family_before_h'], rows[0]['family_after_h']), (0, 1))
 
+    def test_individual_and_single_parent_roots(self):
+        # Reader output for #81: a person alone, and a single-parent family with its own children.
+        fixtures = ROOT / 'tests/runtime/fixtures/individual-root'
+        rows, _ = adapter.prepare(json.loads((fixtures / 'individual.json').read_text(encoding='utf-8')))
+        self.assertTrue(rows[0].get('individual_root'))
+        self.assertTrue(rows[0].get('individual_only'))
+        self.assertEqual(rows[0]['child_ids'], [])
+        rows, _ = adapter.prepare(json.loads((fixtures / 'single-parent.json').read_text(encoding='utf-8')))
+        self.assertTrue(rows[0].get('individual_root'))
+        self.assertFalse(rows[0].get('individual_only', False))
+        self.assertEqual(rows[0]['child_ids'], ['I_SP_CHILD1', 'I_SP_CHILD2'])
+
     def test_original_legend_labels_are_extractable(self):
         tree = ast.parse((RUNTIME / 'cft_cairo_renderer.py').read_text(encoding='utf-8'))
         required = set()

@@ -59,6 +59,13 @@ zugängliche vollständige Paare:
 4. Ohne zulässiges vollständiges Paar gibt es einen verständlichen Hinweis und
    keine Wurzel. Teilpaare können innerhalb der Vorfahrenstruktur vorkommen.
 
+Hat der Administrator Einzelwurzeln gewählt (#81), gelten auch Familien mit nur
+einem sichtbaren Partner als Wurzel; die PeopleMap enthält dann `root_children`
+mit genau den Kindern dieser Familie. Ohne eigene Familie, oder auf Anfrage mit
+`single=1`, wird die Person allein Wurzel: `selection.individual` nennt sie, eine
+Frau steht im Platz der Ehefrau, sonst im Platz des Ehemanns. `adapter.py` gibt
+dann `('individual', XREF)` als Wurzelfamilie an das Original.
+
 `read()` akzeptiert 1 bis `GenerationLimits::MAX` sichtbare Ahnengenerationen
 (derzeit 6). Die Obergrenze ist ausschließlich in `src/Data/GenerationLimits.php`
 festgelegt; Reader, HTTP-Validierung, Generationenauswahl und Einstellungsgrenzen
