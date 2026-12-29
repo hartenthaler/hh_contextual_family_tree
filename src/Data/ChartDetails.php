@@ -30,7 +30,7 @@ final class ChartDetails
 
     /** @param array<string,bool|int|float> $options */
     public function __construct(private readonly VisibilityPolicy $visibility, private readonly array $options = [],
-        private readonly ParentRules $rules = new ParentRules())
+        private readonly ParentRules $rules = new ParentRules(), private readonly bool $individualRoots = false)
     {
         $this->eventPlaces = new EventPlaces($visibility, $options);
     }
@@ -66,7 +66,8 @@ final class ChartDetails
                         'events' => $this->facts($family, ['MARR', 'DIV', 'ANUL', 'ENGA'])];
                 }
             }
-            $canRoot = $own !== [];
+            // With individual roots (#81) everyone can become a root, alone if without partner.
+            $canRoot = $own !== [] || $this->individualRoots;
             if (!$canRoot && $map->selection->focus !== $person->xref()) {
                 $parents = $reader->parents($person);
                 $canRoot = $parents['selected'][0] !== '' && $parents['selected'][1] !== '';
@@ -79,6 +80,10 @@ final class ChartDetails
                 'root_url' => !$canRoot ? null : ($tab !== null ? $identity['url'] : route(ChartPage::class,
                     ['tree' => $this->visibility->tree->name(), 'xref' => $person->xref(), 'generations' => $map->generations])),
                 'root_family_parameter' => $tab !== null ? 'cft_family' : 'family',
+                'single_root_url' => $this->individualRoots && $tab === null && $own !== []
+                    ? route(ChartPage::class, ['tree' => $this->visibility->tree->name(), 'xref' => $person->xref(),
+                        'generations' => $map->generations, 'single' => '1'])
+                    : null,
                 'events' => $this->facts($person, ['BIRT', 'CHR', 'BAPM', 'DEAT', 'BURI', 'CREM']),
                 'places_url' => ($this->options['place_gov_historical'] ?? false)
                     || ($this->options['place_gov_current'] ?? false)

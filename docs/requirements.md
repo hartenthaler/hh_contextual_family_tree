@@ -133,7 +133,7 @@ Die genaue Position des Familienseiten-Buttons und sein Hook müssen getestet we
 | O-5 | Weitere Ehen sind als Randstriche schwer erkennbar (Discourse #46: nummerierter Kreis vorgeschlagen) | mit dem Autor abstimmen (CFT-35), Legende |
 | O-6 | Beschriftung läuft bei kleinen Boxen über (Discourse #42/#45) | Testfall sechs Generationen mit langen Namen (CFT-03, CFT-38) |
 | O-8 | Durch José in CFT 0.9.3 geklärt: other mit eigener Farbe und Legende | Reader-Zuordnung `SEX X` → `O` mit #44 umgesetzt; Legendenbegriffe vom jeweiligen Core (2.3 Enum, 2.2 SexXValue). Vierte Modulfarbe in #24 |
-| O-7 | CFT 1.1.0 erhält eine Einzelperson als Wurzel, mit Vorfahren und ohne Kinder | Admin-Option, Vorgabe aus; Einstieg in webtrees und Verhältnis zur Fokuskind-Lösung (F-03 Fall 3, F-24) in #81 |
+| O-7 | Einzelperson als Wurzel, mit Vorfahren und ohne Kinder (CFT 1.1.0) | Der Administrator wählt für Personen ohne Partner zwischen Fokuskind und Einzelwurzel; bei Einzelwurzel auch Einelternfamilien als Wurzel und Popup-Aktion „Allein mit Vorfahren zeigen“ (#81) |
 
 0. Grundlagen: Modul, CI, Testdaten, Referenz-Harness.
 1. Lauffähiges Diagramm: Reader, Datenschutz, PeopleMap-Endpunkt, Pyodide/Original-SVG, Hit-Regionen und SVG-Export.

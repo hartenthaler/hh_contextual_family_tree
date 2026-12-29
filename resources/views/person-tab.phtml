@@ -28,7 +28,7 @@ use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Data\RootSelection;
             <?= I18N::translate('Try again') ?>
         </button>
     </div>
-    <section id="cft-viewer" <?= $selection->selected === null ? 'hidden' : '' ?>>
+    <section id="cft-viewer" <?= !$selection->hasRoot() ? 'hidden' : '' ?>>
         <div class="btn-toolbar gap-2 mb-2" role="toolbar" aria-label="<?= e(I18N::translate('Chart controls')) ?>">
             <div class="btn-group" role="group" aria-label="<?= MoreI18N::xlate('Zoom') ?>">
                 <button type="button" class="btn btn-outline-secondary" disabled data-cft-view="out"

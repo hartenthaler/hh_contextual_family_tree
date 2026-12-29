@@ -90,6 +90,14 @@ their meaning. Any combination is possible; if all are off, PLAC is restored.
 GOV requires an enabled, compatible GOV4Webtrees module and an explicit GOV ID.
 GOV data loads only when opening a person popup, not while preparing the chart.
 
+**Root for a person without a partner** (#81): a site-wide administrator choice.
+*Family of origin, with the person as focus child* (initially) shows the person's
+parents as the root couple. *The person alone with their ancestors* shows the
+person as individual root with the ancestry of both parents over the full width.
+With this choice, a family with only one known parent can also be the root, with
+exactly its own children, and the person popup offers **Show alone with
+ancestors** for anyone; the chart URL then carries `single=1`.
+
 **Rada and sealing** (#82): two site-wide administrator settings, initially off.
 They decide whether rada or sealing links can found a parent family for the
 ancestry. When off, the child still appears in that family, but its parents are

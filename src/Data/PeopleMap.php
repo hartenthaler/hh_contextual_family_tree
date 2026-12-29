@@ -13,9 +13,11 @@ final readonly class PeopleMap implements JsonSerializable
 {
     /** @param array<string,array<string,mixed>> $people
      *  @param list<string> $warnings
+     *  @param list<string>|null $rootChildren exact child sequence of a single-parent root family
      */
     public function __construct(public RootSelection $selection, public string $husband, public string $wife,
-        public int $generations, public int $referenceYear, public array $people, public array $warnings)
+        public int $generations, public int $referenceYear, public array $people, public array $warnings,
+        public array|null $rootChildren = null)
     {
     }
 
@@ -24,6 +26,7 @@ final readonly class PeopleMap implements JsonSerializable
     {
         return ['schema' => 'cft-people-map/1', 'root' => ['h' => $this->husband, 'm' => $this->wife],
             'generations' => $this->generations + 2, 'reference_year' => $this->referenceYear,
-            'people' => (object) $this->people, 'selection' => $this->selection, 'warnings' => $this->warnings];
+            'people' => (object) $this->people, 'selection' => $this->selection, 'warnings' => $this->warnings]
+            + ($this->rootChildren === null ? [] : ['root_children' => $this->rootChildren]);
     }
 }

@@ -56,8 +56,10 @@ final class ChartPage implements RequestHandlerInterface
         }
         // A newly selected person must not inherit the previous person's selected family.
         $family = $family === '' || ($post && $xref !== $current) ? null : $family;
+        $single = $family === null && ($values['single'] ?? '') === '1' && !($post && $xref !== $current);
         $visibility = new VisibilityPolicy($tree, $this->module);
-        $selection = (new TreeReader($visibility, $settings->parentRules()))->rootFamilies($xref, $family);
+        $selection = (new TreeReader($visibility, $settings->parentRules(), $settings->individualRoots()))
+            ->rootFamilies($xref, $family, $single);
         $individual = Registry::individualFactory()->make($xref, $tree);
         if ($individual === null) {
             $visibility->deny();
@@ -77,12 +79,12 @@ final class ChartPage implements RequestHandlerInterface
                 $generations = $settings->effective()['generations'];
             }
             return new Response(303, ['Location' => $this->module->chartUrl($individual,
-                ['family' => $selection->selected, 'generations' => (int) $generations]),
+                self::root($selection) + ['generations' => (int) $generations]),
                 'Cache-Control' => 'private, no-store']);
         }
         if (!array_key_exists('generations', $values) || ($selection->selected !== null && $family === null)) {
             return new Response(302, ['Location' => $this->module->chartUrl($individual,
-                ['family' => $selection->selected, 'generations' => (int) $generations]),
+                self::root($selection) + ['generations' => (int) $generations]),
                 'Cache-Control' => 'private, no-store']);
         }
         $selector = class_exists('Fisharebest\\Webtrees\\Http\\Controllers\\TomSelectIndividual')
@@ -105,6 +107,14 @@ final class ChartPage implements RequestHandlerInterface
             'css_url' => $this->module->assetUrl('css/chart.css'),
             'runtime_config' => (new ChartRuntimeConfig($this->module))->make($tree, $xref, $selection, (int) $generations),
         ])->withHeader('Cache-Control', 'private, no-store');
+    }
+
+    /** URL parameters that keep the selected root.
+     *  @return array<string,string|null>
+     */
+    public static function root(RootSelection $selection): array
+    {
+        return $selection->individual !== null ? ['single' => '1'] : ['family' => $selection->selected];
     }
 
     /** @return list<array{xref:string,label:string}> */

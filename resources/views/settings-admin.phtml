@@ -14,6 +14,7 @@ use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Settings\ChartSettings;
 /** @var string $control_panel_url */
 /** @var string $runtime_base */
 /** @var bool $time_axis */
+/** @var bool $individual_roots */
 /** @var \Hartenthaler\Webtrees\Module\ContextualFamilyTree\Data\ParentRules $parent_rules */
 /** @var string $hidden_confederations */
 ?>
@@ -39,6 +40,20 @@ use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Settings\ChartSettings;
             <?= I18N::translate('Users can then display time axes in their chart preferences. If this is off, the option is not offered.') ?>
         </div>
     </div>
+    <fieldset class="mb-4" aria-describedby="cft-individual-roots-help">
+        <legend class="fs-6"><?= I18N::translate('Root for a person without a partner') ?></legend>
+        <?php foreach (['0' => I18N::translate('Family of origin, with the person as focus child'),
+            '1' => I18N::translate('The person alone with their ancestors')] as $value => $label) : ?>
+            <div class="form-check">
+                <input type="radio" class="form-check-input" id="cft-individual-roots-<?= $value ?>" name="individual_roots"
+                       value="<?= $value ?>" <?= $individual_roots === ((string) $value === '1') ? 'checked' : '' ?>>
+                <label class="form-check-label" for="cft-individual-roots-<?= $value ?>"><?= e($label) ?></label>
+            </div>
+        <?php endforeach ?>
+        <div class="form-text" id="cft-individual-roots-help">
+            <?= I18N::translate('With the second option, a family with only one known parent can also be the root, with its children, and the person popup offers to show anyone alone with their ancestors.') ?>
+        </div>
+    </fieldset>
     <fieldset class="mb-4" aria-describedby="cft-parent-family-help">
         <legend class="fs-6"><?= I18N::translate('Rada and sealing') ?></legend>
         <?php foreach (['rada_parent_family' => [$parent_rules->rada, I18N::translate('Rada links can found a parent family for the ancestry')],

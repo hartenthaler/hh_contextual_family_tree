@@ -8,6 +8,7 @@ use Fisharebest\Webtrees\Tree;
 use Hartenthaler\Webtrees\Module\ContextualFamilyTree\ContextualFamilyTreeModule;
 use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Data\RootSelection;
 use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Http\ChartData;
+use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Http\ChartPage;
 use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Http\RuntimeAsset;
 use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Runtime\RuntimeFiles;
 
@@ -36,9 +37,9 @@ final readonly class ChartRuntimeConfig
         // Pyodide appends fixed filenames to the trailing slash, including with index.php?route= URLs.
         return ['runtimeBase' => $this->baseUrl(),
             'rendererReady' => $runtime->rendererReady(), 'treeName' => $tree->title(),
-            'compact' => $compact, 'hasRoot' => $selection->selected !== null,
+            'compact' => $compact, 'hasRoot' => $selection->hasRoot(),
             'dataUrl' => route(ChartData::class, ['tree' => $tree->name(), 'xref' => $xref,
-                'family' => $selection->selected, 'generations' => $generations]
+                'generations' => $generations] + ChartPage::root($selection)
                 + ($compact ? ['context' => 'tab'] : [])),
             'labels' => RendererMessages::labels() + RendererMessages::legend(),
             'messages' => RendererMessages::interface(), 'tools' => RendererMessages::tools(),

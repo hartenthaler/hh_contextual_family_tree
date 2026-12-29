@@ -255,6 +255,24 @@ final class ChartSettingsTest extends TestCase
         FlashMessages::getMessages();
     }
 
+    public function testAdministratorChoosesTheRootForPersonsWithoutPartner(): void
+    {
+        $module = $GLOBALS['cft_module'];
+        $settings = new ChartSettings($module);
+        $request = Registry::container()->get(ServerRequestInterface::class);
+        self::assertFalse($settings->individualRoots());
+        try {
+            $module->postAdminAction($request->withParsedBody(['individual_roots' => '1']));
+            self::assertTrue($settings->individualRoots());
+            self::assertMatchesRegularExpression('/id="cft-individual-roots-1"[^>]*checked/',
+                (string) $module->getAdminAction($request)->getBody());
+        } finally {
+            $module->postAdminAction($request->withParsedBody(['settings_action' => 'reset', 'individual_roots' => '1']));
+        }
+        self::assertFalse($settings->individualRoots());
+        FlashMessages::getMessages();
+    }
+
     public function testDialogSaveAndEndpointOptions(): void
     {
         $module = $GLOBALS['cft_module'];
