@@ -49,11 +49,35 @@ function events(container, facts, labels, family = null) {
   }
 }
 
+// Recorded parent families with the kind of each parent relationship (#30).
+function parentFamilies(container, families, labels) {
+  if (!Array.isArray(families) || families.length === 0) return;
+  const block = node('div', '', 'cft-parent-families mb-2');
+  block.append(node('strong', labels.parents, 'd-block'));
+  for (const family of families) {
+    const row = node('p', '', 'mb-1');
+    for (const parent of family.parents || []) {
+      const line = node('span', '', 'd-block');
+      line.append(document.createTextNode(parent.role + ': '), link(parent.person.name, parent.person.url),
+        document.createTextNode(' (' + parent.kind + ')'));
+      row.append(line);
+    }
+    const familyLink = link(labels.family, family.url);
+    const meta = node('small', '', 'd-block');
+    meta.append(familyLink);
+    if (family.ancestry && families.length > 1) meta.append(document.createTextNode(' · ' + labels.ancestry));
+    row.append(meta);
+    block.append(row);
+  }
+  container.append(block);
+}
+
 export function personContent(person, payload, labels, navigate) {
   const content = node('div', '', 'cft-person-details');
   for (const notice of person.notices || []) {
     content.append(node('p', notice, 'alert alert-warning py-1 mb-2'));
   }
+  parentFamilies(content, person.parents, labels);
   const timeline = (person.events || []).map(fact => ({fact, family: null}));
   const familiesWithoutEvents = [];
   const families = (person.families || []).map(id => payload.families?.[id]).filter(Boolean);

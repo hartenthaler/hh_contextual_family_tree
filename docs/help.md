@@ -64,6 +64,11 @@ and a link to the ordinary webtrees person page. Editing takes place there under
 normal webtrees permissions. Double-click or use **As root** to change the root;
 people with several families can first choose the family in the popup.
 
+If a person has several parent families or a non-biological parent relationship,
+the popup lists each parent family with father and mother and the kind of each
+relationship, for example birth, adopted or foster. The family whose ancestors are
+shown is marked.
+
 While the popup is open, a dark frame marks the selected person at every place in
 the diagram, including the child symbol below the parents. A repeated ancestor
 couple is drawn once, but a person with descendants from several partnerships

@@ -14,6 +14,7 @@ use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Settings\ChartSettings;
 /** @var string $control_panel_url */
 /** @var string $runtime_base */
 /** @var bool $time_axis */
+/** @var \Hartenthaler\Webtrees\Module\ContextualFamilyTree\Data\ParentRules $parent_rules */
 /** @var string $hidden_confederations */
 ?>
 <?= view('components/breadcrumbs', [
@@ -38,6 +39,21 @@ use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Settings\ChartSettings;
             <?= I18N::translate('Users can then display time axes in their chart preferences. If this is off, the option is not offered.') ?>
         </div>
     </div>
+    <fieldset class="mb-4" aria-describedby="cft-parent-family-help">
+        <legend class="fs-6"><?= I18N::translate('Rada and sealing') ?></legend>
+        <?php foreach (['rada_parent_family' => [$parent_rules->rada, I18N::translate('Rada links can found a parent family for the ancestry')],
+            'sealing_parent_family' => [$parent_rules->sealing, I18N::translate('Sealing links can found a parent family for the ancestry')]] as $key => [$checked, $label]) : ?>
+            <input type="hidden" name="<?= e($key) ?>" value="0">
+            <div class="form-check">
+                <input type="checkbox" class="form-check-input" id="cft-<?= e($key) ?>" name="<?= e($key) ?>" value="1"
+                       <?= $checked ? 'checked' : '' ?>>
+                <label class="form-check-label" for="cft-<?= e($key) ?>"><?= e($label) ?></label>
+            </div>
+        <?php endforeach ?>
+        <div class="form-text" id="cft-parent-family-help">
+            <?= I18N::translate('If this is off, the child is still shown in that family, but its parents are not followed as ancestors.') ?>
+        </div>
+    </fieldset>
     <?= view($module->name() . '::settings-fields', ['options' => $options, 'prefix' => 'cft-admin']) ?>
     <div class="mt-3">
         <label class="form-label" for="cft-gov-hidden-confederations">

@@ -3,11 +3,22 @@
 declare(strict_types=1);
 
 use Fisharebest\Webtrees\Factories\CacheFactory;
+use Fisharebest\Webtrees\Http\Middleware\LoadRoutes;
+use Fisharebest\Webtrees\Module\ModuleThemeInterface;
+use Fisharebest\Webtrees\Module\WebtreesTheme;
+use Fisharebest\Webtrees\Services\ModuleService;
+use Nyholm\Psr7\Response;
+use Nyholm\Psr7\ServerRequest;
+use Psr\Http\Message\ResponseInterface;
+use Psr\Http\Message\ServerRequestInterface;
+use Psr\Http\Server\RequestHandlerInterface;
 use Fisharebest\Webtrees\Individual;
 use Fisharebest\Webtrees\Registry;
+use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Data\ChartDetails;
 use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Data\FamilyReader;
 use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Data\ParentRules;
 use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Data\PersonReader;
+use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Data\TreeReader;
 use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Privacy\VisibilityPolicy;
 use PHPUnit\Framework\TestCase;
 
@@ -101,6 +112,36 @@ final class ParentRelationshipTest extends TestCase
             $allowed = new ParentRules(ParentRules::BIOLOGICAL, $xref === 'X233', $xref === 'X243');
             self::assertSame($pair, $this->reader($allowed)->parents($this->person($xref))['selected']);
         }
+    }
+
+    public function testPopupNamesTheKindOfEachParentRelationship(): void
+    {
+        // Detail links use the core routes.
+        $request = (new ServerRequest('GET', 'http://localhost/index.php'))
+            ->withAttribute('base_url', 'http://localhost')->withAttribute('client-ip', '127.0.0.1');
+        Registry::container()->set(ServerRequestInterface::class, $request);
+        Registry::container()->get(LoadRoutes::class)->process($request, new class implements RequestHandlerInterface {
+            public function handle(ServerRequestInterface $request): ResponseInterface
+            {
+                return new Response();
+            }
+        });
+        $theme = new WebtreesTheme();
+        $theme->setName('webtrees');
+        Registry::container()->set(ModuleThemeInterface::class, $theme);
+        Registry::container()->get(ModuleService::class)->bootModules($theme);
+        $visibility = new VisibilityPolicy($GLOBALS['cft_tree'], $GLOBALS['cft_module']);
+        $map = (new TreeReader($visibility))->read('X227', 'X226', 2, 2026);
+        $persons = (array) (new ChartDetails($visibility))->read($map)['persons'];
+        // The foster child lists its birth family and its foster family; the birth child needs no list.
+        $families = $persons['X224']['parents'];
+        self::assertSame(['X225', 'X226'], array_column($families, 'xref'));
+        self::assertSame([true, false], array_column($families, 'ancestry'));
+        self::assertSame(['Birth', 'Birth'], array_column($families[0]['parents'], 'kind'));
+        self::assertSame(['Foster', 'Foster'], array_column($families[1]['parents'], 'kind'));
+        self::assertSame(['Father', 'Mother'], array_column($families[1]['parents'], 'role'));
+        self::assertSame('X227', $families[1]['parents'][0]['person']['xref']);
+        self::assertSame([], $persons['X229']['parents']);
     }
 
     public function testPeopleMapCarriesTheCft110Fields(): void

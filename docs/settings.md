@@ -90,6 +90,12 @@ their meaning. Any combination is possible; if all are off, PLAC is restored.
 GOV requires an enabled, compatible GOV4Webtrees module and an explicit GOV ID.
 GOV data loads only when opening a person popup, not while preparing the chart.
 
+**Rada and sealing** (#82): two site-wide administrator settings, initially off.
+They decide whether rada or sealing links can found a parent family for the
+ancestry. When off, the child still appears in that family, but its parents are
+not followed as ancestors. Users choose the order of parent families in their
+chart preferences (E-10).
+
 **Allow time axes in the chart** is a site-wide administrator setting (#31), initially
 off. It decides whether **Display time axes** is offered in the personal chart
 preferences. The administrator's own **Display time axes** default applies to guests
