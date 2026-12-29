@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Contextual Family Tree\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 03:33+0100\n"
+"POT-Creation-Date: 2026-12-29 04:16+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -128,115 +128,132 @@ msgstr ""
 msgid "Click a person for details; double-click to open their contextual family tree."
 msgstr ""
 
-#: resources/views/settings-admin.phtml:25
-msgid "These defaults apply to guests. Signed-in users can save their own chart preferences."
+#: resources/views/settings-admin.phtml:28
+msgid "Site-wide settings"
 msgstr ""
 
-#: resources/views/settings-admin.phtml:32
+#: resources/views/settings-admin.phtml:30
+msgid "These settings apply to all users and cannot be changed in the personal chart preferences."
+msgstr ""
+
+#: resources/views/settings-admin.phtml:35
 msgid "Show the chart button on family pages"
 msgstr ""
 
-#: resources/views/settings-admin.phtml:38
+#: resources/views/settings-admin.phtml:41
 msgid "Allow time axes in the chart"
 msgstr ""
 
-#: resources/views/settings-admin.phtml:40
+#: resources/views/settings-admin.phtml:43
 msgid "Users can then display time axes in their chart preferences. If this is off, the option is not offered."
 msgstr ""
 
-#: resources/views/settings-admin.phtml:44
+#: resources/views/settings-admin.phtml:48
 msgid "Root for a person without a partner"
 msgstr ""
 
-#: resources/views/settings-admin.phtml:45
+#: resources/views/settings-admin.phtml:49
 msgid "Family of origin, with the person as focus child"
 msgstr ""
 
-#: resources/views/settings-admin.phtml:46
+#: resources/views/settings-admin.phtml:50
 msgid "The person alone with their ancestors"
 msgstr ""
 
-#: resources/views/settings-admin.phtml:54
+#: resources/views/settings-admin.phtml:58
 msgid "With the second option, a family with only one known parent can also be the root, with its children, and the person popup offers to show anyone alone with their ancestors."
 msgstr ""
 
-#: resources/views/settings-admin.phtml:58
+#: resources/views/settings-admin.phtml:62
 msgid "Rada and sealing"
 msgstr ""
 
-#: resources/views/settings-admin.phtml:59
+#: resources/views/settings-admin.phtml:64
 msgid "Rada links can found a parent family for the ancestry"
 msgstr ""
 
-#: resources/views/settings-admin.phtml:60
+#: resources/views/settings-admin.phtml:65
 msgid "Sealing links can found a parent family for the ancestry"
 msgstr ""
 
-#: resources/views/settings-admin.phtml:69
+#: resources/views/settings-admin.phtml:75
 msgid "If this is off, the child is still shown in that family, but its parents are not followed as ancestors."
 msgstr ""
 
-#: resources/views/settings-admin.phtml:75
-msgid "Hidden confederations (GOV identifiers)"
+#: resources/views/settings-admin.phtml:82
+msgid "Chart defaults"
 msgstr ""
 
-#: resources/views/settings-admin.phtml:81
-msgid "These confederations are not shown in GOV hierarchies. Separate several identifiers with commas. Default: League of Nations, United Nations and European Union. Leave the field empty to show all confederations."
+#: resources/views/settings-admin.phtml:83
+msgid "These defaults apply to guests. Signed-in users can save their own chart preferences."
 msgstr ""
 
-#: resources/views/settings-admin.phtml:93
+#: resources/views/settings-admin.phtml:100
 msgid "The chart background stays white in both palettes, including exports."
 msgstr ""
 
-#: resources/views/settings-admin.phtml:97
+#: resources/views/settings-admin.phtml:104
+msgid "Hidden confederations (GOV identifiers)"
+msgstr ""
+
+#: resources/views/settings-admin.phtml:110
+msgid "These confederations are not shown in GOV hierarchies. Separate several identifiers with commas. Default: League of Nations, United Nations and European Union. Leave the field empty to show all confederations."
+msgstr ""
+
+#: resources/views/settings-admin.phtml:121
 msgid "Restore original chart defaults"
 msgstr ""
 
-#: resources/views/settings-admin.phtml:103
+#: resources/views/settings-admin.phtml:128
 msgid "Runtime self-test"
 msgstr ""
 
-#: resources/views/settings-admin.phtml:104
+#: resources/views/settings-admin.phtml:129
 msgid "This check downloads the local runtime and starts Python without using family data."
 msgstr ""
 
-#: resources/views/settings-admin.phtml:106
+#: resources/views/settings-admin.phtml:131
 msgid "Check runtime"
 msgstr ""
 
-#: resources/views/settings-admin.phtml:116
+#: resources/views/settings-admin.phtml:141
 msgid "Size (bytes)"
 msgstr ""
 
-#: resources/views/settings-admin.phtml:125
+#: resources/views/settings-admin.phtml:151
 msgid "Checking runtime…"
 msgstr ""
 
-#: resources/views/settings-admin.phtml:126
+#: resources/views/settings-admin.phtml:152
 msgid "The runtime started successfully. No family data was used."
 msgstr ""
 
-#: resources/views/settings-admin.phtml:127
+#: resources/views/settings-admin.phtml:153
 msgid "The runtime check failed."
 msgstr ""
 
-#: resources/views/settings-fields.phtml:19
+#: resources/views/settings-fields.phtml:23
 msgid "CFT paper palette"
 msgstr ""
 
-#: resources/views/settings-fields.phtml:22
+#: resources/views/settings-fields.phtml:26
 msgid "Administrator module palette"
+msgstr ""
+
+#: resources/views/settings-fields.phtml:54
+#, php-format
+msgid "Original value: %s"
 msgstr ""
 
 #: resources/views/settings-user.phtml:30
 msgid "Only display preferences are saved in your user profile, never family tree data."
 msgstr ""
 
-#: resources/views/settings-user.phtml:47
+#: resources/views/settings-user.phtml:48
 msgid "Apply chart preferences"
 msgstr ""
 
-#: resources/views/settings-user.phtml:51
+#: resources/views/settings-user.phtml:52
 msgid "Restore administrator defaults"
 msgstr ""
 
@@ -719,18 +736,34 @@ msgstr ""
 msgid "Long return arrow offset Y"
 msgstr ""
 
-#: src/Settings/ChartSettings.php:261
+#: src/Settings/ChartSettings.php:103
+msgid "Chart content"
+msgstr ""
+
+#: src/Settings/ChartSettings.php:105
+msgid "Layout"
+msgstr ""
+
+#: src/Settings/ChartSettings.php:107
+msgid "Time scale and arrows"
+msgstr ""
+
+#: src/Settings/ChartSettings.php:110
+msgid "Places in person popups"
+msgstr ""
+
+#: src/Settings/ChartSettings.php:279
 msgid "Module palette: male"
 msgstr ""
 
-#: src/Settings/ChartSettings.php:262
+#: src/Settings/ChartSettings.php:280
 msgid "Module palette: female"
 msgstr ""
 
-#: src/Settings/ChartSettings.php:263
+#: src/Settings/ChartSettings.php:281
 msgid "Module palette: other"
 msgstr ""
 
-#: src/Settings/ChartSettings.php:264
+#: src/Settings/ChartSettings.php:282
 msgid "Module palette: unknown"
 msgstr ""

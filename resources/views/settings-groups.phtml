@@ -1,0 +1,19 @@
+<?php
+
+declare(strict_types=1);
+
+use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Settings\ChartSettings;
+
+/** @var array<string,bool|int|float> $options */
+/** @var string $prefix */
+/** @var string $view_namespace */
+?>
+<?php foreach (ChartSettings::groups() as $id => $group) : ?>
+    <?php if (array_intersect($group['fields'], array_keys($options)) !== []) : ?>
+        <section class="mb-4" aria-labelledby="<?= e($prefix . '-' . $id) ?>">
+            <h3 class="h6 border-bottom pb-1 mb-3" id="<?= e($prefix . '-' . $id) ?>"><?= e($group['title']) ?></h3>
+            <?= view($view_namespace . '::settings-fields', ['options' => $options, 'prefix' => $prefix,
+                'keys' => $group['fields']]) ?>
+        </section>
+    <?php endif ?>
+<?php endforeach ?>

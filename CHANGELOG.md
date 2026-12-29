@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Arrange the module settings in sections: site-wide settings, chart content, layout,
+  time scale and arrows, places and runtime check; numeric fields show their original
+  value. The personal chart preferences use the same sections (#86).
 - Administrators choose the root for a person without a partner (#81): the family
   of origin with the person as focus child (as before), or the person alone with
   their ancestors. With the second choice, a family with only one known parent can

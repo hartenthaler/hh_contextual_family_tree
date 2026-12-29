@@ -29,7 +29,8 @@ use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Internationalization\MoreI
                 <p><?= I18N::translate(
                     'Only display preferences are saved in your user profile, never family tree data.'
                 ) ?></p>
-                <?= view($view_namespace . '::settings-fields', ['options' => $options, 'prefix' => 'cft-user']) ?>
+                <?= view($view_namespace . '::settings-groups', ['options' => $options, 'prefix' => 'cft-user',
+                    'view_namespace' => $view_namespace]) ?>
                 <input type="hidden" name="xref" value="<?= e($xref) ?>">
                 <input type="hidden" name="family" value="<?= e($family ?? '') ?>">
                 <input type="hidden" name="generations" value="<?= $generations ?>">

@@ -2,7 +2,11 @@
 
 ## Administrator defaults
 
-Open the module configuration in webtrees administration. Defaults apply across
+Open the module configuration in webtrees administration. The page has a section
+for site-wide settings, one card per group of chart defaults (chart content,
+layout, time scale and arrows, places in person popups) and the runtime check.
+Numeric fields show their original value. The personal chart preferences use the
+same groups. Defaults apply across
 all trees. Guests use these defaults. Signed-in users can override display values,
 but cannot change access permissions, privacy rules, fonts or the four module colors.
 

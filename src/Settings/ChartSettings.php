@@ -94,6 +94,24 @@ final readonly class ChartSettings
         ];
     }
 
+    /** Sections of the administrator page and the user dialog (#86); every field belongs to one section.
+     *  @return array<string,array{title:string,fields:list<string>}>
+     */
+    public static function groups(): array
+    {
+        return [
+            'content' => ['title' => I18N::translate('Chart content'), 'fields' => ['generations', 'parental_family_order',
+                'show_dates', 'show_ages', 'multiple_marriages', 'show_title', 'show_footer', 'show_time_axis']],
+            'layout' => ['title' => I18N::translate('Layout'), 'fields' => ['font_factor', 'name_length',
+                'box_width_factor', 'max_age', 'use_gramps_colors']],
+            'scale' => ['title' => I18N::translate('Time scale and arrows'), 'fields' => ['auto_couple_span',
+                'couple_time_span', 'arrow_return_vertical_clearance', 'long_arrow_offset_x', 'long_arrow_offset_y',
+                'long_return_offset_x', 'long_return_offset_y']],
+            'places' => ['title' => I18N::translate('Places in person popups'), 'fields' => ['place_plac', 'place_format',
+                'place_loc_historical', 'place_loc_current', 'place_gov_historical', 'place_gov_current']],
+        ];
+    }
+
     /** @param array<string,mixed> $values
      *  @param array<string,bool|int|float> $base
      *  @return array<string,bool|int|float>
