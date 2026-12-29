@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Contextual Family Tree\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 03:06+0100\n"
+"POT-Creation-Date: 2026-12-29 03:22+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -264,15 +264,15 @@ msgstr ""
 msgid "Genealogical chart data stays in memory; the module does not save it in browser storage."
 msgstr ""
 
-#: src/Data/ChartDetails.php:147
+#: src/Data/ChartDetails.php:152
 msgid "Stepchild"
 msgstr ""
 
-#: src/Data/ChartDetails.php:148
+#: src/Data/ChartDetails.php:153
 msgid "Sponsored"
 msgstr ""
 
-#: src/Data/ChartDetails.php:149
+#: src/Data/ChartDetails.php:154
 msgid "No parental relationship"
 msgstr ""
 
