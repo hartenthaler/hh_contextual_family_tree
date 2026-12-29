@@ -48,8 +48,10 @@ design*, Information Visualization 18(4), 439–454.
 
 ## 🔎 Scope
 
-The chart focuses on biological ancestor families and their children. Recorded
-adoptive or foster parent assignments do not silently become biological ancestry.
+The chart shows ancestor families and their children. Non-biological parent–child
+relationships such as adoption or foster care are marked with hatched child symbols
+and dashed arrows; users choose whether biological or non-biological parents come
+first in the ancestry.
 The original CFT design and its drawing conventions are preserved. Missing dates
 can be estimated for layout; such estimates do not change the stored genealogy.
 
@@ -73,7 +75,7 @@ measures. CFT has no dependency on that module or `hh_privacy_assistant`.
 * Family choices follow the recorded family order, with both partner names and
   the marriage year when visible. Children retain their recorded order even without birth dates.
 * One to six ancestor generations above the root couple; the root couple is additional.
-* Disproven parent–child links are excluded from biological ancestry; challenged
+* Disproven parent–child links are excluded from the ancestry; challenged
   links remain included with a notice in the person popup.
 * A focus-child indication when the selected person's family of origin is the root.
 * Lifespan boxes, child glyphs, repeated ancestors and the original explanatory legend.
@@ -107,7 +109,7 @@ to the chart; there is no separate permission system. The module configuration s
 chart defaults, four module colors and visibility of the family-page button.
 
 **Users** choose a person, a family and the number of ancestor generations. For
-someone without a complete union, an accessible biological family of origin can
+someone without a complete union, an accessible family of origin can
 be used, with the person marked as focus child. Selecting another union updates
 the family list to the unions of that couple's two partners.
 

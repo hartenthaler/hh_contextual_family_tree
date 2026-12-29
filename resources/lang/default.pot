@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Contextual Family Tree\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 15:36+0100\n"
+"POT-Creation-Date: 2026-12-29 02:30+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -108,7 +108,7 @@ msgid "Click a person for details; double-click to change the root. Use +/− to
 msgstr ""
 
 #: resources/views/chart-page.phtml:139 src/ContextualFamilyTreeModule.php:142
-#: src/Presentation/RendererMessages.php:95
+#: src/Presentation/RendererMessages.php:96
 msgid "Contextual family tree"
 msgstr ""
 
@@ -128,63 +128,63 @@ msgstr ""
 msgid "Click a person for details; double-click to open their contextual family tree."
 msgstr ""
 
-#: resources/views/settings-admin.phtml:21
+#: resources/views/settings-admin.phtml:23
 msgid "These defaults apply to guests. Signed-in users can save their own chart preferences."
 msgstr ""
 
-#: resources/views/settings-admin.phtml:28
+#: resources/views/settings-admin.phtml:30
 msgid "Show the chart button on family pages"
 msgstr ""
 
-#: resources/views/settings-admin.phtml:38
+#: resources/views/settings-admin.phtml:36
 msgid "Allow time axes in the chart"
 msgstr ""
 
-#: resources/views/settings-admin.phtml:40
+#: resources/views/settings-admin.phtml:38
 msgid "Users can then display time axes in their chart preferences. If this is off, the option is not offered."
 msgstr ""
 
-#: resources/views/settings-admin.phtml:34
+#: resources/views/settings-admin.phtml:44
 msgid "Hidden confederations (GOV identifiers)"
 msgstr ""
 
-#: resources/views/settings-admin.phtml:40
+#: resources/views/settings-admin.phtml:50
 msgid "These confederations are not shown in GOV hierarchies. Separate several identifiers with commas. Default: League of Nations, United Nations and European Union. Leave the field empty to show all confederations."
 msgstr ""
 
-#: resources/views/settings-admin.phtml:40
+#: resources/views/settings-admin.phtml:62
 msgid "The chart background stays white in both palettes, including exports."
 msgstr ""
 
-#: resources/views/settings-admin.phtml:44
+#: resources/views/settings-admin.phtml:66
 msgid "Restore original chart defaults"
 msgstr ""
 
-#: resources/views/settings-admin.phtml:50
+#: resources/views/settings-admin.phtml:72
 msgid "Runtime self-test"
 msgstr ""
 
-#: resources/views/settings-admin.phtml:51
+#: resources/views/settings-admin.phtml:73
 msgid "This check downloads the local runtime and starts Python without using family data."
 msgstr ""
 
-#: resources/views/settings-admin.phtml:53
+#: resources/views/settings-admin.phtml:75
 msgid "Check runtime"
 msgstr ""
 
-#: resources/views/settings-admin.phtml:63
+#: resources/views/settings-admin.phtml:85
 msgid "Size (bytes)"
 msgstr ""
 
-#: resources/views/settings-admin.phtml:72
+#: resources/views/settings-admin.phtml:94
 msgid "Checking runtime…"
 msgstr ""
 
-#: resources/views/settings-admin.phtml:73
+#: resources/views/settings-admin.phtml:95
 msgid "The runtime started successfully. No family data was used."
 msgstr ""
 
-#: resources/views/settings-admin.phtml:74
+#: resources/views/settings-admin.phtml:96
 msgid "The runtime check failed."
 msgstr ""
 
@@ -248,25 +248,25 @@ msgstr ""
 msgid "Genealogical chart data stays in memory; the module does not save it in browser storage."
 msgstr ""
 
-#: src/Data/FamilyReader.php:138
+#: src/Data/FamilyReader.php:199
 msgid "A disproven parent–child link was excluded. No biological parent family remains."
 msgstr ""
 
-#: src/Data/FamilyReader.php:147
+#: src/Data/FamilyReader.php:208
 #, php-format
 msgid "The parent–child link to family %s is challenged."
 msgstr ""
 
-#: src/Data/FamilyReader.php:185
+#: src/Data/FamilyReader.php:263
 #, php-format
 msgid "Several parent-family links are recorded for %s; the first eligible family is used for ancestry."
 msgstr ""
 
-#: src/Data/FamilyReader.php:187
+#: src/Data/FamilyReader.php:265
 msgid "Several parent-family links are recorded for a person in the chart; the first eligible family is used for ancestry."
 msgstr ""
 
-#: src/Data/FamilyReader.php:288
+#: src/Data/FamilyReader.php:367
 msgid "Repeated visible unions of the same couple have been combined."
 msgstr ""
 
@@ -318,11 +318,11 @@ msgstr ""
 msgid "Invalid contextual family tree parameters."
 msgstr ""
 
-#: src/Http/ChartData.php:81 src/Privacy/VisibilityPolicy.php:55
+#: src/Http/ChartData.php:82 src/Privacy/VisibilityPolicy.php:55
 msgid "The requested family tree data is not available."
 msgstr ""
 
-#: src/Http/ChartData.php:84
+#: src/Http/ChartData.php:85
 msgid "The requested chart data exceeds the processing limit."
 msgstr ""
 
@@ -460,201 +460,225 @@ msgid "Died as a minor (5–17 years)"
 msgstr ""
 
 #: src/Presentation/RendererMessages.php:80
-msgid "Alive or died with no recorded biological descendants"
+msgid "Alive or died with no recorded descendants"
 msgstr ""
 
 #: src/Presentation/RendererMessages.php:81
-msgid "With partner but no recorded biological descendants"
+msgid "With partner but no recorded descendants"
 msgstr ""
 
 #: src/Presentation/RendererMessages.php:82
-msgid "With recorded biological descendants"
+msgid "With recorded descendants"
 msgstr ""
 
 #: src/Presentation/RendererMessages.php:83
 msgid "Direct ancestor (connecting arrow)"
 msgstr ""
 
-#: src/Presentation/RendererMessages.php:85
+#: src/Presentation/RendererMessages.php:84
+msgid "Non-biological parental relationship"
+msgstr ""
+
+#: src/Presentation/RendererMessages.php:86
 msgid "Date prefixes: ~ estimated, < before, > after, ? unknown."
 msgstr ""
 
-#: src/Presentation/RendererMessages.php:87
+#: src/Presentation/RendererMessages.php:88
 msgid "Dashed empty box: insufficient dates; one edge tick per other family."
 msgstr ""
 
-#: src/Presentation/RendererMessages.php:96
+#: src/Presentation/RendererMessages.php:97
 msgid "Box height represents lifespan. Dotted edges mark missing dates; ~ marks an estimate."
 msgstr ""
 
-#: src/Presentation/RendererMessages.php:97
+#: src/Presentation/RendererMessages.php:98
 msgid "These are drawing conventions, not additional recorded facts. Crossed rings also represent annulment."
 msgstr ""
 
-#: src/Presentation/RendererMessages.php:98
-msgid "Date ranges such as BET 1800 AND 1810 are simplified in the chart: birth >1800, death <1810, marriage or separation 1805 (midpoint). The popup shows the full recorded date."
-msgstr ""
-
 #: src/Presentation/RendererMessages.php:99
-msgid "Prints the whole diagram on one page. Choose landscape orientation; browser headers and footers can be disabled."
+msgid "Date ranges such as BET 1800 AND 1810 appear as 1800–1810 for births and deaths. A marriage or separation is placed at the midpoint, here 1805. The popup shows the full recorded date."
 msgstr ""
 
 #: src/Presentation/RendererMessages.php:100
-msgid "The diagram could not be exported. Try a lower PNG resolution or use SVG."
+msgid "Prints the whole diagram on one page. Choose landscape orientation; browser headers and footers can be disabled."
 msgstr ""
 
 #: src/Presentation/RendererMessages.php:101
+msgid "The diagram could not be exported. Try a lower PNG resolution or use SVG."
+msgstr ""
+
+#: src/Presentation/RendererMessages.php:102
 msgid "Preparing the export…"
 msgstr ""
 
-#: src/Settings/ChartSettings.php:31
+#: src/Settings/ChartSettings.php:35
 msgid "Places: local _LOC hierarchy at the event date"
 msgstr ""
 
-#: src/Settings/ChartSettings.php:33
+#: src/Settings/ChartSettings.php:37
 msgid "Places: local _LOC hierarchy today"
 msgstr ""
 
-#: src/Settings/ChartSettings.php:35
+#: src/Settings/ChartSettings.php:39
 msgid "Places: GOV hierarchy at the event date"
 msgstr ""
 
-#: src/Settings/ChartSettings.php:37
+#: src/Settings/ChartSettings.php:41
 msgid "Requires GOV4Webtrees and a GOV identifier. Administrative hierarchies are loaded when opening a person popup. Date ranges may show several variants; missing or open dates are not replaced with today."
 msgstr ""
 
-#: src/Settings/ChartSettings.php:38
+#: src/Settings/ChartSettings.php:42
 msgid "Places: GOV hierarchy today"
 msgstr ""
 
-#: src/Settings/ChartSettings.php:39
+#: src/Settings/ChartSettings.php:43
 msgid "Local _LOC data and GOV are separate sources. Neither source silently replaces the other. Religious hierarchies are not included."
 msgstr ""
 
-#: src/Settings/ChartSettings.php:40
+#: src/Settings/ChartSettings.php:44
 msgid "Places: use GEDCOM PLAC"
 msgstr ""
 
-#: src/Settings/ChartSettings.php:41
+#: src/Settings/ChartSettings.php:45
 msgid "GEDCOM PLAC display format"
 msgstr ""
 
-#: src/Settings/ChartSettings.php:43
+#: src/Settings/ChartSettings.php:47
 msgid "Follow the webtrees place display preference"
 msgstr ""
 
-#: src/Settings/ChartSettings.php:44
+#: src/Settings/ChartSettings.php:48
 msgid "Complete place"
 msgstr ""
 
-#: src/Settings/ChartSettings.php:45
+#: src/Settings/ChartSettings.php:49
 msgid "Locality only"
 msgstr ""
 
-#: src/Settings/ChartSettings.php:46
+#: src/Settings/ChartSettings.php:50
 msgid "Locality and country name"
 msgstr ""
 
-#: src/Settings/ChartSettings.php:47
+#: src/Settings/ChartSettings.php:51
 msgid "Locality and two-letter country code"
 msgstr ""
 
-#: src/Settings/ChartSettings.php:48
+#: src/Settings/ChartSettings.php:52
 msgid "Locality and three-letter country code"
 msgstr ""
 
-#: src/Settings/ChartSettings.php:50
-msgid "Default ancestor generations"
-msgstr ""
-
-#: src/Settings/ChartSettings.php:52
-msgid "Maximum lifespan in years"
-msgstr ""
-
 #: src/Settings/ChartSettings.php:54
-msgid "Display dates in the chart"
-msgstr ""
-
-#: src/Settings/ChartSettings.php:55
-msgid "Display ages in the chart"
+msgid "Parent family for the ancestry"
 msgstr ""
 
 #: src/Settings/ChartSettings.php:56
-msgid "Display other marriages"
+msgid "Biological parents first"
 msgstr ""
 
 #: src/Settings/ChartSettings.php:57
-msgid "Display the chart title"
+msgid "Non-biological parents first"
 msgstr ""
 
 #: src/Settings/ChartSettings.php:58
-msgid "Display the chart footer"
+msgid "Order recorded in the family tree"
 msgstr ""
 
-#: src/Settings/ChartSettings.php:71
-msgid "Display time axes"
-msgstr ""
-
-#: src/Settings/ChartSettings.php:59
-msgid "Chart font size factor"
+#: src/Settings/ChartSettings.php:60
+msgid "If a person has several parent families, for example birth parents and adoptive parents, this decides whose ancestors are shown. The rule applies to all generations."
 msgstr ""
 
 #: src/Settings/ChartSettings.php:61
-msgid "Maximum name length in chart boxes"
+msgid "Default ancestor generations"
 msgstr ""
 
 #: src/Settings/ChartSettings.php:63
-msgid "Box width factor"
+msgid "Maximum lifespan in years"
 msgstr ""
 
 #: src/Settings/ChartSettings.php:65
-msgid "Adjust the width of individual boxes without changing their height, font size or child symbols. 1.0 is the original width. Each generation is limited separately by its available horizontal space."
+msgid "Display dates in the chart"
 msgstr ""
 
 #: src/Settings/ChartSettings.php:66
-msgid "Determine the couple timespan automatically"
+msgid "Display ages in the chart"
+msgstr ""
+
+#: src/Settings/ChartSettings.php:67
+msgid "Display other marriages"
 msgstr ""
 
 #: src/Settings/ChartSettings.php:68
-msgid "Years per couple box height"
+msgid "Display the chart title"
+msgstr ""
+
+#: src/Settings/ChartSettings.php:69
+msgid "Display the chart footer"
 msgstr ""
 
 #: src/Settings/ChartSettings.php:70
-msgid "Chart color palette"
+msgid "Display time axes"
 msgstr ""
 
 #: src/Settings/ChartSettings.php:71
-msgid "Return arrow vertical clearance"
+msgid "Chart font size factor"
 msgstr ""
 
-#: src/Settings/ChartSettings.php:74
-msgid "Long arrow horizontal offset"
+#: src/Settings/ChartSettings.php:73
+msgid "Maximum name length in chart boxes"
 msgstr ""
 
-#: src/Settings/ChartSettings.php:76
-msgid "Long arrow vertical offset"
+#: src/Settings/ChartSettings.php:75
+msgid "Box width factor"
+msgstr ""
+
+#: src/Settings/ChartSettings.php:77
+msgid "Adjust the width of individual boxes without changing their height, font size or child symbols. 1.0 is the original width. Each generation is limited separately by its available horizontal space."
 msgstr ""
 
 #: src/Settings/ChartSettings.php:78
-msgid "Long return arrow offset X"
+msgid "Determine the couple timespan automatically"
 msgstr ""
 
 #: src/Settings/ChartSettings.php:80
+msgid "Years per couple box height"
+msgstr ""
+
+#: src/Settings/ChartSettings.php:82
+msgid "Chart color palette"
+msgstr ""
+
+#: src/Settings/ChartSettings.php:83
+msgid "Return arrow vertical clearance"
+msgstr ""
+
+#: src/Settings/ChartSettings.php:86
+msgid "Long arrow horizontal offset"
+msgstr ""
+
+#: src/Settings/ChartSettings.php:88
+msgid "Long arrow vertical offset"
+msgstr ""
+
+#: src/Settings/ChartSettings.php:90
+msgid "Long return arrow offset X"
+msgstr ""
+
+#: src/Settings/ChartSettings.php:92
 msgid "Long return arrow offset Y"
 msgstr ""
 
-#: src/Settings/ChartSettings.php:180
+#: src/Settings/ChartSettings.php:255
 msgid "Module palette: male"
 msgstr ""
 
-#: src/Settings/ChartSettings.php:181
+#: src/Settings/ChartSettings.php:256
 msgid "Module palette: female"
 msgstr ""
 
-#: src/Settings/ChartSettings.php:182
+#: src/Settings/ChartSettings.php:257
 msgid "Module palette: other"
 msgstr ""
 
-#: src/Settings/ChartSettings.php:183
+#: src/Settings/ChartSettings.php:258
 msgid "Module palette: unknown"
 msgstr ""

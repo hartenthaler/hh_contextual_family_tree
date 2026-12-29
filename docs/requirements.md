@@ -46,12 +46,12 @@ Ehen, Kindern, Kindersterblichkeit, Ahnenschwund und Datenlücken dargestellt.
 |---|---|---|
 | F-01 | Einstieg im Menü „Diagramme“ und im Personenbox-Menü | 1 |
 | F-02 | Parameter Person, optionale Familie, Generationen 1–6 (Standard 2) | 1 |
-| F-03 | Wurzel: übergebene Familie; sonst eigene zugängliche Paare mit Auswahl; sonst biologisches Elternpaar mit Fokuskind; sonst Hinweis | 1 |
+| F-03 | Wurzel: übergebene Familie; sonst eigene zugängliche Paare mit Auswahl; sonst Elternpaar nach E-10 mit Fokuskind; sonst Hinweis | 1 |
 | F-04 | Neue Wurzel per Doppelklick; URL und Browser-Zurück funktionieren | 1 |
 | F-05 | Button auf der Familienseite für diese Wurzelfamilie | 2 |
 | F-06 | Kompakter Personentab mit Wurzel und zwei Ahnengenerationen | 2 |
-| F-10 | Biologische Abstammung über sichtbare FAMC-Verknüpfungen mit PEDI birth oder ohne PEDI | 1 |
-| F-11 | Bei mehreren vollständigen biologischen Elternpaaren erstes in FAMC-Reihenfolge verwenden und warnen | 1 |
+| F-10 | Abstammung über sichtbare FAMC-Verknüpfungen; biologisch bei PEDI birth oder ohne PEDI, sonst nicht biologisch mit Art je Elternteil (E-10) | 1 |
+| F-11 | Bei mehreren vollständigen Elternpaaren derselben Vorrangstufe erstes in FAMC-Reihenfolge verwenden und warnen | 1 |
 | F-12 | CFT-Status M nur bei sichtbarem MARR; DIV/ANUL berücksichtigen; sonst O als Darstellungskonvention, keine historische Feststellung | 1 |
 | F-13 | Geburt BIRT, ersatzweise CHR/BAPM; Tod DEAT, ersatzweise BURI/CREM; Datumsmodifikatoren erhalten | 1 |
 | F-14 | Sichtbare datierte Ereignisse als Lebenszeichen nutzen, ohne postume Ereignisse und ohne BEF | 1 |
@@ -104,7 +104,7 @@ Ein generelles `canShow()` allein ersetzt diese Prüfung nicht.
 | ID | Entscheidung |
 |---|---|
 | E-1 | M nur mit MARR in FAM; ohne MARR keine Ringe und keine Heiratslinie |
-| E-2 | Erstes vollständiges passendes Elternpaar in FAMC-Reihenfolge; PEDI birth und fehlendes PEDI bleiben gleichrangig, bekannte nichtbiologische Verknüpfungen werden ausgeschlossen. Warnungen bei mehreren Zuordnungen benennen die betroffene Person unter Beachtung des Namensschutzes; sie beziehen sich nicht automatisch auf die Root-Person |
+| E-2 | Innerhalb der Vorrangstufe nach E-10 hat ein vollständiges Elternpaar Vorrang vor einem Teilpaar, sonst gilt die FAMC-Reihenfolge; PEDI birth und fehlendes PEDI bleiben gleichrangig. Warnungen bei mehreren Zuordnungen benennen die betroffene Person unter Beachtung des Namensschutzes; sie beziehen sich nicht automatisch auf die Root-Person |
 | E-3 | Familienseiten-Button für webtrees 2.2 über ModuleGlobalInterface/JavaScript unabhängig von Gregs Antwort fortsetzen (8. Dezember 2026); Core-Hook für 2.3 separat in #20 abwarten. Spätere Umschaltung anhand des tatsächlich verfügbaren Interfaces, nicht allein anhand der Versionsnummer |
 | E-4 | Zeitachse als Versuch im Modul-Adapter umsetzen; José Borges beurteilt danach das Ergebnis |
 | E-5 | Aktualisiert durch #21: Ortsangaben im vorhandenen Personen-Popup; Quellen und PLAC-Format durch Admin und Nutzer wählbar, kein zusätzliches Orts-Icon |
@@ -112,7 +112,7 @@ Ein generelles `canShow()` allein ersetzt diese Prüfung nicht.
 | E-7 | **Entschieden am 7. Dezember 2026 durch den Maintainer: ausschließlich Variante P.** Gepinnter Original-Code (`compute()`/`paint()`) läuft per lokalem Pyodide im Browser-Worker; kein PHP-/JavaScript-Port von Aufbereitung, Geometrie oder Routing. #9 entfällt; #12–#14/#23 werden durch #37/#38 ersetzt; #10 liefert PeopleMap plus Popover-/Ortsdaten; #15–#17 setzen auf dem Original-SVG auf |
 | E-8 | **Entschieden am 7. Dezember 2026:** Die Pyodide-Laufzeit gehört zum Modulpaket; ein deutlich größeres ZIP ist akzeptiert. Große Assets zusätzlich als `.br`/`.gz` mitliefern; Auswahl nach `Accept-Encoding`, korrekte `Content-Encoding`-/`Vary`-/Cache-Header und unkomprimierter Rückfall. Kalten Transfer neu messen und Paket-/Transfergröße im README nennen (#37) |
 | E-9 | **Entschieden am 9. Dezember 2026:** Das Diagramm bleibt in allen Themes ein weißes Papierblatt. Zwei Paletten: CFT-Papierpalette (Standard) oder Modulfarben über `use_gramps_colors` und `gramps.gen.config` im Worker. Bildschirm, Export und Druck verwenden dieselben Farben (#24/#28). Ergänzung vom 11. Dezember: Mit CFT 0.9.3 vier Geschlechtswerte männlich, weiblich, other und unbekannt; `SEX X` wird gemäß #44 zu `O` |
-| E-10 | **Entschieden am 26. Dezember 2026** auf Grundlage von [Josés Planung für CFT 1.1.0](https://gramps.discourse.group/t/contextual-family-trees-cft-discussing-version-1-1-0/10406): Das Diagramm unterscheidet biologische und nicht biologische Eltern-Kind-Beziehungen; die genaue Art nennt das Popup. Der Vorrang der Elternfamilie ist wählbar (biologisch, nicht biologisch, Reihenfolge der Quelle). Der Beziehungstyp wird je Elternteil übergeben. Rada und Siegelung gelten wie „Sponsored“ und werden nie Elternfamilie. Umsetzung mit CFT 1.1.0 (#29/#30, #78); bis dahin gilt E-2 |
+| E-10 | **Entschieden am 26. Dezember 2026** auf Grundlage von [Josés Planung für CFT 1.1.0](https://gramps.discourse.group/t/contextual-family-trees-cft-discussing-version-1-1-0/10406): Das Diagramm unterscheidet biologische und nicht biologische Eltern-Kind-Beziehungen; die genaue Art nennt das Popup. Der Vorrang der Elternfamilie ist wählbar (biologisch, nicht biologisch, Reihenfolge der Quelle). Der Beziehungstyp wird je Elternteil übergeben. Nicht wählbar ist eine Familie, wenn jeder vorhandene Elternteil „Sponsored“ oder „None“ ist. Ob Rada- bzw. Siegelungsverknüpfungen eine Elternfamilie begründen, legt der Administrator je Art fest (Vorgabe: nein, dann wie „Sponsored“; #82). Umsetzung mit CFT 1.1.0 (#29/#30, #78, #80) |
 
 Die Architekturentscheidung ist verbindlich. Die GPL-3.0-or-later-Freigabe der
 Ersatzmodule ist veröffentlicht und am 12. Dezember 2026 geprüft. #37 wird als
@@ -123,7 +123,7 @@ dadurch nicht erneut zur Entscheidung gestellt. Siehe [Einbindungsstand](runtime
 
 ## Offene Punkte und Phasen
 
-Adoption und Pflege sind mit E-10 entschieden; offen ist das Datenformat von CFT 1.1.0.
+Adoption und Pflege sind mit E-10 entschieden; das Datenformat steht mit CFT 1.1.0 fest (#80).
 Seine grundsätzliche Unterstützung des Ports liegt vor. Ein Repository und der
 Upstream-Fork sind inzwischen angelegt; sie sind keine offenen Voraussetzungen mehr.
 Die genaue Position des Familienseiten-Buttons und sein Hook müssen getestet werden.
@@ -133,7 +133,7 @@ Die genaue Position des Familienseiten-Buttons und sein Hook müssen getestet we
 | O-5 | Weitere Ehen sind als Randstriche schwer erkennbar (Discourse #46: nummerierter Kreis vorgeschlagen) | mit dem Autor abstimmen (CFT-35), Legende |
 | O-6 | Beschriftung läuft bei kleinen Boxen über (Discourse #42/#45) | Testfall sechs Generationen mit langen Namen (CFT-03, CFT-38) |
 | O-8 | Durch José in CFT 0.9.3 geklärt: other mit eigener Farbe und Legende | Reader-Zuordnung `SEX X` → `O` mit #44 umgesetzt; Legendenbegriffe vom jeweiligen Core (2.3 Enum, 2.2 SexXValue). Vierte Modulfarbe in #24 |
-| O-7 | CFT 1.1.0 erhält eine Einzelperson als Wurzel, mit Vorfahren und ohne Kinder | Einstieg in webtrees und Verhältnis zur Fokuskind-Lösung (F-03 Fall 3, F-24) in #78 klären |
+| O-7 | CFT 1.1.0 erhält eine Einzelperson als Wurzel, mit Vorfahren und ohne Kinder | Admin-Option, Vorgabe aus; Einstieg in webtrees und Verhältnis zur Fokuskind-Lösung (F-03 Fall 3, F-24) in #81 |
 
 0. Grundlagen: Modul, CI, Testdaten, Referenz-Harness.
 1. Lauffähiges Diagramm: Reader, Datenschutz, PeopleMap-Endpunkt, Pyodide/Original-SVG, Hit-Regionen und SVG-Export.
@@ -170,17 +170,17 @@ allein in #51 und sind keine Voraussetzung für Phase 2 oder weitere Freigaben.
 
 ## Ergänzung: Status von Eltern-Kind-Verknüpfungen (#61, 15. Dezember 2026)
 
-Sichtbare FAMC-Verknüpfungen mit `PEDI birth` oder ohne PEDI werden auf `STAT`
-geprüft. `disproven` schließt die Zuordnung aus biologischer Elternauswahl,
+Sichtbare FAMC-Verknüpfungen werden auf `STAT`
+geprüft. `disproven` schließt die Zuordnung aus Elternauswahl,
 Kinderreihe und den daraus abgeleiteten Abstammungspfaden aus. `challenged`
 bleibt enthalten und erhält einen Hinweis mit Familienkennung im Personen-Popup.
 `proven`, fehlender oder unbekannter Status ändern die bisherige Zuordnung nicht.
 Eine ausdrücklich widerlegte Zuordnung wird nicht durch einen doppelten FAMC-Link
 zur selben Familie ohne Status wieder zugelassen. Eine andere, nicht widerlegte
-Elternfamilie kann weiterhin ausgewählt werden. Bestehende PEDI-Regeln bleiben
+Elternfamilie kann weiterhin ausgewählt werden. Die PEDI-Art bleibt
 wirksam; etwa `adopted` wird durch `STAT proven` nicht biologisch.
 
-Nach Ausschluss aller verfügbaren biologischen Elternfamilien erscheint eine
+Nach Ausschluss aller verfügbaren Elternfamilien erscheint eine
 Warnung, auch wenn dadurch keine Wurzelfamilie mehr gewählt werden kann. Hinweise
 und Warnungen beruhen ausschließlich auf sichtbaren, wechselseitig bestätigten
 FAMC-/CHIL-Verknüpfungen und freigegebenen Familien. Sie enthalten keine Angaben
@@ -213,3 +213,10 @@ kommen `box_width_factor` und `long_return_offset_x/y`. Explizit gespeicherte
 Einstellungen bleiben erhalten. #64 bleibt für die Grundsatzfrage offen;
 eine Schnelleinstellung ist später neu zu bewerten. [Vertrag und Abnahme](upstream-100.md).
 Soziale und rechtliche Familien (Original-Issue #2) regelt E-10.
+
+## CFT 1.1.0 – 29. Dezember 2026
+
+Pin `04609ba`. Der Reader übergibt Eltern-Kind-Beziehungen jeder Art mit ihrer Art
+je Elternteil und wählt die Elternfamilie nach E-10. Neue Benutzereinstellung:
+Elternfamilie für die Vorfahren (biologisch zuerst, nicht biologisch zuerst,
+erfasste Reihenfolge). [Vertrag und Abnahme](upstream-110.md).

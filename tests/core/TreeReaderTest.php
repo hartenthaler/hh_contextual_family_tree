@@ -103,13 +103,19 @@ final class TreeReaderTest extends TestCase
         self::assertSame($selection->selected, $reader->rootFamilies('I_ROOTSORT_F')->selected);
     }
 
-    public function testBiologicalPedigreeAndFirstCompleteParents(): void
+    public function testNonBiologicalParentsAndFirstCompleteParents(): void
     {
         $visibility = $this->role('admin');
         $reader = new FamilyReader($visibility);
-        foreach (['I_ADOPTED', 'I_FOSTER'] as $id) {
+        foreach (['I_ADOPTED' => ['I_GRANDPA', 'I_AUNT', 'adopted'], 'I_FOSTER' => ['I_ANUL', 'I_DIV', 'foster']]
+            as $id => [$father, $mother, $kind]) {
             $person = Registry::individualFactory()->make($id, $visibility->tree);
-            self::assertSame(['', ''], $reader->parents($person)['selected']);
+            $parents = $reader->parents($person);
+            // Without a biological family, the recorded non-biological family is the ancestral family (E-10).
+            self::assertSame([$father, $mother], $parents['selected']);
+            self::assertFalse($parents['biological']);
+            self::assertSame([[$parents['family']?->xref(), [$father, $mother], [$kind, $kind]]],
+                $parents['relation_types']);
         }
         $person = Registry::individualFactory()->make('I_AMBIG', $visibility->tree);
         $parents = $reader->parents($person);
@@ -169,7 +175,9 @@ final class TreeReaderTest extends TestCase
         self::assertArrayHasKey('I_SHARED_M', $result->people);
         self::assertArrayHasKey('I_SHARED_F', $result->people);
         self::assertSame(1, count(array_filter(array_keys($result->people), fn ($id) => $id === 'I_SHARED_M')));
-        self::assertArrayNotHasKey('I_ADOPTED', $result->people);
+        // The adopted child of the repeated grandparent union appears with a non-biological link.
+        self::assertSame([['F_ADOPT', ['I_GRANDPA', 'I_AUNT'], false]],
+            $result->people['I_ADOPTED']['parent_relationships']);
         self::assertArrayNotHasKey('I_FOSTER', $result->people);
         self::assertSame('F_ROOT', $result->selection->selected);
         self::assertSame(4, $result->jsonSerialize()['generations']);
@@ -365,7 +373,7 @@ final class TreeReaderTest extends TestCase
                         self::assertNull($child['death']);
                         self::assertSame([], $child['life_events']);
                         self::assertSame([], $child['marriages']);
-                        self::assertFalse($child['has_biological_descendants']);
+                        self::assertFalse($child['has_descendants']);
                     }
                     if ($expected === 1) {
                         $other = $reader->read('I_PRIV_PARENT_M', null, 2, 2026);

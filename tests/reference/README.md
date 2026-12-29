@@ -8,9 +8,9 @@ Referenz und Browser-Worker verarbeiten **dieselbe PeopleMap**. Der geplante Wor
 
 | | |
 |---|---|
-| Upstream-Commit | `874dbbf513e51b382c01f23f9340b36065e62b79` (CFT 1.0.0 Stable) |
+| Upstream-Commit | `04609bab4c0dd70942ae54fcda2f59e2fb54f592` (CFT 1.1.0 Stable) |
 | Datei | `source/CFTGramplet/cft_preprocessing.py` |
-| SHA-256 | `2fdfe648357aff93192562fb6b348e3cc984f9424ba781a25d5cd547c32bf133` |
+| SHA-256 | `a2ae87bb62c0b106c4aee65b21caf40bac07e628f41432aa99e6ce0dc335a0d8` |
 
 `compare.py` lädt die Datei direkt aus einer Upstream-Checkout. Weicht die Prüfsumme ab, bricht das Skript ab (Exit-Code 2). Einen neueren Stand bewertet man bewusst mit `--allow-unpinned`. Wird er übernommen, werden die Konstanten in `compare.py` und der Eintrag in `docs/upstream.md` aktualisiert und die Änderung im Changelog vermerkt.
 
@@ -53,8 +53,11 @@ Die Eingabe bildet die Struktur ab, die `cft_gramps_adapter.py` an `compute()` �
       "death": {"year": 1970, "qualifier": "exact"},
       "life_events": [],
       "father": "I3", "mother": "I4",
-      "biological_parent_pairs": [["I3", "I4"]],
-      "has_biological_descendants": true,
+      "parent_pairs": [["I3", "I4"]],
+      "parent_relationships": [["F2", ["I3", "I4"], true]],
+      "parent_relation_types": [["F2", ["I3", "I4"], ["birth", "birth"]]],
+      "parent_biological": true,
+      "has_descendants": true,
       "marriages": [{"spouse": "I2", "status": "M", "date": {"year": 1928, "month": 6}, "split": null}]
     }
   }
@@ -75,7 +78,7 @@ Die Eingabe bildet die Struktur ab, die `cft_gramps_adapter.py` an `compute()` �
 ## Ausgabe: `cft-rows/1`
 
 ```json
-{"schema": "cft-rows/1", "upstream_commit": "874dbbf…", "rows": [ … ], "others": [ … ]}
+{"schema": "cft-rows/1", "upstream_commit": "04609ba…", "rows": [ … ], "others": [ … ]}
 ```
 
 - **`rows`** enthält die Slot-Zeilen von `compute()` mit den **Originalfeldnamen**, z. B. `id`, `ger`, `cas`, `cas_c`, `nasc_h`, `last_m`, `status`, `child_ids`, `cas2d_h`.

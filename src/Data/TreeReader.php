@@ -12,9 +12,9 @@ use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Privacy\VisibilityPolicy;
 use InvalidArgumentException;
 use LengthException;
 
-// Adapter semantics derived from CFT 1.0.0 cft_gramps_adapter.py,
-// upstream 874dbbf513e51b382c01f23f9340b36065e62b79.
-// Compute/render reference: 874dbbf513e51b382c01f23f9340b36065e62b79.
+// Adapter semantics derived from CFT 1.1.0 cft_gramps_adapter.py,
+// upstream 04609bab4c0dd70942ae54fcda2f59e2fb54f592.
+// Compute/render reference: 04609bab4c0dd70942ae54fcda2f59e2fb54f592.
 // Copyright (C) 2019-2026 José Luís Cabral de Moura Borges (original, GPL-2.0-or-later)
 // Copyright (C) 2026 Hermann Hartenthaler (webtrees adapter)
 // SPDX-License-Identifier: GPL-3.0-or-later
@@ -25,7 +25,7 @@ final readonly class TreeReader
     public const MAX_PEOPLE = 10000;
     private const MAX_ROOT_FAMILIES = 10000;
 
-    public function __construct(private VisibilityPolicy $visibility)
+    public function __construct(private VisibilityPolicy $visibility, private ParentRules $rules = new ParentRules())
     {
     }
 
@@ -54,7 +54,7 @@ final readonly class TreeReader
     public function rootFamilies(string $xref, string|null $family = null): RootSelection
     {
         $this->visibility->assertScope();
-        return $this->select($this->individual($xref), $family, new FamilyReader($this->visibility));
+        return $this->select($this->individual($xref), $family, new FamilyReader($this->visibility, $this->rules));
     }
 
     /** @param list<Family> $families
@@ -152,7 +152,7 @@ final readonly class TreeReader
     private function select(Individual $person, string|null $requested, FamilyReader $reader): RootSelection
     {
         $own = $this->completeFamilies($reader->spouseFamilies($person), $reader);
-        $origins = $this->completeFamilies($reader->biologicalFamilies($person), $reader);
+        $origins = $this->completeFamilies($reader->parentFamilies($person), $reader);
         if ($requested !== null) {
             $selected = $this->reachableRoot(array_merge($own, $origins), $requested, $reader);
         } else {
@@ -177,7 +177,7 @@ final readonly class TreeReader
             throw new InvalidArgumentException('Generations must be between 1 and ' . GenerationLimits::MAX . '.');
         }
         $this->visibility->assertScope();
-        $families = new FamilyReader($this->visibility);
+        $families = new FamilyReader($this->visibility, $this->rules);
         $selection = $this->select($this->individual($xref), $family, $families);
         $choices = array_column($selection->choices, null, 'xref');
         $root = $choices[$selection->selected ?? ''] ?? ['h' => '', 'm' => ''];
@@ -202,8 +202,8 @@ final readonly class TreeReader
     {
         return ['id' => $id, 'name' => '', 'name_parts' => ['', '', [], ''], 'sex' => 'U',
             'birth' => null, 'death' => null, 'life_events' => [], 'alive' => 'U',
-            'father' => $father, 'mother' => $mother, 'biological_parent_pairs' => [[$father, $mother]],
-            'has_biological_descendants' => false, 'marriages' => [], 'private' => true,
+            'father' => $father, 'mother' => $mother, 'parent_pairs' => [[$father, $mother]],
+            'has_descendants' => false, 'marriages' => [], 'private' => true,
             'birth_fallback' => null, 'death_fallback' => null, 'recorded_birth' => null, 'recorded_death' => null];
     }
 

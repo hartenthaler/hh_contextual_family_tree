@@ -27,7 +27,14 @@ Die Python-Laufzeit bleibt dabei geladen.
 Beispiel: Wählen Sie bei einer Person mit zwei Verbindungen die zweite Familie
 und danach eine weitere Verbindung ihres Partners. Diese Familie wird zur Wurzel.
 Hat eine Person keine vollständige zugängliche eigene Familie, kann ihre
-biologische Herkunftsfamilie verwendet werden. Die Person erscheint als Fokuskind.
+Herkunftsfamilie verwendet werden. Die Person erscheint als Fokuskind.
+
+**Elternfamilie für die Vorfahren** (Diagramm-Einstellungen) legt fest, deren
+Vorfahren gezeigt werden, wenn eine Person mehrere Elternfamilien hat, etwa
+leibliche und Adoptiveltern: leibliche Eltern zuerst (Vorgabe), nicht leibliche
+Eltern zuerst oder die im Stammbaum erfasste Reihenfolge. Die Regel gilt für alle
+Generationen. Schraffierte Kindersymbole und gestrichelte Pfeile kennzeichnen
+nicht biologische Eltern-Kind-Beziehungen wie Adoption oder Pflege.
 
 **Generationen** zählt die Vorfahrengenerationen oberhalb des Wurzelpaares:
 Bei 2 erscheinen das Wurzelpaar und zwei Vorfahrengenerationen. Wählbar sind 1 bis 6.
@@ -155,14 +162,13 @@ GEDCOM-Kennzeichen. In der Legende stehen nun nur Symbol und Beschreibung:
 | n | Angaben reichen für eine genauere Einordnung des weiteren Lebens nicht aus |
 | i | Vor dem fünften Geburtstag verstorben |
 | m | Mit 5 bis 17 Jahren verstorben |
-| s | Lebend oder verstorben, ohne erfasste biologische Nachkommen |
-| c | Mit Partner, aber ohne erfasste biologische Nachkommen |
-| g | Mit erfassten biologischen Nachkommen |
+| s | Lebend oder verstorben, ohne erfasste Nachkommen |
+| c | Mit Partner, aber ohne erfasste Nachkommen |
+| g | Mit erfassten Nachkommen |
 | a | Direkter Vorfahr; Verbindungspfeil zur nächsten Generation |
 
 Die Aussage über Nachkommen bezieht sich auf die für den Nutzer freigegebenen,
-eingelesenen genealogischen Daten. Adoptiv- und Pflegekinder zählen derzeit
-nicht als biologische Nachkommen.
+eingelesenen genealogischen Daten. Adoptiv- und Pflegekinder zählen als Nachkommen.
 
 ## Hinweise zu mehreren Elternzuordnungen
 

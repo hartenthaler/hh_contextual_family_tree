@@ -77,10 +77,11 @@ final class RendererMessages
             'Without further news' => I18N::translate('Without further news'),
             'Died in infancy (under 5 years)' => I18N::translate('Died in infancy (under 5 years)'),
             'Died as a minor (5–17 years)' => I18N::translate('Died as a minor (5–17 years)'),
-            'Alive or died with no recorded descendants' => I18N::translate('Alive or died with no recorded biological descendants'),
-            'With partner but no recorded descendants' => I18N::translate('With partner but no recorded biological descendants'),
-            'With recorded descendants' => I18N::translate('With recorded biological descendants'),
+            'Alive or died with no recorded descendants' => I18N::translate('Alive or died with no recorded descendants'),
+            'With partner but no recorded descendants' => I18N::translate('With partner but no recorded descendants'),
+            'With recorded descendants' => I18N::translate('With recorded descendants'),
             'Direct ancestor (connecting arrow)' => I18N::translate('Direct ancestor (connecting arrow)'),
+            'Non-biological parental relationship' => I18N::translate('Non-biological parental relationship'),
             'Date prefixes: ~ estimated, < before, > after, ? unknown.' =>
                 I18N::translate('Date prefixes: ~ estimated, < before, > after, ? unknown.'),
             'Dashed empty box: insufficient dates; one edge tick per other family.' =>
@@ -95,7 +96,7 @@ final class RendererMessages
             'title' => I18N::translate('Contextual family tree'),
             'lifespan' => I18N::translate('Box height represents lifespan. Dotted edges mark missing dates; ~ marks an estimate.'),
             'conventions' => I18N::translate('These are drawing conventions, not additional recorded facts. Crossed rings also represent annulment.'),
-            'dateRanges' => I18N::translate('Date ranges such as BET 1800 AND 1810 are simplified in the chart: birth >1800, death <1810, marriage or separation 1805 (midpoint). The popup shows the full recorded date.'),
+            'dateRanges' => I18N::translate('Date ranges such as BET 1800 AND 1810 appear as 1800–1810 for births and deaths. A marriage or separation is placed at the midpoint, here 1805. The popup shows the full recorded date.'),
             'printHint' => I18N::translate('Prints the whole diagram on one page. Choose landscape orientation; browser headers and footers can be disabled.'),
             'exportError' => I18N::translate('The diagram could not be exported. Try a lower PNG resolution or use SVG.'),
             'exporting' => I18N::translate('Preparing the export…'),

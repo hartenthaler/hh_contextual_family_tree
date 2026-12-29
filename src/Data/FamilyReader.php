@@ -9,14 +9,14 @@ use Fisharebest\Webtrees\I18N;
 use Fisharebest\Webtrees\Individual;
 use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Privacy\VisibilityPolicy;
 
-// Adapter semantics derived from CFT 1.0.0 cft_gramps_adapter.py,
-// upstream 874dbbf513e51b382c01f23f9340b36065e62b79.
-// Compute/render reference: 874dbbf513e51b382c01f23f9340b36065e62b79.
+// Adapter semantics derived from CFT 1.1.0 cft_gramps_adapter.py,
+// upstream 04609bab4c0dd70942ae54fcda2f59e2fb54f592.
+// Compute/render reference: 04609bab4c0dd70942ae54fcda2f59e2fb54f592.
 // Copyright (C) 2019-2026 José Luís Cabral de Moura Borges (original, GPL-2.0-or-later)
 // Copyright (C) 2026 Hermann Hartenthaler (webtrees adapter)
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-/** Visible biological links plus a separate core-authorized anonymous-child path. */
+/** Visible parent–child links with their kind per parent, plus a separate core-authorized anonymous-child path. */
 final class FamilyReader
 {
     /** @var list<string> */
@@ -36,16 +36,30 @@ final class FamilyReader
         return array_values(array_unique(array_merge($this->warnings, array_values($parents))));
     }
 
-    /** @var array<string,array{selected:array{string,string},pairs:list<array{string,string}>,family:Family|null}> */
+    /** @var array<string,array{selected:array{string,string},pairs:list<array{string,string}>,family:Family|null,
+     *      biological:bool,relationships:list<array{string,array{string,string},bool}>,
+     *      relation_types:list<array{string,array{string,string},array{string|null,string|null}}>}>
+     */
     private array $parents = [];
 
-    /** @var array<string,list<array{family:Family,status:string}>> */
-    private array $birthLinks = [];
+    /** @var array<string,list<array{family:Family,status:string,kinds:array{string|null,string|null},pair:array{string,string}}>> */
+    private array $links = [];
 
     /** @var array<string,array<string,mixed>> */
     private array $familyRecords = [];
 
-    public function __construct(private readonly VisibilityPolicy $visibility)
+    /** PEDI values of webtrees PedigreeLinkageType; a missing PEDI means birth. */
+    private const PEDIGREE = ['' => 'birth', 'birth' => 'birth', 'adopted' => 'adopted', 'foster' => 'foster',
+        'rada' => 'rada', 'sealing' => 'sealing'];
+
+    /** _FREL/_MREL values written by FTM, Legacy, TNG and Brother's Keeper. */
+    private const PARENT_RELATION = ['natural' => 'birth', 'birth' => 'birth', 'biological' => 'birth',
+        'adopted' => 'adopted', 'foster' => 'foster', 'step' => 'stepchild', 'stepchild' => 'stepchild',
+        'sealed' => 'sealing', 'sealing' => 'sealing', 'sponsored' => 'sponsored', 'guardian' => 'sponsored',
+        'rada' => 'rada', 'none' => 'none', 'unknown' => 'unknown'];
+
+    public function __construct(private readonly VisibilityPolicy $visibility,
+        private readonly ParentRules $rules = new ParentRules())
     {
     }
 
@@ -80,19 +94,17 @@ final class FamilyReader
         return array_values($families);
     }
 
-    /** Only authorized FAMC facts supply PEDI/STAT; hidden links are never inferred.
-     *  @return list<array{family:Family,status:string}>
+    /** Only authorized FAMC, CHIL and ADOP facts supply PEDI, STAT, _FREL/_MREL and ADOP; hidden links are never inferred.
+     *  @return list<array{family:Family,status:string,kinds:array{string|null,string|null},pair:array{string,string}}>
      */
-    private function birthLinks(Individual $person): array
+    private function links(Individual $person): array
     {
-        if (isset($this->birthLinks[$person->xref()])) {
-            return $this->birthLinks[$person->xref()];
+        if (isset($this->links[$person->xref()])) {
+            return $this->links[$person->xref()];
         }
+        $adoptions = $this->adoptions($person);
         $links = [];
         foreach ($this->visibility->facts($person, ['FAMC']) as $fact) {
-            if (!in_array(strtolower(trim($fact->attribute('PEDI'))), ['', 'birth'], true)) {
-                continue;
-            }
             $family = $fact->target();
             if (!$family instanceof Family || !$this->visibility->familyLinks($family)) {
                 continue;
@@ -107,18 +119,67 @@ final class FamilyReader
                 // An explicit rejection must not be undone by a duplicate FAMC entry.
                 $priority = ['' => 0, 'proven' => 1, 'challenged' => 2, 'disproven' => 3];
                 if (!isset($links[$id]) || $priority[$status] > $priority[$links[$id]['status']]) {
-                    $links[$id] = ['family' => $family, 'status' => $status];
+                    [$h, $m] = $this->partners($family);
+                    $links[$id] = ['family' => $family, 'status' => $status,
+                        'kinds' => $this->kinds($fact->attribute('PEDI'), $childLink->attribute('_FREL'),
+                            $childLink->attribute('_MREL'), $adoptions[$id] ?? null, $h !== null, $m !== null),
+                        'pair' => [$h?->xref() ?? '', $m?->xref() ?? '']];
                 }
             }
         }
-        return $this->birthLinks[$person->xref()] = array_values($links);
+        return $this->links[$person->xref()] = array_values($links);
     }
 
-    /** @return list<Family> */
-    public function biologicalFamilies(Individual $person): array
+    /** Visible ADOP events with FAMC: adopting parents per family (HUSB, WIFE or BOTH).
+     *  @return array<string,string>
+     */
+    private function adoptions(Individual $person): array
+    {
+        $adoptions = [];
+        foreach ($this->visibility->facts($person, ['ADOP']) as $fact) {
+            if (preg_match('/\n2 FAMC @([^@]+)@((?:\n[3-9] [^\n]*)*)/', $fact->gedcom(), $match)) {
+                preg_match('/\n3 ADOP (\w+)/', $match[2], $by);
+                $value = strtoupper($by[1] ?? 'BOTH');
+                $adoptions[$match[1]] = in_array($value, ['HUSB', 'WIFE'], true) ? $value : 'BOTH';
+            }
+        }
+        return $adoptions;
+    }
+
+    /** Kind per parent: PEDI, refined by the ADOP event, overridden by explicit _FREL/_MREL.
+     *  @return array{string|null,string|null}
+     */
+    private function kinds(string $pedigree, string $father, string $mother, string|null $adopted,
+        bool $hasFather, bool $hasMother): array
+    {
+        $base = self::PEDIGREE[strtolower(trim($pedigree))] ?? 'unknown';
+        $kinds = [$base, $base];
+        if ($adopted !== null) {
+            foreach (['HUSB', 'WIFE'] as $index => $role) {
+                if ($adopted === 'BOTH' || $adopted === $role) {
+                    $kinds[$index] = 'adopted';
+                } elseif ($base === 'adopted') {
+                    // A one-parent adoption (for example a step-parent adoption) keeps the other parent biological.
+                    $kinds[$index] = 'birth';
+                }
+            }
+        }
+        foreach ([$father, $mother] as $index => $value) {
+            $value = strtolower(trim($value));
+            if ($value !== '') {
+                $kinds[$index] = self::PARENT_RELATION[$value] ?? 'unknown';
+            }
+        }
+        return [$hasFather ? $kinds[0] : null, $hasMother ? $kinds[1] : null];
+    }
+
+    /** Recorded parent families except disproven links, in FAMC order.
+     *  @return list<Family>
+     */
+    public function parentFamilies(Individual $person): array
     {
         $families = [];
-        foreach ($this->birthLinks($person) as $link) {
+        foreach ($this->links($person) as $link) {
             if ($link['status'] !== 'disproven') {
                 $families[] = $link['family'];
             }
@@ -131,7 +192,7 @@ final class FamilyReader
 
     public function missingParentsWarning(Individual $person): string|null
     {
-        $links = $this->birthLinks($person);
+        $links = $this->links($person);
         if ($links === [] || array_filter($links, static fn (array $link): bool => $link['status'] !== 'disproven')) {
             return null;
         }
@@ -142,7 +203,7 @@ final class FamilyReader
     public function parentNotices(Individual $person): array
     {
         $notices = [];
-        foreach ($this->birthLinks($person) as $link) {
+        foreach ($this->links($person) as $link) {
             if ($link['status'] === 'challenged') {
                 $notices[] = I18N::translate('The parent–child link to family %s is challenged.', $link['family']->xref());
             }
@@ -153,31 +214,48 @@ final class FamilyReader
         return $notices;
     }
 
-    /** @return array{selected:array{string,string},pairs:list<array{string,string}>,family:Family|null} */
+    /** Ancestral family by the selected rule (E-10); complete pairs before partial ones (E-2).
+     *  @return array{selected:array{string,string},pairs:list<array{string,string}>,family:Family|null,
+     *      biological:bool,relationships:list<array{string,array{string,string},bool}>,
+     *      relation_types:list<array{string,array{string,string},array{string|null,string|null}}>}
+     */
     public function parents(Individual $person): array
     {
         if (isset($this->parents[$person->xref()])) {
             return $this->parents[$person->xref()];
         }
+        $this->parentFamilies($person);
         $pairs = [];
-        $complete = [];
-        $partial = null;
-        foreach ($this->biologicalFamilies($person) as $family) {
-            [$h, $m] = $this->partners($family);
-            $pair = [$h?->xref() ?? '', $m?->xref() ?? ''];
-            if ($pair === ['', ''] || ($pair[0] !== '' && $pair[0] === $pair[1])) {
+        $relationships = [];
+        $types = [];
+        $candidates = [];
+        foreach ($this->links($person) as $position => $link) {
+            $pair = $link['pair'];
+            if ($link['status'] === 'disproven' || $pair === ['', ''] || ($pair[0] !== '' && $pair[0] === $pair[1])) {
                 continue;
             }
             if (!in_array($pair, $pairs, true)) {
                 $pairs[] = $pair;
-                if ($h !== null && $m !== null) {
-                    $complete[] = ['selected' => $pair, 'family' => $family];
-                } else {
-                    $partial ??= ['selected' => $pair, 'family' => $family];
-                }
+            }
+            $biological = ParentRules::biological($link['kinds']);
+            $relationships[] = [$link['family']->xref(), $pair, $biological];
+            $types[] = [$link['family']->xref(), $pair, $link['kinds']];
+            if ($this->rules->eligible($link['kinds'])) {
+                $rank = match ($this->rules->order) {
+                    ParentRules::NON_BIOLOGICAL => $biological ? 1 : 0,
+                    ParentRules::SOURCE => 0,
+                    default => $biological ? 0 : 1,
+                };
+                $complete = $pair[0] !== '' && $pair[1] !== '';
+                $candidates[] = ['rank' => [$rank, $complete ? 0 : 1, $position], 'pair' => $pair,
+                    'family' => $link['family'], 'biological' => $biological, 'complete' => $complete];
             }
         }
-        if (count($complete) > 1) {
+        usort($candidates, static fn (array $a, array $b): int => $a['rank'] <=> $b['rank']);
+        $selected = $candidates[0] ?? null;
+        $alternatives = array_filter($candidates, static fn (array $candidate): bool => $selected !== null
+            && $candidate['complete'] && $candidate['rank'][0] === $selected['rank'][0]);
+        if (count($alternatives) > 1) {
             // Collection also reads buffer generations and children. Keep the owner
             // so the chart can suppress choices outside its displayed ancestry.
             $this->parentSelectionWarnings[$person->xref()] =
@@ -186,8 +264,9 @@ final class FamilyReader
                     $this->visibility->name($person))
                 : I18N::translate('Several parent-family links are recorded for a person in the chart; the first eligible family is used for ancestry.');
         }
-        return $this->parents[$person->xref()] = ($complete[0] ?? $partial
-            ?? ['selected' => ['', ''], 'family' => null]) + ['pairs' => $pairs];
+        return $this->parents[$person->xref()] = ['selected' => $selected['pair'] ?? ['', ''],
+            'pairs' => $pairs, 'family' => $selected['family'] ?? null, 'biological' => $selected['biological'] ?? true,
+            'relationships' => $relationships, 'relation_types' => $types];
     }
 
     /** @return list<Individual> */
@@ -199,7 +278,7 @@ final class FamilyReader
             if (!$child instanceof Individual || !$this->visibility->person($child)) {
                 continue;
             }
-            foreach ($this->biologicalFamilies($child) as $parents) {
+            foreach ($this->parentFamilies($child) as $parents) {
                 if ($parents->xref() === $family->xref()) {
                     $children[$child->xref()] = $child;
                 }
@@ -229,7 +308,7 @@ final class FamilyReader
         return array_values($children);
     }
 
-    /** Source FAMS/CHIL order, restricted to authorized biological links, including STAT.
+    /** Source FAMS/CHIL order of all authorized parent–child links, including STAT.
      *  @return list<array<string,mixed>>
      */
     public function familyRecords(Individual $person): array

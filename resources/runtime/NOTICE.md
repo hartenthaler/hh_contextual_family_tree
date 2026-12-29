@@ -6,7 +6,7 @@
   The distribution's Python standard library is Python **3.14.2**; its license
   and incorporated notices are also in `licenses/Python-3.14.2.txt`.
 - Original CFT preprocessing/renderer: © José Luís Cabral de Moura Borges,
-  GPL-2.0-or-later, commit `874dbbf513e51b382c01f23f9340b36065e62b79`.
+  GPL-2.0-or-later, commit `04609bab4c0dd70942ae54fcda2f59e2fb54f592` (CFT 1.1.0).
   Source: <https://github.com/jlmborges/ContextualFamilyTrees>.
   The files are unchanged; their SHA-256 values are pinned in `manifest.json`
   and `scripts/package-runtime.py`. Full GPL text in `licenses/`.

@@ -1,11 +1,12 @@
 # Datums- und TreeReader-Vertrag (CFT-05 bis CFT-08)
 
-Stand: 17. Dezember 2026. Implementierung gegen webtrees 2.2.6 und den gepinnten
+Stand: 29. Dezember 2026. Implementierung gegen webtrees 2.2.6 und den gepinnten
 2.3.0-dev-Core; Adapterregeln nach `cft_gramps_adapter.py` am Upstream-Commit
-`874dbbf513e51b382c01f23f9340b36065e62b79`.
+`04609bab4c0dd70942ae54fcda2f59e2fb54f592` (CFT 1.1.0).
 
-Die optionalen CFT-1.0.0-Familienfelder, explizite CHIL-/FAMS-Reihenfolge und
-Datenschutzgrenzen sind im [Übernahmebericht](upstream-100.md) dokumentiert.
+Explizite CHIL-/FAMS-Reihenfolge und Datenschutzgrenzen sind im
+[Übernahmebericht 1.0.0](upstream-100.md) dokumentiert, die Eltern-Kind-Beziehungen
+nach CFT 1.1.0 im [Übernahmebericht 1.1.0](upstream-110.md).
 Die natürliche XREF-Sortierung der PeopleMap bestimmt keine Kinderreihenfolge.
 
 ## Aufgezeichnete Daten und Kalender
@@ -50,11 +51,11 @@ vorbehalten.
 zugängliche vollständige Paare:
 
 1. Eine ausdrücklich gewählte Familie muss eine sichtbare eigene Familie oder
-   biologische Elternfamilie der Person sein. Fremde/geschützte Kennungen werden
+   Elternfamilie der Person sein. Fremde/geschützte Kennungen werden
    gleich behandelt. Die Auswahl der übrigen eigenen Paare bleibt verfügbar.
 2. Ohne Vorgabe werden eigene vollständige Paare in FAMS-Reihenfolge angeboten.
-3. Sonst wird das erste vollständige biologische Elternpaar in FAMC-Reihenfolge
-   gewählt; die Person wird Fokuskind.
+3. Sonst wird das Elternpaar nach E-10 gewählt, sofern es vollständig ist;
+   die Person wird Fokuskind.
 4. Ohne zulässiges vollständiges Paar gibt es einen verständlichen Hinweis und
    keine Wurzel. Teilpaare können innerhalb der Vorfahrenstruktur vorkommen.
 
@@ -74,12 +75,13 @@ Auswertung ab und liefert keinen scheinbar vollständigen Teilbestand.
 
 Sichtbare Personen der PeopleMap sind natürlich nach XREF sortiert und bei
 gleichen Daten stabil. Enthalten sind benötigte Paare, Ahnen und deren sichtbare
-biologische Kinder; zulässige private Kinderglyphen besitzen zusätzlich pro
+Kinder jeder Eltern-Kind-Art; zulässige private Kinderglyphen besitzen zusätzlich pro
 Antwort neue Zufallskennungen (siehe #43).
-PEDI birth oder fehlendes PEDI gilt als biologisch; adopted, foster, sealing,
-Rada und unbekannte explizite Zuordnungen werden nicht biologisch ausgewertet.
-Bei mehreren vollständigen biologischen Paaren gilt das erste sichtbare Paar;
-es gibt eine allgemeine Warnung. Zwei unterschiedliche Teilpaare werden nie zu
+PEDI birth oder fehlendes PEDI gilt als biologisch; jede andere Art je Elternteil
+ist nicht biologisch (Zuordnung in [upstream-110.md](upstream-110.md)). Die
+Elternfamilie folgt E-10; innerhalb einer Vorrangstufe hat ein vollständiges Paar
+Vorrang. Bei mehreren vollständigen Paaren derselben Stufe gilt das erste sichtbare
+Paar; es gibt eine allgemeine Warnung. Zwei unterschiedliche Teilpaare werden nie zu
 einem vermeintlich vollständigen Paar kombiniert.
 
 M setzt sichtbares MARR voraus; sichtbares DIV/ANUL führt zu D/A, sonst gilt O

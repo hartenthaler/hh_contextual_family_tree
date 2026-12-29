@@ -31,6 +31,9 @@ use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Settings\ChartSettings;
                         </option>
                     <?php endforeach ?>
                 </select>
+                <?php if (isset($field['help'])) : ?>
+                    <div class="form-text"><?= e($field['help']) ?></div>
+                <?php endif ?>
             <?php elseif (is_bool($field['default'])) : ?>
                 <input type="hidden" name="options[<?= e($key) ?>]" value="0">
                 <div class="form-check">

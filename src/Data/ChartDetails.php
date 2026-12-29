@@ -27,7 +27,8 @@ final class ChartDetails
     private readonly EventPlaces $eventPlaces;
 
     /** @param array<string,bool|int|float> $options */
-    public function __construct(private readonly VisibilityPolicy $visibility, private readonly array $options = [])
+    public function __construct(private readonly VisibilityPolicy $visibility, private readonly array $options = [],
+        private readonly ParentRules $rules = new ParentRules())
     {
         $this->eventPlaces = new EventPlaces($visibility, $options);
     }
@@ -37,7 +38,7 @@ final class ChartDetails
     {
         $this->visibility->assertScope();
         $this->events = 0;
-        $reader = new FamilyReader($this->visibility);
+        $reader = new FamilyReader($this->visibility, $this->rules);
         $persons = [];
         $families = [];
         foreach ($map->people as $xref => $data) {
