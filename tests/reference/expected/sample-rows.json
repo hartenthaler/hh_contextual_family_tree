@@ -57,9 +57,17 @@
    "cas_status": "M",
    "cas_total_h": 1,
    "cas_total_m": 2,
+   "child_biological": [
+    true,
+    true
+   ],
    "child_ids": [
     "I19",
     "I20"
+   ],
+   "child_parent_families": [
+    null,
+    null
    ],
    "filhos": 2,
    "genero": "MF",
@@ -125,6 +133,15 @@
    "cas_status": "M",
    "cas_total_h": 2,
    "cas_total_m": 1,
+   "child_biological": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
    "child_ids": [
     "I1",
     "I6",
@@ -133,6 +150,15 @@
     "I9",
     "I10",
     "I11"
+   ],
+   "child_parent_families": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
    ],
    "filhos": 7,
    "genero": "MMFMFMM",
@@ -196,9 +222,17 @@
    "cas_status": "M",
    "cas_total_h": 1,
    "cas_total_m": 1,
+   "child_biological": [
+    true,
+    true
+   ],
    "child_ids": [
     "I2",
     "I17"
+   ],
+   "child_parent_families": [
+    null,
+    null
    ],
    "filhos": 2,
    "genero": "FM",
@@ -304,11 +338,23 @@
    "cas_status": "M",
    "cas_total_h": 1,
    "cas_total_m": 1,
+   "child_biological": [
+    true,
+    true,
+    true,
+    true
+   ],
    "child_ids": [
     "I22",
     "I4",
     "I13",
     "I25"
+   ],
+   "child_parent_families": [
+    null,
+    null,
+    null,
+    null
    ],
    "filhos": 4,
    "genero": "MFFF",
@@ -372,8 +418,14 @@
    "cas_status": null,
    "cas_total_h": 0,
    "cas_total_m": 0,
+   "child_biological": [
+    true
+   ],
    "child_ids": [
     "I12"
+   ],
+   "child_parent_families": [
+    null
    ],
    "filhos": 1,
    "genero": "M",
@@ -427,11 +479,23 @@
    "cas_status": "M",
    "cas_total_h": 1,
    "cas_total_m": 1,
+   "child_biological": [
+    true,
+    true,
+    true,
+    true
+   ],
    "child_ids": [
     "I22",
     "I4",
     "I13",
     "I25"
+   ],
+   "child_parent_families": [
+    null,
+    null,
+    null,
+    null
    ],
    "filhos": 4,
    "genero": "MFFF",
@@ -579,8 +643,14 @@
    "cas_status": "M",
    "cas_total_h": 1,
    "cas_total_m": 1,
+   "child_biological": [
+    true
+   ],
    "child_ids": [
     "I14"
+   ],
+   "child_parent_families": [
+    null
    ],
    "filhos": 1,
    "genero": "M",
@@ -770,8 +840,14 @@
    "cas_status": "M",
    "cas_total_h": 1,
    "cas_total_m": 1,
+   "child_biological": [
+    true
+   ],
    "child_ids": [
     "I14"
+   ],
+   "child_parent_families": [
+    null
    ],
    "filhos": 1,
    "genero": "M",
@@ -867,5 +943,5 @@
   }
  ],
  "schema": "cft-rows/1",
- "upstream_commit": "874dbbf513e51b382c01f23f9340b36065e62b79"
+ "upstream_commit": "04609bab4c0dd70942ae54fcda2f59e2fb54f592"
 }

@@ -347,6 +347,14 @@ class TimeAxisTest(unittest.TestCase):
         self.assertEqual([region['person_id'] for region in with_axis['regions']],
                          [region['person_id'] for region in plain['regions']])
 
+    def test_non_biological_child_draws_hatched_with_the_stand_ins(self):
+        # CFT 1.1.0 needs path_extents/append_path/ink_extents; the adapter adds them to the stand-ins.
+        document = json.loads((ROOT / 'tests/reference/fixtures/cft-test-people.json').read_text(encoding='utf-8'))
+        result = adapter.draw({'people_map': document, 'tree_name': 'Test',
+                               'renderer': {'visible_generations': 3, 'options': {}}}, {})
+        self.assertIn('stroke-opacity', result['svg'])
+        self.assertIn('I_ADOPTED', [region['person_id'] for region in result['regions']])
+
     def test_undated_tree_draws_without_axis_segments(self):
         for person in self.document['people'].values():
             person['birth'] = person['death'] = None

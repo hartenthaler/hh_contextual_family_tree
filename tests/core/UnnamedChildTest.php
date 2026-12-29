@@ -41,7 +41,7 @@ final class UnnamedChildTest extends TestCase
                 self::assertSame(1, $child['birth']->day);
                 self::assertSame(2, $child['death']->day);
                 self::assertSame('N', $child['alive']);
-                self::assertSame([['I52_H', 'I52_W']], $child['biological_parent_pairs']);
+                self::assertSame([['I52_H', 'I52_W']], $child['parent_pairs']);
             }
             foreach (['I52_DEATH_ONLY', 'I52_UNDATED'] as $id) {
                 self::assertArrayHasKey($id, $map->people);

@@ -57,7 +57,7 @@ final class ChartPage implements RequestHandlerInterface
         // A newly selected person must not inherit the previous person's selected family.
         $family = $family === '' || ($post && $xref !== $current) ? null : $family;
         $visibility = new VisibilityPolicy($tree, $this->module);
-        $selection = (new TreeReader($visibility))->rootFamilies($xref, $family);
+        $selection = (new TreeReader($visibility, $settings->parentRules()))->rootFamilies($xref, $family);
         $individual = Registry::individualFactory()->make($xref, $tree);
         if ($individual === null) {
             $visibility->deny();

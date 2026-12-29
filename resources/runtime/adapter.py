@@ -1,7 +1,7 @@
 """webtrees PeopleMap adapter; original compute/paint modules remain unchanged.
 
 Copyright (C) 2026 Hermann Hartenthaler, GPL-3.0-or-later.
-Family-order adapter semantics: CFT 1.0.0, upstream 874dbbf513e51b382c01f23f9340b36065e62b79.
+Family-order and parent-relationship semantics: CFT 1.1.0, upstream 04609bab4c0dd70942ae54fcda2f59e2fb54f592.
 No Gramps-Connect code or replacement implementation is included here.
 """
 from contextlib import contextmanager
@@ -56,7 +56,16 @@ def prepare(document, *, infant_age=5, minor_age=18, max_age=95):
         for field in ('birth', 'death'):
             person[field] = CFTDate(**raw[field]) if raw.get(field) else None
         person['life_events'] = [CFTDate(**value) for value in raw.get('life_events', [])]
-        person['biological_parent_pairs'] = [tuple(value) for value in raw.get('biological_parent_pairs', [])]
+        # Tuples, as the original compares parent pairs by value.
+        for field in ('parent_pairs', 'biological_parent_pairs'):
+            if field in raw:
+                person[field] = [tuple(value) for value in raw[field]]
+        if 'parent_relationships' in raw:
+            person['parent_relationships'] = [(family, tuple(pair), bool(biological))
+                                              for family, pair, biological in raw['parent_relationships']]
+        if 'parent_relation_types' in raw:
+            person['parent_relation_types'] = [(family, tuple(pair), tuple(kinds))
+                                               for family, pair, kinds in raw['parent_relation_types']]
         person['marriages'] = [dict(union,
             date=CFTDate(**union['date']) if union.get('date') else None,
             split=CFTDate(**union['split']) if union.get('split') else None)
@@ -89,6 +98,83 @@ def prepare(document, *, infant_age=5, minor_age=18, max_age=95):
         rows[0]['focus_child_name'] = people[focus]['name']
         rows[0]['focus_child_name_parts'] = people[focus].get('name_parts')
     return rows, others
+
+
+def cairo_compatibility(cairo):
+    """Add the three Cairo calls that CFT 1.1.0 uses beyond the pinned stand-in.
+
+    Context.path_extents() and Context.append_path() serve the hatched child
+    symbols; RecordingSurface.ink_extents() serves the label measurement. The
+    wrapper keeps the device bounding box of filled and stroked paths and of
+    text on recording surfaces only. The stand-in files stay unchanged.
+    """
+    surface_class, context = cairo.RecordingSurface, cairo.Context
+    if not hasattr(context, 'path_extents'):
+        def path_extents(cr):
+            points = [cr.device_to_user(*point) for _, *coordinates in cr._path for point in coordinates]
+            if not points:
+                return (0., 0., 0., 0.)
+            xs, ys = [x for x, _ in points], [y for _, y in points]
+            return (min(xs), min(ys), max(xs), max(ys))
+        context.path_extents = path_extents
+    if not hasattr(context, 'append_path'):
+        def append_path(cr, path):
+            # copy_path() of the stand-in returns device coordinates.
+            for element in path:
+                cr._path.append(tuple(element))
+                if element[0] == 'M':
+                    cr._current = cr._subpath_start = element[1]
+                elif element[0] == 'Z':
+                    cr._current = cr._subpath_start
+                else:
+                    cr._current = element[-1]
+        context.append_path = append_path
+    if hasattr(surface_class, 'ink_extents'):
+        return
+
+    def include(surface, points):
+        if points:
+            xs, ys = [x for x, _ in points], [y for _, y in points]
+            box = getattr(surface, '_cft_ink', None)
+            low = (min(xs), min(ys), max(xs), max(ys))
+            surface._cft_ink = low if box is None else (min(box[0], low[0]), min(box[1], low[1]),
+                                                        max(box[2], low[2]), max(box[3], low[3]))
+
+    def path_points(cr, grow=0.):
+        points = [point for _, *coordinates in cr._path for point in coordinates]
+        return [(x + dx, y + dy) for x, y in points for dx in (-grow, grow) for dy in (-grow, grow)]
+
+    original = {name: getattr(context, name) for name in ('_fill', '_stroke', 'draw_text_run')}
+
+    def fill(cr):
+        if isinstance(cr._surface, surface_class):
+            include(cr._surface, path_points(cr))
+        return original['_fill'](cr)
+
+    def stroke(cr):
+        if isinstance(cr._surface, surface_class):
+            include(cr._surface, path_points(cr, cr._s.line_width * cr._s.matrix._scale_factor() / 2))
+        return original['_stroke'](cr)
+
+    def text(cr, lines, family, size, weight, style, x, y, underline=False):
+        if isinstance(cr._surface, surface_class):
+            matrix = cr._s.matrix.copy()
+            matrix.translate(x, y)
+            corners = []
+            for dx, dy, value in lines:
+                if value:
+                    _, left, right, ascent, descent, _, _ = cairo.measure_text(value, family, size, weight, style)
+                    corners += [matrix.transform_point(dx + u, dy + v)
+                                for u in (-left, right) for v in (-ascent, descent)]
+            include(cr._surface, corners)
+        return original['draw_text_run'](cr, lines, family, size, weight, style, x, y, underline)
+
+    def ink_extents(surface):
+        box = getattr(surface, '_cft_ink', None)
+        return (0., 0., 0., 0.) if box is None else (box[0], box[1], box[2] - box[0], box[3] - box[1])
+
+    context._fill, context._stroke, context.draw_text_run = fill, stroke, text
+    surface_class.ink_extents = ink_extents
 
 
 @contextmanager
@@ -206,14 +292,15 @@ def calendar_axis(renderer, enabled):
     if not enabled:
         yield
         return
-    names = ('layout_for', 'tree_horizontal_factor', 'couple')
+    names = ('spread_generations', 'tree_horizontal_factor', 'couple')
     original = {name: getattr(renderer, name) for name in names}
     state = {'segments': [], 'unit': 1., 'left': 0., 'pending': True}
     room = .065
 
-    def layout_for(rows, n, options=None, reference_year=None):
-        layout = original['layout_for'](rows, n, options, reference_year)
-        layout, state['segments'], state['unit'] = align_generations(renderer, rows, layout, n, reference_year)
+    def spread(cr, rows, layout, n, year, *args):
+        # CFT 1.1.0 spreads the generations after layout_for(); align them afterwards.
+        layout = original['spread_generations'](cr, rows, layout, n, year, *args)
+        layout, state['segments'], state['unit'] = align_generations(renderer, rows, layout, n, year)
         return layout
 
     def horizontal(rows, layout, drawn, edges):
@@ -227,12 +314,13 @@ def calendar_axis(renderer, enabled):
                    .48 / max(.5 - state['left'] + room, state['right'] - .5 + room, .001))
 
     def couple(p, *args, **kwargs):
-        if p is not None and state['pending']:
+        # Only the visible drawing pass sets label_owner; ink measurement does not.
+        if p is not None and p.label_owner is not None and state['pending']:
             state['pending'] = False
             draw_time_axis(p, state['segments'], state['unit'], state['left'] - .015, state['right'] + .015, room)
         return original['couple'](p, *args, **kwargs)
 
-    for name, value in (('layout_for', layout_for), ('tree_horizontal_factor', horizontal), ('couple', couple)):
+    for name, value in (('spread_generations', spread), ('tree_horizontal_factor', horizontal), ('couple', couple)):
         setattr(renderer, name, value)
     try:
         yield
@@ -246,6 +334,7 @@ def draw(payload, labels):
     import cairo
     from gi.repository import Pango, PangoCairo
     import cft_cairo_renderer as renderer
+    cairo_compatibility(cairo)
     document = payload['people_map']
     options = renderer.visual_options({**payload['renderer'].get('options', {}), 'font_family': 'sans-serif'})
     rows, others = prepare(document, max_age=options['max_age'])

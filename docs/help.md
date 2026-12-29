@@ -24,8 +24,15 @@ couple without reloading Python.
 
 For example, select a person with two unions, choose the second union, then
 choose another union of that person's partner. The selected family is the root.
-If the person has no complete accessible union, the biological family of origin
-can be used and that person is marked as the focus child.
+If the person has no complete accessible union, the family of origin can be used
+and that person is marked as the focus child.
+
+**Parent family for the ancestry** (chart preferences) decides whose ancestors are
+shown when a person has several parent families, for example birth parents and
+adoptive parents: biological parents first (default), non-biological parents first,
+or the order recorded in the family tree. The rule applies to all generations.
+Hatched child symbols and dashed arrows mark non-biological parent–child
+relationships, such as adoption or foster care.
 
 **Generations** counts ancestor generations above the root couple: selecting 2
 shows the root plus two ancestor generations. One to six can be selected.
@@ -141,11 +148,10 @@ the legend include the explanation.
 The letters n/i/m/s/c/g/a were internal renderer status codes. The legend now
 shows just the symbols and descriptions. They mean insufficient further life
 information; death under five; death at 5–17; alive or died without recorded
-biological descendants; partner without recorded biological descendants;
-recorded biological descendants; and direct ancestor/connecting arrow.
-Descendant statements refer to authorized data read for the chart, not to an
-assertion that no other children exist. Adoptive/foster links are not counted
-as biological descendants.
+descendants; partner without recorded descendants; recorded descendants; and
+direct ancestor/connecting arrow. Descendant statements refer to authorized data
+read for the chart, not to an assertion that no other children exist. Adopted
+and foster children count as descendants.
 
 ## Warnings about parent-family links
 

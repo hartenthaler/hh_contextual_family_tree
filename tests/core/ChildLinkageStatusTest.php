@@ -84,7 +84,7 @@ final class ChildLinkageStatusTest extends TestCase
         $reader = new FamilyReader($policy);
         $tree = $GLOBALS['cft_tree'];
         $child = Registry::individualFactory()->make('I_STAT_D', $tree);
-        self::assertSame([], $reader->biologicalFamilies($child));
+        self::assertSame([], $reader->parentFamilies($child));
         self::assertSame(['', ''], $reader->parents($child)['selected']);
         self::assertNotNull($reader->missingParentsWarning($child));
         $selection = (new TreeReader($policy))->rootFamilies('I_STAT_D');
@@ -95,7 +95,8 @@ final class ChildLinkageStatusTest extends TestCase
         self::assertArrayHasKey('I_STAT_C', $map->people);
         self::assertArrayHasKey('I_STAT_P', $map->people);
         self::assertArrayHasKey('I_STAT_N', $map->people);
-        self::assertArrayNotHasKey('I_STAT_A', $map->people);
+        // The proven adoption remains a non-biological child of the family.
+        self::assertSame([['F_STAT', ['I_STAT_F', 'I_STAT_M'], false]], $map->people['I_STAT_A']['parent_relationships']);
         self::assertNotEmpty($map->warnings);
         $alternative = Registry::individualFactory()->make('I_STAT_ALT', $tree);
         self::assertSame(['I_STAT_AF', 'I_STAT_AM'], $reader->parents($alternative)['selected']);
@@ -108,7 +109,7 @@ final class ChildLinkageStatusTest extends TestCase
         $map = (new TreeReader($policy))->read('I_STAT_F');
         $details = (new ChartDetails($policy))->read($map);
         $persons = (array) $details['persons'];
-        self::assertSame(['I_STAT_F', 'I_STAT_M'], $map->people['I_STAT_C']['biological_parent_pairs'][0]);
+        self::assertSame(['I_STAT_F', 'I_STAT_M'], $map->people['I_STAT_C']['parent_pairs'][0]);
         self::assertCount(1, $persons['I_STAT_C']['notices']);
         self::assertStringContainsString('F_STAT', $persons['I_STAT_C']['notices'][0]);
         self::assertSame([], $persons['I_STAT_P']['notices']);
@@ -123,7 +124,7 @@ final class ChildLinkageStatusTest extends TestCase
             $child = Registry::individualFactory()->make('I_STAT_H', $GLOBALS['cft_tree']);
             self::assertNotNull($child);
             self::assertTrue($child->canShow());
-            self::assertSame([], $reader->biologicalFamilies($child));
+            self::assertSame([], $reader->parentFamilies($child));
             self::assertSame($role === 'admin', $reader->missingParentsWarning($child) !== null);
             self::assertCount($role === 'admin' ? 1 : 0, $reader->parentNotices($child));
         }

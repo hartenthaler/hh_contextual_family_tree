@@ -13,8 +13,14 @@
       "cas_status": "M",
       "cas_total_h": 1,
       "cas_total_m": 1,
+      "child_biological": [
+        true
+      ],
       "child_ids": [
         "I_ROOT"
+      ],
+      "child_parent_families": [
+        "F_ROOT"
       ],
       "family_after_h": 0,
       "family_after_m": 0,
@@ -66,6 +72,8 @@
       "nome_m": "Mira Cousin",
       "pai_h": "I_UNCLE",
       "pai_m": "I_GRANDPA",
+      "parent_biological_h": true,
+      "parent_biological_m": true,
       "sex_h": "M",
       "sex_m": "F",
       "status": "s",
@@ -84,8 +92,14 @@
       "cas_status": "M",
       "cas_total_h": 1,
       "cas_total_m": 1,
+      "child_biological": [
+        true
+      ],
       "child_ids": [
         "I_FATHER"
+      ],
+      "child_parent_families": [
+        "F_PATERNAL"
       ],
       "family_after_h": 1,
       "family_after_m": 1,
@@ -137,6 +151,8 @@
       "nome_m": "Clara Other",
       "pai_h": "I_SHARED_M",
       "pai_m": null,
+      "parent_biological_h": true,
+      "parent_biological_m": true,
       "sex_h": "M",
       "sex_m": "F",
       "status": "a",
@@ -155,15 +171,24 @@
       "cas_status": "M",
       "cas_total_h": 1,
       "cas_total_m": 1,
+      "child_biological": [
+        false,
+        true
+      ],
       "child_ids": [
+        "I_ADOPTED",
         "I_MOTHER"
+      ],
+      "child_parent_families": [
+        "F_ADOPT",
+        "F_MATERNAL"
       ],
       "family_after_h": 1,
       "family_after_m": 1,
       "family_before_h": 1,
       "family_before_m": 1,
-      "filhos": 1,
-      "genero": "F",
+      "filhos": 2,
+      "genero": "FF",
       "ger": 2,
       "id": 3,
       "id_h": "I_GRANDPA",
@@ -208,9 +233,11 @@
       "nome_m": "Berta Shared",
       "pai_h": null,
       "pai_m": "I_SHARED_M",
+      "parent_biological_h": true,
+      "parent_biological_m": true,
       "sex_h": "M",
       "sex_m": "O",
-      "status": "a",
+      "status": "sa",
       "viva_m": "N",
       "vivo_h": "N"
     },
@@ -226,9 +253,17 @@
       "cas_status": "M",
       "cas_total_h": 1,
       "cas_total_m": 1,
+      "child_biological": [
+        true,
+        true
+      ],
       "child_ids": [
         "I_UNCLE",
         "I_AUNT"
+      ],
+      "child_parent_families": [
+        "F_SHARED",
+        "F_SHARED"
       ],
       "family_after_h": 0,
       "family_after_m": 0,
@@ -280,6 +315,8 @@
       "nome_m": "Frieda Ancestor",
       "pai_h": null,
       "pai_m": null,
+      "parent_biological_h": true,
+      "parent_biological_m": true,
       "sex_h": "M",
       "sex_m": "F",
       "status": "ag",
@@ -382,9 +419,17 @@
       "cas_status": "M",
       "cas_total_h": 1,
       "cas_total_m": 1,
+      "child_biological": [
+        true,
+        true
+      ],
       "child_ids": [
         "I_UNCLE",
         "I_AUNT"
+      ],
+      "child_parent_families": [
+        "F_SHARED",
+        "F_SHARED"
       ],
       "family_after_h": 0,
       "family_after_m": 0,
@@ -436,6 +481,8 @@
       "nome_m": "Frieda Ancestor",
       "pai_h": null,
       "pai_m": null,
+      "parent_biological_h": true,
+      "parent_biological_m": true,
       "sex_h": "M",
       "sex_m": "F",
       "status": "ga",
@@ -780,5 +827,5 @@
     }
   ],
   "schema": "cft-rows/1",
-  "upstream_commit": "874dbbf513e51b382c01f23f9340b36065e62b79"
+  "upstream_commit": "04609bab4c0dd70942ae54fcda2f59e2fb54f592"
 }

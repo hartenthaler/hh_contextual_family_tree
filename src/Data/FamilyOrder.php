@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Hartenthaler\Webtrees\Module\ContextualFamilyTree\Data;
 
-// Derived from merge_family_order(), CFT 1.0.0, upstream 874dbbf513e51b382c01f23f9340b36065e62b79.
+// Derived from merge_family_order(), CFT 1.1.0, upstream 04609bab4c0dd70942ae54fcda2f59e2fb54f592.
 // Copyright (C) 2019-2026 José Luís Cabral de Moura Borges (GPL-2.0-or-later)
 // Copyright (C) 2026 Hermann Hartenthaler (webtrees adaptation)
 // SPDX-License-Identifier: GPL-3.0-or-later

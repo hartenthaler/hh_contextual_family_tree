@@ -7,6 +7,74 @@
   "generations": 4,
   "reference_year": 2026,
   "people": {
+    "I_ADOPTED": {
+      "id": "I_ADOPTED",
+      "name": "Ada Adopted",
+      "name_parts": [
+        "Ada",
+        "Adopted",
+        [
+          [
+            "",
+            "Adopted",
+            ""
+          ]
+        ],
+        ""
+      ],
+      "sex": "F",
+      "birth": {
+        "year": 1940,
+        "month": 0,
+        "day": 0,
+        "end_year": null,
+        "qualifier": "exact",
+        "sort_value": 2429630
+      },
+      "death": null,
+      "life_events": [],
+      "alive": "Y",
+      "father": "I_GRANDPA",
+      "mother": "I_AUNT",
+      "parent_pairs": [
+        [
+          "I_GRANDPA",
+          "I_AUNT"
+        ]
+      ],
+      "parent_relationships": [
+        [
+          "F_ADOPT",
+          [
+            "I_GRANDPA",
+            "I_AUNT"
+          ],
+          false
+        ]
+      ],
+      "parent_relation_types": [
+        [
+          "F_ADOPT",
+          [
+            "I_GRANDPA",
+            "I_AUNT"
+          ],
+          [
+            "adopted",
+            "adopted"
+          ]
+        ]
+      ],
+      "parent_biological": false,
+      "parent_family_handle": "F_ADOPT",
+      "families": [],
+      "has_descendants": false,
+      "marriages": [],
+      "birth_fallback": null,
+      "death_fallback": null,
+      "recorded_birth": "1940",
+      "recorded_death": null
+    },
     "I_AUNT": {
       "id": "I_AUNT",
       "name": "Berta Shared",
@@ -45,12 +113,36 @@
       "alive": "Y",
       "father": "I_SHARED_M",
       "mother": "I_SHARED_F",
-      "biological_parent_pairs": [
+      "parent_pairs": [
         [
           "I_SHARED_M",
           "I_SHARED_F"
         ]
       ],
+      "parent_relationships": [
+        [
+          "F_SHARED",
+          [
+            "I_SHARED_M",
+            "I_SHARED_F"
+          ],
+          true
+        ]
+      ],
+      "parent_relation_types": [
+        [
+          "F_SHARED",
+          [
+            "I_SHARED_M",
+            "I_SHARED_F"
+          ],
+          [
+            "birth",
+            "birth"
+          ]
+        ]
+      ],
+      "parent_biological": true,
       "parent_family_handle": "F_SHARED",
       "families": [
         {
@@ -65,7 +157,9 @@
             {
               "father": "I_GRANDPA",
               "mother": "I_AUNT",
-              "children": []
+              "children": [
+                "I_ADOPTED"
+              ]
             }
           ]
         },
@@ -113,7 +207,7 @@
           ]
         }
       ],
-      "has_biological_descendants": true,
+      "has_descendants": true,
       "marriages": [
         {
           "spouse": "I_GRANDPA",
@@ -178,12 +272,36 @@
       "alive": "Y",
       "father": "I_UNCLE",
       "mother": "I_GRANDMA",
-      "biological_parent_pairs": [
+      "parent_pairs": [
         [
           "I_UNCLE",
           "I_GRANDMA"
         ]
       ],
+      "parent_relationships": [
+        [
+          "F_PATERNAL",
+          [
+            "I_UNCLE",
+            "I_GRANDMA"
+          ],
+          true
+        ]
+      ],
+      "parent_relation_types": [
+        [
+          "F_PATERNAL",
+          [
+            "I_UNCLE",
+            "I_GRANDMA"
+          ],
+          [
+            "birth",
+            "birth"
+          ]
+        ]
+      ],
+      "parent_biological": true,
       "parent_family_handle": "F_PATERNAL",
       "families": [
         {
@@ -212,7 +330,7 @@
           ]
         }
       ],
-      "has_biological_descendants": true,
+      "has_descendants": true,
       "marriages": [
         {
           "spouse": "I_MOTHER",
@@ -271,7 +389,10 @@
       "alive": "Y",
       "father": "",
       "mother": "",
-      "biological_parent_pairs": [],
+      "parent_pairs": [],
+      "parent_relationships": [],
+      "parent_relation_types": [],
+      "parent_biological": true,
       "parent_family_handle": null,
       "families": [
         {
@@ -318,7 +439,7 @@
           ]
         }
       ],
-      "has_biological_descendants": true,
+      "has_descendants": true,
       "marriages": [
         {
           "spouse": "I_UNCLE",
@@ -383,7 +504,10 @@
       "alive": "Y",
       "father": "",
       "mother": "",
-      "biological_parent_pairs": [],
+      "parent_pairs": [],
+      "parent_relationships": [],
+      "parent_relation_types": [],
+      "parent_biological": true,
       "parent_family_handle": null,
       "families": [
         {
@@ -398,7 +522,9 @@
             {
               "father": "I_GRANDPA",
               "mother": "I_AUNT",
-              "children": []
+              "children": [
+                "I_ADOPTED"
+              ]
             }
           ]
         },
@@ -446,7 +572,7 @@
           ]
         }
       ],
-      "has_biological_descendants": true,
+      "has_descendants": true,
       "marriages": [
         {
           "spouse": "I_AUNT",
@@ -511,12 +637,36 @@
       "alive": "Y",
       "father": "I_GRANDPA",
       "mother": "I_AUNT",
-      "biological_parent_pairs": [
+      "parent_pairs": [
         [
           "I_GRANDPA",
           "I_AUNT"
         ]
       ],
+      "parent_relationships": [
+        [
+          "F_MATERNAL",
+          [
+            "I_GRANDPA",
+            "I_AUNT"
+          ],
+          true
+        ]
+      ],
+      "parent_relation_types": [
+        [
+          "F_MATERNAL",
+          [
+            "I_GRANDPA",
+            "I_AUNT"
+          ],
+          [
+            "birth",
+            "birth"
+          ]
+        ]
+      ],
+      "parent_biological": true,
       "parent_family_handle": "F_MATERNAL",
       "families": [
         {
@@ -545,7 +695,7 @@
           ]
         }
       ],
-      "has_biological_descendants": true,
+      "has_descendants": true,
       "marriages": [
         {
           "spouse": "I_FATHER",
@@ -595,15 +745,39 @@
       "alive": "Y",
       "father": "I_FATHER",
       "mother": "I_MOTHER",
-      "biological_parent_pairs": [
+      "parent_pairs": [
         [
           "I_FATHER",
           "I_MOTHER"
         ]
       ],
+      "parent_relationships": [
+        [
+          "F_ROOT",
+          [
+            "I_FATHER",
+            "I_MOTHER"
+          ],
+          true
+        ]
+      ],
+      "parent_relation_types": [
+        [
+          "F_ROOT",
+          [
+            "I_FATHER",
+            "I_MOTHER"
+          ],
+          [
+            "birth",
+            "birth"
+          ]
+        ]
+      ],
+      "parent_biological": true,
       "parent_family_handle": "F_ROOT",
       "families": [],
-      "has_biological_descendants": false,
+      "has_descendants": false,
       "marriages": [],
       "birth_fallback": null,
       "death_fallback": null,
@@ -648,7 +822,10 @@
       "alive": "Y",
       "father": "",
       "mother": "",
-      "biological_parent_pairs": [],
+      "parent_pairs": [],
+      "parent_relationships": [],
+      "parent_relation_types": [],
+      "parent_biological": true,
       "parent_family_handle": null,
       "families": [
         {
@@ -678,7 +855,7 @@
           ]
         }
       ],
-      "has_biological_descendants": true,
+      "has_descendants": true,
       "marriages": [
         {
           "spouse": "I_SHARED_M",
@@ -737,7 +914,10 @@
       "alive": "Y",
       "father": "",
       "mother": "",
-      "biological_parent_pairs": [],
+      "parent_pairs": [],
+      "parent_relationships": [],
+      "parent_relation_types": [],
+      "parent_biological": true,
       "parent_family_handle": null,
       "families": [
         {
@@ -767,7 +947,7 @@
           ]
         }
       ],
-      "has_biological_descendants": true,
+      "has_descendants": true,
       "marriages": [
         {
           "spouse": "I_SHARED_F",
@@ -826,12 +1006,36 @@
       "alive": "Y",
       "father": "I_SHARED_M",
       "mother": "I_SHARED_F",
-      "biological_parent_pairs": [
+      "parent_pairs": [
         [
           "I_SHARED_M",
           "I_SHARED_F"
         ]
       ],
+      "parent_relationships": [
+        [
+          "F_SHARED",
+          [
+            "I_SHARED_M",
+            "I_SHARED_F"
+          ],
+          true
+        ]
+      ],
+      "parent_relation_types": [
+        [
+          "F_SHARED",
+          [
+            "I_SHARED_M",
+            "I_SHARED_F"
+          ],
+          [
+            "birth",
+            "birth"
+          ]
+        ]
+      ],
+      "parent_biological": true,
       "parent_family_handle": "F_SHARED",
       "families": [
         {
@@ -878,7 +1082,7 @@
           ]
         }
       ],
-      "has_biological_descendants": true,
+      "has_descendants": true,
       "marriages": [
         {
           "spouse": "I_GRANDMA",

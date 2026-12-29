@@ -7,7 +7,7 @@ Pflege sind als Erweiterungsthemen für Phase 3 abgestimmt, noch nicht als konkr
 Darstellung entschieden. Zeitachse und Annotationen werden ebenfalls weiter
 abgestimmt. Urheberschaft, Original und Paper bleiben deutlich genannt.
 
-CFT 1.0.0 (`874dbbf513e51b382c01f23f9340b36065e62b79`) ist unverändert eingebunden.
+CFT 1.1.0 (`04609bab4c0dd70942ae54fcda2f59e2fb54f592`) ist unverändert eingebunden.
 Geschlecht Other/Unknown (#44), Rufnamen (#46) und die Familienauswahl über beide
 Partner (#47) sind im Modul übernommen. Der Fork bleibt für mögliche Beiträge
 zum Original erhalten; daraus folgt keine bereits versandte Upstream-Änderung.

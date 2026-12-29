@@ -29,9 +29,9 @@ import sys
 from dataclasses import asdict, is_dataclass
 from pathlib import Path
 
-PINNED_COMMIT = '874dbbf513e51b382c01f23f9340b36065e62b79'
+PINNED_COMMIT = '04609bab4c0dd70942ae54fcda2f59e2fb54f592'
 PINNED_FILE = 'source/CFTGramplet/cft_preprocessing.py'
-PINNED_SHA256 = 'ea46d8e0ffc6b5c2e5111c163834d52315f3195640823f1ab9050ffab9a908ad'
+PINNED_SHA256 = 'a2ae87bb62c0b106c4aee65b21caf40bac07e628f41432aa99e6ce0dc335a0d8'
 
 PEOPLE_SCHEMA = 'cft-people-map/1'
 ROWS_SCHEMA = 'cft-rows/1'
@@ -114,7 +114,17 @@ def decode_people(cft, document: dict) -> dict:
         p['death'] = decode_date(cft, raw.get('death'), where + '.death')
         p['life_events'] = tuple(decode_date(cft, d, f'{where}.life_events[{i}]')
                                  for i, d in enumerate(raw.get('life_events', [])))
-        p['biological_parent_pairs'] = tuple(tuple(pair) for pair in raw.get('biological_parent_pairs', []))
+        # CFT 1.1.0 compares parent pairs as tuples; legacy inputs keep biological_parent_pairs.
+        if 'parent_pairs' in raw:
+            p['parent_pairs'] = tuple(tuple(pair) for pair in raw['parent_pairs'])
+        else:
+            p['biological_parent_pairs'] = tuple(tuple(pair) for pair in raw.get('biological_parent_pairs', []))
+        if 'parent_relationships' in raw:
+            p['parent_relationships'] = tuple((family, tuple(pair), bool(biological))
+                                              for family, pair, biological in raw['parent_relationships'])
+        if 'parent_relation_types' in raw:
+            p['parent_relation_types'] = tuple((family, tuple(pair), tuple(kinds))
+                                               for family, pair, kinds in raw['parent_relation_types'])
         if p.get('name_parts') is not None:
             names = p['name_parts']
             if len(names) not in (3, 4):

@@ -46,12 +46,12 @@ Ehen, Kindern, Kindersterblichkeit, Ahnenschwund und Datenlücken dargestellt.
 |---|---|---|
 | F-01 | Einstieg im Menü „Diagramme“ und im Personenbox-Menü | 1 |
 | F-02 | Parameter Person, optionale Familie, Generationen 1–6 (Standard 2) | 1 |
-| F-03 | Wurzel: übergebene Familie; sonst eigene zugängliche Paare mit Auswahl; sonst biologisches Elternpaar mit Fokuskind; sonst Hinweis | 1 |
+| F-03 | Wurzel: übergebene Familie; sonst eigene zugängliche Paare mit Auswahl; sonst Elternpaar nach E-10 mit Fokuskind; sonst Hinweis | 1 |
 | F-04 | Neue Wurzel per Doppelklick; URL und Browser-Zurück funktionieren | 1 |
 | F-05 | Button auf der Familienseite für diese Wurzelfamilie | 2 |
 | F-06 | Kompakter Personentab mit Wurzel und zwei Ahnengenerationen | 2 |
-| F-10 | Biologische Abstammung über sichtbare FAMC-Verknüpfungen mit PEDI birth oder ohne PEDI | 1 |
-| F-11 | Bei mehreren vollständigen biologischen Elternpaaren erstes in FAMC-Reihenfolge verwenden und warnen | 1 |
+| F-10 | Abstammung über sichtbare FAMC-Verknüpfungen; biologisch bei PEDI birth oder ohne PEDI, sonst nicht biologisch mit Art je Elternteil (E-10) | 1 |
+| F-11 | Bei mehreren vollständigen Elternpaaren derselben Vorrangstufe erstes in FAMC-Reihenfolge verwenden und warnen | 1 |
 | F-12 | CFT-Status M nur bei sichtbarem MARR; DIV/ANUL berücksichtigen; sonst O als Darstellungskonvention, keine historische Feststellung | 1 |
 | F-13 | Geburt BIRT, ersatzweise CHR/BAPM; Tod DEAT, ersatzweise BURI/CREM; Datumsmodifikatoren erhalten | 1 |
 | F-14 | Sichtbare datierte Ereignisse als Lebenszeichen nutzen, ohne postume Ereignisse und ohne BEF | 1 |
@@ -104,7 +104,7 @@ Ein generelles `canShow()` allein ersetzt diese Prüfung nicht.
 | ID | Entscheidung |
 |---|---|
 | E-1 | M nur mit MARR in FAM; ohne MARR keine Ringe und keine Heiratslinie |
-| E-2 | Erstes vollständiges passendes Elternpaar in FAMC-Reihenfolge; PEDI birth und fehlendes PEDI bleiben gleichrangig, bekannte nichtbiologische Verknüpfungen werden ausgeschlossen. Warnungen bei mehreren Zuordnungen benennen die betroffene Person unter Beachtung des Namensschutzes; sie beziehen sich nicht automatisch auf die Root-Person |
+| E-2 | Innerhalb der Vorrangstufe nach E-10 hat ein vollständiges Elternpaar Vorrang vor einem Teilpaar, sonst gilt die FAMC-Reihenfolge; PEDI birth und fehlendes PEDI bleiben gleichrangig. Warnungen bei mehreren Zuordnungen benennen die betroffene Person unter Beachtung des Namensschutzes; sie beziehen sich nicht automatisch auf die Root-Person |
 | E-3 | Familienseiten-Button für webtrees 2.2 über ModuleGlobalInterface/JavaScript unabhängig von Gregs Antwort fortsetzen (8. Dezember 2026); Core-Hook für 2.3 separat in #20 abwarten. Spätere Umschaltung anhand des tatsächlich verfügbaren Interfaces, nicht allein anhand der Versionsnummer |
 | E-4 | Zeitachse als Versuch im Modul-Adapter umsetzen; José Borges beurteilt danach das Ergebnis |
 | E-5 | Aktualisiert durch #21: Ortsangaben im vorhandenen Personen-Popup; Quellen und PLAC-Format durch Admin und Nutzer wählbar, kein zusätzliches Orts-Icon |
@@ -170,17 +170,17 @@ allein in #51 und sind keine Voraussetzung für Phase 2 oder weitere Freigaben.
 
 ## Ergänzung: Status von Eltern-Kind-Verknüpfungen (#61, 15. Dezember 2026)
 
-Sichtbare FAMC-Verknüpfungen mit `PEDI birth` oder ohne PEDI werden auf `STAT`
-geprüft. `disproven` schließt die Zuordnung aus biologischer Elternauswahl,
+Sichtbare FAMC-Verknüpfungen werden auf `STAT`
+geprüft. `disproven` schließt die Zuordnung aus Elternauswahl,
 Kinderreihe und den daraus abgeleiteten Abstammungspfaden aus. `challenged`
 bleibt enthalten und erhält einen Hinweis mit Familienkennung im Personen-Popup.
 `proven`, fehlender oder unbekannter Status ändern die bisherige Zuordnung nicht.
 Eine ausdrücklich widerlegte Zuordnung wird nicht durch einen doppelten FAMC-Link
 zur selben Familie ohne Status wieder zugelassen. Eine andere, nicht widerlegte
-Elternfamilie kann weiterhin ausgewählt werden. Bestehende PEDI-Regeln bleiben
+Elternfamilie kann weiterhin ausgewählt werden. Die PEDI-Art bleibt
 wirksam; etwa `adopted` wird durch `STAT proven` nicht biologisch.
 
-Nach Ausschluss aller verfügbaren biologischen Elternfamilien erscheint eine
+Nach Ausschluss aller verfügbaren Elternfamilien erscheint eine
 Warnung, auch wenn dadurch keine Wurzelfamilie mehr gewählt werden kann. Hinweise
 und Warnungen beruhen ausschließlich auf sichtbaren, wechselseitig bestätigten
 FAMC-/CHIL-Verknüpfungen und freigegebenen Familien. Sie enthalten keine Angaben
@@ -213,3 +213,10 @@ kommen `box_width_factor` und `long_return_offset_x/y`. Explizit gespeicherte
 Einstellungen bleiben erhalten. #64 bleibt für die Grundsatzfrage offen;
 eine Schnelleinstellung ist später neu zu bewerten. [Vertrag und Abnahme](upstream-100.md).
 Soziale und rechtliche Familien (Original-Issue #2) regelt E-10.
+
+## CFT 1.1.0 – 29. Dezember 2026
+
+Pin `04609ba`. Der Reader übergibt Eltern-Kind-Beziehungen jeder Art mit ihrer Art
+je Elternteil und wählt die Elternfamilie nach E-10. Neue Benutzereinstellung:
+Elternfamilie für die Vorfahren (biologisch zuerst, nicht biologisch zuerst,
+erfasste Reihenfolge). [Vertrag und Abnahme](upstream-110.md).

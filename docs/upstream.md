@@ -2,7 +2,7 @@
 
 - Original: <https://github.com/jlmborges/ContextualFamilyTrees>
 - Fork: <https://github.com/hartenthaler/ContextualFamilyTrees>
-- Aktueller Pin: `874dbbf513e51b382c01f23f9340b36065e62b79` (CFT 1.0.0 Stable).
+- Aktueller Pin: `04609bab4c0dd70942ae54fcda2f59e2fb54f592` (CFT 1.1.0 Stable).
 - Quellcode: `source/CFTGramplet/`; insbesondere `cft_preprocessing.py`,
   `cft_gramps_adapter.py`, `cft_cairo_renderer.py`, `cft_viewport.py` und `cft_person_details.py`.
 - Lizenz des Originals: GPL-2.0-or-later, © José Luís Cabral de Moura Borges.
@@ -75,4 +75,8 @@ auf einem echten schwachen Gerät bleibt #51. [Aktueller Einbindungsstand](runti
 ## Übernahme von CFT 1.0.0
 
 [Quellreihenfolge, Optionen, Prüfsummen und gezielte Abnahme](upstream-100.md).
+
+## Übernahme von CFT 1.1.0
+
+[Eltern-Kind-Beziehungen, Elternwahl, Cairo-Ergänzungen und Prüfsummen](upstream-110.md).
 Die früheren datierten Abschnitte halten historische Pins fest.

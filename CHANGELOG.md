@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- Update to CFT 1.1.0 (`04609ba`), with thanks to José Luís Borges (#78): hatched
+  child symbols and dashed arrows mark non-biological parent–child relationships,
+  and birth and death date ranges show both years.
+- Pass every recorded parent–child relationship with its kind per parent, from PEDI,
+  the ADOP event and `_FREL`/`_MREL` (#80). Adopted and foster children now appear in
+  their families and count as descendants.
+- New chart preference **Parent family for the ancestry**: biological parents first,
+  non-biological parents first or the recorded order (E-10).
 - Add optional time axes (#31): one axis segment per generation at both sides of the
   chart, with couples aligned to a common calendar scale. Administrators allow time
   axes in the module settings; users then choose whether to display them.

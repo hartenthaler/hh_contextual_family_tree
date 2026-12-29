@@ -18,7 +18,7 @@ import urllib.request
 from runtime_bindings import CONFIG, NOTICE_DIRECTORY, checked, provenance_notice, verify
 
 ROOT = Path(__file__).resolve().parent.parent
-PIN = '874dbbf513e51b382c01f23f9340b36065e62b79'
+PIN = '04609bab4c0dd70942ae54fcda2f59e2fb54f592'
 VERSION = '314.0.8'
 INTEGRITY = '74Wq1kXOC+CCEzAfxuRAO701nAcCMLjf8NrwvWpu8S41dVMXwXmLQ05dYB+F4e46AdnGo0oq7YHSVUpHsoarLQ=='
 FILES = {
@@ -79,8 +79,8 @@ def asset(name, raw, mime):
 for name, mime in FILES.items():
     asset(name, tar.extractfile('package/' + name).read(), mime)
 for name, expected in {
-    'cft_preprocessing.py': 'ea46d8e0ffc6b5c2e5111c163834d52315f3195640823f1ab9050ffab9a908ad',
-    'cft_cairo_renderer.py': '00265c79a077a7e47c8aded59bb15eaefd0e633678315b2d00375da3fc98c9a6',
+    'cft_preprocessing.py': 'a2ae87bb62c0b106c4aee65b21caf40bac07e628f41432aa99e6ce0dc335a0d8',
+    'cft_cairo_renderer.py': 'aa388aebe59fc6aaba70b2b8e8b070e526791c632e9858b1cb89fbab7def0060',
 }.items():
     raw = download(f'{PIN}-{name}', f'https://raw.githubusercontent.com/jlmborges/ContextualFamilyTrees/{PIN}/source/CFTGramplet/{name}')
     assert hashlib.sha256(raw).hexdigest() == expected, 'Original CFT checksum mismatch'

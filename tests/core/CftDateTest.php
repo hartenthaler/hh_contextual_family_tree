@@ -47,13 +47,16 @@ final class CftDateTest extends TestCase
             CftDate::fromGedcom('@#DJULIAN@ 1 JAN 1800')?->sortValue);
     }
 
-    public function testLegendClarifiesRangesAndBiologicalDescendants(): void
+    public function testLegendClarifiesRangesAndDescendants(): void
     {
         $messages = \Hartenthaler\Webtrees\Module\ContextualFamilyTree\Presentation\RendererMessages::legend();
+        // Since CFT 1.1.0 descendants include non-biological children.
         foreach (['Alive or died with no recorded descendants', 'With partner but no recorded descendants',
             'With recorded descendants'] as $key) {
-            self::assertStringContainsString('biological descendants', $messages[$key]);
+            self::assertStringContainsString('recorded descendants', $messages[$key]);
+            self::assertStringNotContainsString('biological', $messages[$key]);
         }
+        self::assertArrayHasKey('Non-biological parental relationship', $messages);
         $tools = \Hartenthaler\Webtrees\Module\ContextualFamilyTree\Presentation\RendererMessages::tools();
         self::assertStringContainsString('BET 1800 AND 1810', $tools['dateRanges']);
     }

@@ -8,6 +8,7 @@ use Fisharebest\Webtrees\Auth;
 use Fisharebest\Webtrees\I18N;
 use Hartenthaler\Webtrees\Module\ContextualFamilyTree\ContextualFamilyTreeModule;
 use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Data\GenerationLimits;
+use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Data\ParentRules;
 
 // Copyright (C) 2026 Hermann Hartenthaler
 // SPDX-License-Identifier: GPL-3.0-or-later
@@ -50,6 +51,13 @@ final readonly class ChartSettings
                     20 => I18N::translate('Locality and two-letter country code'),
                     30 => I18N::translate('Locality and three-letter country code'),
                 ]],
+            'parental_family_order' => ['label' => I18N::translate('Parent family for the ancestry'), 'default' => 0,
+                'choices' => [
+                    0 => I18N::translate('Biological parents first'),
+                    1 => I18N::translate('Non-biological parents first'),
+                    2 => I18N::translate('Order recorded in the family tree'),
+                ],
+                'help' => I18N::translate('If a person has several parent families, for example birth parents and adoptive parents, this decides whose ancestors are shown. The rule applies to all generations.')],
             'generations' => ['label' => I18N::translate('Default ancestor generations'), 'default' => 2,
                 'min' => 1, 'max' => GenerationLimits::MAX, 'step' => 1],
             'max_age' => ['label' => I18N::translate('Maximum lifespan in years'), 'default' => 95,
@@ -189,6 +197,14 @@ final readonly class ChartSettings
     public function generations(): int
     {
         return (int) $this->effective()['generations'];
+    }
+
+    /** Ancestral family rule: the user's order plus the administrator's rada and sealing settings (#82). */
+    public function parentRules(): ParentRules
+    {
+        return ParentRules::fromSettings((int) $this->effective()['parental_family_order'],
+            $this->module->getPreference('rada_parent_family', '0') === '1',
+            $this->module->getPreference('sealing_parent_family', '0') === '1');
     }
 
     /** Administrator setting only: whether time axes can be displayed at all. */

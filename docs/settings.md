@@ -28,6 +28,7 @@ colors and re-enables the family-page button. Personal user overrides are retain
 
 | Option | Default / range |
 |---|---|
+| Parent family for the ancestry | biological parents first; or non-biological parents first, or the order recorded in the tree (E-10) |
 | Default ancestor generations | 2; 1–6 above the root couple |
 | Maximum lifespan | 95; 65–130 years, for layout estimates, not privacy rules |
 | Dates, ages, other marriages, title, footer | on |

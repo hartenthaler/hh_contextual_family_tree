@@ -1,10 +1,10 @@
 {
   "schema": "cft-svg-contract/1",
-  "cft_commit": "874dbbf513e51b382c01f23f9340b36065e62b79",
+  "cft_commit": "04609bab4c0dd70942ae54fcda2f59e2fb54f592",
   "pyodide": "314.0.8",
   "original_files": {
-    "cft_preprocessing.py": "ea46d8e0ffc6b5c2e5111c163834d52315f3195640823f1ab9050ffab9a908ad",
-    "cft_cairo_renderer.py": "00265c79a077a7e47c8aded59bb15eaefd0e633678315b2d00375da3fc98c9a6"
+    "cft_preprocessing.py": "a2ae87bb62c0b106c4aee65b21caf40bac07e628f41432aa99e6ce0dc335a0d8",
+    "cft_cairo_renderer.py": "aa388aebe59fc6aaba70b2b8e8b070e526791c632e9858b1cb89fbab7def0060"
   },
   "binding_repository": "dsblank/gramps-connect",
   "binding_commit": "8a6d010a46b314e69bd339dc548243e654f37462",
@@ -38,10 +38,12 @@
     "missing_dot_factor",
     "multiple_marriages",
     "name_length",
+    "parental_family_order",
     "ring_alpha",
     "show_ages",
     "show_dates",
     "show_footer",
+    "show_individual_root",
     "show_interaction_hints",
     "show_title",
     "title_font_factor",
@@ -161,6 +163,7 @@
     "stroke-linecap",
     "stroke-linejoin",
     "stroke-miterlimit",
+    "stroke-opacity",
     "stroke-width",
     "style",
     "transform",
