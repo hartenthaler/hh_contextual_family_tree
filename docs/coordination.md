@@ -17,8 +17,8 @@ zum Original erhalten; daraus folgt keine bereits versandte Upstream-Änderung.
 José bereitet Version 1.1.0 vor und stimmt sie im [Gramps-Discourse](https://gramps.discourse.group/t/contextual-family-trees-cft-discussing-version-1-1-0/10406) ab.
 E-10 hält das Ergebnis für nicht biologische Beziehungen fest (#29/#30). Die übrigen
 Neuerungen, etwa Einzelperson als Wurzel, Datumsbereiche und Farben, sammelt #78.
-José übernimmt die Hervorhebung ausgewählter Personen aus #72. Nächster Schritt ist
-der Test einer Vorabversion mit webtrees.
+CFT 1.1.0 ist eingebunden (#78). Die Hervorhebung ausgewählter Personen hat José aus
+#72 übernommen; das Modul behält seine eigene Interaktionsebene (#83).
 
 ## Dougs freigegebene Browser-Bindings
 

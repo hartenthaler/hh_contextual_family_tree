@@ -255,6 +255,20 @@ final class ChartSettingsTest extends TestCase
         FlashMessages::getMessages();
     }
 
+    public function testEveryFieldBelongsToExactlyOneSection(): void
+    {
+        $sections = array_merge(...array_column(ChartSettings::groups(), 'fields'));
+        self::assertSame(array_unique($sections), $sections);
+        self::assertEqualsCanonicalizing(array_keys(ChartSettings::fields()), $sections);
+        $html = (string) $GLOBALS['cft_module']->getAdminAction(Registry::container()->get(ServerRequestInterface::class))->getBody();
+        foreach (array_keys(ChartSettings::groups()) as $id) {
+            self::assertStringContainsString('id="cft-admin-' . $id . '"', $html);
+        }
+        foreach (array_keys(ChartSettings::fields()) as $key) {
+            self::assertStringContainsString('name="options[' . $key . ']"', $html);
+        }
+    }
+
     public function testAdministratorChoosesTheRootForPersonsWithoutPartner(): void
     {
         $module = $GLOBALS['cft_module'];

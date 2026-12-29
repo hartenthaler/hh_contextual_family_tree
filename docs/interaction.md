@@ -27,6 +27,13 @@ Kindersymbol bei den Eltern wird markiert. Der blaue Rahmen zeigt Mauszeiger und
 Tastaturfokus an. Beide Rahmen gehören zur Interaktionsebene und erscheinen nicht
 in Export oder Druck.
 
+CFT 1.1.0 kann dieselben Vorkommen selbst hervorheben (`paint(…, selected_person_id)`,
+doppelte Umrisslinie). Das Modul nutzt dafür weiterhin die Interaktionsebene (#83):
+Die Original-Hervorhebung verlangt ein neues Zeichnen in Pyodide bei jedem Öffnen
+und Schließen des Popups, ersetzt dabei das SVG mitsamt dem Bezugspunkt des Popups
+und wäre mit einer doppelten Linie auf kleinen Kästen schwächer erkennbar. Der Rahmen
+der Interaktionsebene erscheint sofort und ist von Pyodide unabhängig.
+
 Eine Bewegung ab 4 Pixeln bei gedrückter Maustaste gilt als Ziehen (#73), darunter
 bleibt es ein Klick. Die Maus wird erst ab dieser Schwelle an das Diagramm gebunden,
 damit Klicks ihre Person behalten. Per Tastatur angesteuerte Personen werden in die

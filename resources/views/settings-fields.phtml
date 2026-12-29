@@ -7,9 +7,13 @@ use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Settings\ChartSettings;
 
 /** @var array<string,bool|int|float> $options */
 /** @var string $prefix */
+/** @var list<string>|null $keys only these fields, in this order (#86) */
+$fields = ChartSettings::fields();
+$keys ??= array_keys($fields);
+$fields = array_intersect_key(array_replace(array_fill_keys($keys, null), $fields), array_flip($keys), $options);
 ?>
 <div class="row g-3">
-    <?php foreach (array_intersect_key(ChartSettings::fields(), $options) as $key => $field) : ?>
+    <?php foreach ($fields as $key => $field) : ?>
         <div class="col-12 col-md-6">
             <?php $id = $prefix . '-' . $key; ?>
             <?php if ($key === 'use_gramps_colors') : ?>
@@ -46,9 +50,12 @@ use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Settings\ChartSettings;
                 <input type="number" class="form-control" id="<?= e($id) ?>" name="options[<?= e($key) ?>]"
                        min="<?= $field['min'] ?>" max="<?= $field['max'] ?>" step="<?= $field['step'] ?>"
                        value="<?= e((string) $options[$key]) ?>" required>
-                <?php if (isset($field['help'])) : ?>
-                    <div class="form-text"><?= e($field['help']) ?></div>
-                <?php endif ?>
+                <div class="form-text">
+                    <span class="d-block"><?= e(I18N::translate('Original value: %s', I18N::number($field['default'], is_float($field['default']) ? 2 : 0))) ?></span>
+                    <?php if (isset($field['help'])) : ?>
+                        <span class="d-block"><?= e($field['help']) ?></span>
+                    <?php endif ?>
+                </div>
             <?php endif ?>
         </div>
     <?php endforeach ?>
