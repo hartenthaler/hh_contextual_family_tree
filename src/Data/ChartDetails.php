@@ -5,10 +5,12 @@ declare(strict_types=1);
 namespace Hartenthaler\Webtrees\Module\ContextualFamilyTree\Data;
 
 use Fisharebest\Webtrees\GedcomRecord;
+use Fisharebest\Webtrees\I18N;
 use Fisharebest\Webtrees\Individual;
 use Fisharebest\Webtrees\Registry;
 use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Http\ChartPage;
 use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Http\PlaceDetails;
+use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Internationalization\MoreI18N;
 use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Privacy\VisibilityPolicy;
 use Hartenthaler\Webtrees\Module\ContextualFamilyTree\Data\Places\EventPlaces;
 use LengthException;
@@ -83,9 +85,71 @@ final class ChartDetails
                     ? route(PlaceDetails::class, ['tree' => $this->visibility->tree->name(), 'xref' => $person->xref()])
                     : null,
                 'families' => $own, 'notices' => $reader->parentNotices($person),
+                'parents' => $this->parentFamilies($person, $reader, $tab),
             ];
         }
         return ['persons' => (object) $persons, 'families' => (object) $families];
+    }
+
+    /** Recorded parent families with the kind of each parent relationship (#30).
+     *  Only shown when there is more than one family or a non-biological link.
+     *  @return list<array{xref:string,url:string,ancestry:bool,parents:list<array{role:string,kind:string,person:array{xref:string,name:string,url:string}}>}>
+     */
+    private function parentFamilies(Individual $person, FamilyReader $reader, string|null $tab): array
+    {
+        $parents = $reader->parents($person);
+        $types = $parents['relation_types'];
+        $plain = count($types) === 1 && ParentRules::biological($types[0][2]);
+        if ($types === [] || $plain) {
+            return [];
+        }
+        $sex = $person->sex() === 'M' ? 'Male pedigree' : ($person->sex() === 'F' ? 'Female pedigree' : 'Pedigree');
+        $result = [];
+        foreach ($types as [$xref, $pair, $kinds]) {
+            $family = Registry::familyFactory()->make($xref, $this->visibility->tree);
+            if ($family === null) {
+                continue;
+            }
+            $members = [];
+            foreach ([0 => MoreI18N::xlate('Father'), 1 => MoreI18N::xlate('Mother')] as $index => $role) {
+                $parent = $pair[$index] === '' ? null : Registry::individualFactory()->make($pair[$index], $this->visibility->tree);
+                if ($parent !== null && $kinds[$index] !== null && $this->visibility->person($parent)) {
+                    $members[] = ['role' => $role, 'kind' => self::kindLabel($kinds[$index], $sex),
+                        'person' => $this->identity($parent, $tab)];
+                }
+            }
+            $result[] = ['xref' => $xref, 'url' => $this->recordUrl($family, 'FamilyPage'),
+                'ancestry' => $xref === $parents['family']?->xref(), 'parents' => $members];
+        }
+        return $result;
+    }
+
+    /** Core PEDI terms in the child's grammatical context (literal for extraction); module terms otherwise. */
+    private static function kindLabel(string $kind, string $context): string
+    {
+        return match ($kind . '/' . $context) {
+            'birth/Male pedigree' => MoreI18N::xlateContext('Male pedigree', 'Birth'),
+            'birth/Female pedigree' => MoreI18N::xlateContext('Female pedigree', 'Birth'),
+            'birth/Pedigree' => MoreI18N::xlateContext('Pedigree', 'Birth'),
+            'adopted/Male pedigree' => MoreI18N::xlateContext('Male pedigree', 'Adopted'),
+            'adopted/Female pedigree' => MoreI18N::xlateContext('Female pedigree', 'Adopted'),
+            'adopted/Pedigree' => MoreI18N::xlateContext('Pedigree', 'Adopted'),
+            'foster/Male pedigree' => MoreI18N::xlateContext('Male pedigree', 'Foster'),
+            'foster/Female pedigree' => MoreI18N::xlateContext('Female pedigree', 'Foster'),
+            'foster/Pedigree' => MoreI18N::xlateContext('Pedigree', 'Foster'),
+            'sealing/Male pedigree' => MoreI18N::xlateContext('Male pedigree', 'Sealing'),
+            'sealing/Female pedigree' => MoreI18N::xlateContext('Female pedigree', 'Sealing'),
+            'sealing/Pedigree' => MoreI18N::xlateContext('Pedigree', 'Sealing'),
+            'rada/Male pedigree' => MoreI18N::xlateContext('Male pedigree', 'Rada'),
+            'rada/Female pedigree' => MoreI18N::xlateContext('Female pedigree', 'Rada'),
+            'rada/Pedigree' => MoreI18N::xlateContext('Pedigree', 'Rada'),
+            default => match ($kind) {
+                'stepchild' => I18N::translate('Stepchild'),
+                'sponsored' => I18N::translate('Sponsored'),
+                'none' => I18N::translate('No parental relationship'),
+                default => MoreI18N::xlate('Unknown'),
+            },
+        };
     }
 
     /** @return array{xref:string,name:string,url:string} */

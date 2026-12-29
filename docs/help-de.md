@@ -67,6 +67,11 @@ Orte, den Familienkontext und einen Link zur normalen Personenseite. Dort gelten
 die gewöhnlichen Bearbeitungsrechte. Doppelklick oder **Als Wurzel** wechselt die
 Wurzel; bei mehreren Familien kann zuvor im Popup die Familie gewählt werden.
 
+Hat eine Person mehrere Elternfamilien oder eine nicht biologische Elternbeziehung,
+nennt das Popup jede Elternfamilie mit Vater und Mutter und der Art der Beziehung,
+etwa Geburt, adoptiert oder Pflegekind. Die Familie, deren Vorfahren gezeigt werden,
+ist gekennzeichnet.
+
 Solange das Popup offen ist, markiert ein dunkler Rahmen die ausgewählte Person an
 allen Stellen im Diagramm, auch ihr Kindersymbol unter den Eltern. Ein mehrfach
 vorkommendes Ahnenpaar wird nur einmal gezeichnet; eine Person mit Nachkommen aus

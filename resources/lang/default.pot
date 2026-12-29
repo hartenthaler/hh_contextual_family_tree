@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Contextual Family Tree\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 02:30+0100\n"
+"POT-Creation-Date: 2026-12-29 03:06+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -108,7 +108,7 @@ msgid "Click a person for details; double-click to change the root. Use +/− to
 msgstr ""
 
 #: resources/views/chart-page.phtml:139 src/ContextualFamilyTreeModule.php:142
-#: src/Presentation/RendererMessages.php:96
+#: src/Presentation/RendererMessages.php:99
 msgid "Contextual family tree"
 msgstr ""
 
@@ -128,63 +128,79 @@ msgstr ""
 msgid "Click a person for details; double-click to open their contextual family tree."
 msgstr ""
 
-#: resources/views/settings-admin.phtml:23
+#: resources/views/settings-admin.phtml:24
 msgid "These defaults apply to guests. Signed-in users can save their own chart preferences."
 msgstr ""
 
-#: resources/views/settings-admin.phtml:30
+#: resources/views/settings-admin.phtml:31
 msgid "Show the chart button on family pages"
 msgstr ""
 
-#: resources/views/settings-admin.phtml:36
+#: resources/views/settings-admin.phtml:37
 msgid "Allow time axes in the chart"
 msgstr ""
 
-#: resources/views/settings-admin.phtml:38
+#: resources/views/settings-admin.phtml:39
 msgid "Users can then display time axes in their chart preferences. If this is off, the option is not offered."
 msgstr ""
 
+#: resources/views/settings-admin.phtml:43
+msgid "Rada and sealing"
+msgstr ""
+
 #: resources/views/settings-admin.phtml:44
+msgid "Rada links can found a parent family for the ancestry"
+msgstr ""
+
+#: resources/views/settings-admin.phtml:45
+msgid "Sealing links can found a parent family for the ancestry"
+msgstr ""
+
+#: resources/views/settings-admin.phtml:54
+msgid "If this is off, the child is still shown in that family, but its parents are not followed as ancestors."
+msgstr ""
+
+#: resources/views/settings-admin.phtml:60
 msgid "Hidden confederations (GOV identifiers)"
 msgstr ""
 
-#: resources/views/settings-admin.phtml:50
+#: resources/views/settings-admin.phtml:66
 msgid "These confederations are not shown in GOV hierarchies. Separate several identifiers with commas. Default: League of Nations, United Nations and European Union. Leave the field empty to show all confederations."
 msgstr ""
 
-#: resources/views/settings-admin.phtml:62
+#: resources/views/settings-admin.phtml:78
 msgid "The chart background stays white in both palettes, including exports."
 msgstr ""
 
-#: resources/views/settings-admin.phtml:66
+#: resources/views/settings-admin.phtml:82
 msgid "Restore original chart defaults"
 msgstr ""
 
-#: resources/views/settings-admin.phtml:72
+#: resources/views/settings-admin.phtml:88
 msgid "Runtime self-test"
 msgstr ""
 
-#: resources/views/settings-admin.phtml:73
+#: resources/views/settings-admin.phtml:89
 msgid "This check downloads the local runtime and starts Python without using family data."
 msgstr ""
 
-#: resources/views/settings-admin.phtml:75
+#: resources/views/settings-admin.phtml:91
 msgid "Check runtime"
 msgstr ""
 
-#: resources/views/settings-admin.phtml:85
+#: resources/views/settings-admin.phtml:101
 msgid "Size (bytes)"
 msgstr ""
 
-#: resources/views/settings-admin.phtml:94
+#: resources/views/settings-admin.phtml:110
 msgid "Checking runtime…"
 msgstr ""
 
-#: resources/views/settings-admin.phtml:95
+#: resources/views/settings-admin.phtml:111
 msgid "The runtime started successfully. No family data was used."
 msgstr ""
 
-#: resources/views/settings-admin.phtml:96
+#: resources/views/settings-admin.phtml:112
 msgid "The runtime check failed."
 msgstr ""
 
@@ -248,6 +264,18 @@ msgstr ""
 msgid "Genealogical chart data stays in memory; the module does not save it in browser storage."
 msgstr ""
 
+#: src/Data/ChartDetails.php:147
+msgid "Stepchild"
+msgstr ""
+
+#: src/Data/ChartDetails.php:148
+msgid "Sponsored"
+msgstr ""
+
+#: src/Data/ChartDetails.php:149
+msgid "No parental relationship"
+msgstr ""
+
 #: src/Data/FamilyReader.php:199
 msgid "A disproven parent–child link was excluded. No biological parent family remains."
 msgstr ""
@@ -274,7 +302,7 @@ msgstr ""
 msgid "Historical hierarchy could not be determined."
 msgstr ""
 
-#: src/Data/Places/GovPlaces.php:53 src/Presentation/RendererMessages.php:55
+#: src/Data/Places/GovPlaces.php:53 src/Presentation/RendererMessages.php:58
 msgid "GOV hierarchy is not available."
 msgstr ""
 
@@ -302,7 +330,7 @@ msgstr ""
 msgid "GOV today"
 msgstr ""
 
-#: src/Data/TreeReader.php:165 src/Presentation/RendererMessages.php:56
+#: src/Data/TreeReader.php:165 src/Presentation/RendererMessages.php:59
 msgid "No accessible couple is available for this contextual family tree."
 msgstr ""
 
@@ -399,115 +427,119 @@ msgstr ""
 msgid "Use family with partner as root"
 msgstr ""
 
-#: src/Presentation/RendererMessages.php:54
-msgid "Loading GOV hierarchies…"
+#: src/Presentation/RendererMessages.php:56
+msgid "Shown as ancestors"
 msgstr ""
 
 #: src/Presentation/RendererMessages.php:57
+msgid "Loading GOV hierarchies…"
+msgstr ""
+
+#: src/Presentation/RendererMessages.php:60
 msgid "Full screen is not available in this browser."
 msgstr ""
 
-#: src/Presentation/RendererMessages.php:65
+#: src/Presentation/RendererMessages.php:68
 msgid "Contextual Family Trees — Legend"
 msgstr ""
 
-#: src/Presentation/RendererMessages.php:66
+#: src/Presentation/RendererMessages.php:69
 msgid "Known biological parent(s)"
 msgstr ""
 
-#: src/Presentation/RendererMessages.php:68
+#: src/Presentation/RendererMessages.php:71
 msgid "Marriage recorded"
 msgstr ""
 
-#: src/Presentation/RendererMessages.php:69
+#: src/Presentation/RendererMessages.php:72
 msgid "Marriage date known"
 msgstr ""
 
-#: src/Presentation/RendererMessages.php:70
+#: src/Presentation/RendererMessages.php:73
 msgid "Divorce recorded"
 msgstr ""
 
-#: src/Presentation/RendererMessages.php:71
+#: src/Presentation/RendererMessages.php:74
 msgid "Divorce date known"
 msgstr ""
 
-#: src/Presentation/RendererMessages.php:72
+#: src/Presentation/RendererMessages.php:75
 msgid "Missing dates"
 msgstr ""
 
-#: src/Presentation/RendererMessages.php:73
+#: src/Presentation/RendererMessages.php:76
 msgid "Previous family"
 msgstr ""
 
-#: src/Presentation/RendererMessages.php:74
+#: src/Presentation/RendererMessages.php:77
 msgid "Subsequent family"
 msgstr ""
 
-#: src/Presentation/RendererMessages.php:75
+#: src/Presentation/RendererMessages.php:78
 msgid "Further ancestry recorded"
 msgstr ""
 
-#: src/Presentation/RendererMessages.php:77
+#: src/Presentation/RendererMessages.php:80
 msgid "Without further news"
 msgstr ""
 
-#: src/Presentation/RendererMessages.php:78
+#: src/Presentation/RendererMessages.php:81
 msgid "Died in infancy (under 5 years)"
 msgstr ""
 
-#: src/Presentation/RendererMessages.php:79
+#: src/Presentation/RendererMessages.php:82
 msgid "Died as a minor (5–17 years)"
 msgstr ""
 
-#: src/Presentation/RendererMessages.php:80
+#: src/Presentation/RendererMessages.php:83
 msgid "Alive or died with no recorded descendants"
 msgstr ""
 
-#: src/Presentation/RendererMessages.php:81
+#: src/Presentation/RendererMessages.php:84
 msgid "With partner but no recorded descendants"
 msgstr ""
 
-#: src/Presentation/RendererMessages.php:82
+#: src/Presentation/RendererMessages.php:85
 msgid "With recorded descendants"
 msgstr ""
 
-#: src/Presentation/RendererMessages.php:83
+#: src/Presentation/RendererMessages.php:86
 msgid "Direct ancestor (connecting arrow)"
 msgstr ""
 
-#: src/Presentation/RendererMessages.php:84
+#: src/Presentation/RendererMessages.php:87
 msgid "Non-biological parental relationship"
 msgstr ""
 
-#: src/Presentation/RendererMessages.php:86
+#: src/Presentation/RendererMessages.php:89
 msgid "Date prefixes: ~ estimated, < before, > after, ? unknown."
 msgstr ""
 
-#: src/Presentation/RendererMessages.php:88
+#: src/Presentation/RendererMessages.php:91
 msgid "Dashed empty box: insufficient dates; one edge tick per other family."
 msgstr ""
 
-#: src/Presentation/RendererMessages.php:97
+#: src/Presentation/RendererMessages.php:100
 msgid "Box height represents lifespan. Dotted edges mark missing dates; ~ marks an estimate."
 msgstr ""
 
-#: src/Presentation/RendererMessages.php:98
+#: src/Presentation/RendererMessages.php:101
 msgid "These are drawing conventions, not additional recorded facts. Crossed rings also represent annulment."
 msgstr ""
 
-#: src/Presentation/RendererMessages.php:99
+#: src/Presentation/RendererMessages.php:102
 msgid "Date ranges such as BET 1800 AND 1810 appear as 1800–1810 for births and deaths. A marriage or separation is placed at the midpoint, here 1805. The popup shows the full recorded date."
 msgstr ""
 
-#: src/Presentation/RendererMessages.php:100
+#: src/Presentation/RendererMessages.php:103
 msgid "Prints the whole diagram on one page. Choose landscape orientation; browser headers and footers can be disabled."
 msgstr ""
 
-#: src/Presentation/RendererMessages.php:101
+#: src/Presentation/RendererMessages.php:104
 msgid "The diagram could not be exported. Try a lower PNG resolution or use SVG."
 msgstr ""
 
-#: src/Presentation/RendererMessages.php:102
+#: src/Presentation/RendererMessages.php:105
 msgid "Preparing the export…"
 msgstr ""
 

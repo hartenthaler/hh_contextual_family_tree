@@ -62,8 +62,8 @@ Wie im Gramps-Adapter wählt der Reader die Elternfamilie, nicht das Preprocessi
   Personen-Tab und Wurzelauswahl.
 - Nicht wählbar ist eine Familie, wenn jeder vorhandene Elternteil `sponsored`
   oder `none` ist, ebenso `rada` und `sealing`, solange der Administrator sie nicht
-  zulässt (Moduleinstellungen `rada_parent_family`, `sealing_parent_family`;
-  Oberfläche in #82). Das Kind bleibt in dieser Familie sichtbar.
+  zulässt (Moduleinstellungen `rada_parent_family`, `sealing_parent_family`, #82).
+  Das Kind bleibt in dieser Familie sichtbar.
 - Innerhalb einer Vorrangstufe hat ein vollständiges Paar Vorrang vor einem
   Teilpaar (E-2), danach gilt die FAMC-Reihenfolge. Die Warnung zu mehreren
   Elternfamilien erscheint nur bei mehreren vollständigen Paaren derselben Stufe.

@@ -237,6 +237,24 @@ final class ChartSettingsTest extends TestCase
         FlashMessages::getMessages();
     }
 
+    public function testAdministratorDecidesWhetherRadaAndSealingFoundParentFamilies(): void
+    {
+        $module = $GLOBALS['cft_module'];
+        $settings = new ChartSettings($module);
+        $request = Registry::container()->get(ServerRequestInterface::class);
+        self::assertFalse($settings->parentRules()->rada);
+        self::assertFalse($settings->parentRules()->sealing);
+        $module->postAdminAction($request->withParsedBody(['rada_parent_family' => '1', 'sealing_parent_family' => '0']));
+        self::assertTrue($settings->parentRules()->rada);
+        self::assertFalse($settings->parentRules()->sealing);
+        $html = (string) $module->getAdminAction($request)->getBody();
+        self::assertMatchesRegularExpression('/name="rada_parent_family" value="1"[^>]*checked/', $html);
+        self::assertDoesNotMatchRegularExpression('/name="sealing_parent_family" value="1"[^>]*checked/', $html);
+        $module->postAdminAction($request->withParsedBody(['settings_action' => 'reset', 'rada_parent_family' => '1']));
+        self::assertFalse($settings->parentRules()->rada);
+        FlashMessages::getMessages();
+    }
+
     public function testDialogSaveAndEndpointOptions(): void
     {
         $module = $GLOBALS['cft_module'];

@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Administrators decide whether rada and sealing links can found a parent family
+  for the ancestry; both are off initially (#82).
+- The person popup lists each parent family with the kind of each parent
+  relationship, such as birth, adopted or foster, and marks the family whose
+  ancestors are shown (#30).
 - Update to CFT 1.1.0 (`04609ba`), with thanks to José Luís Borges (#78): hatched
   child symbols and dashed arrows mark non-biological parent–child relationships,
   and birth and death date ranges show both years.
